@@ -101,7 +101,7 @@
       "expenses": "Finances",
       "settlement": "Split costs",
       "ai": "AI assistant",
-      "templates": "Itinerary library",
+      "templates": "Explore",
       "savedTemplates": "Saved itineraries",
       "myTemplates": "My templates",
       "settings": "Settings",
@@ -564,7 +564,7 @@
     "pageTitle": "Profile",
     "editProfile": "Edit profile",
     "backToProfile": "Back to profile",
-    "collections": "Your collections"
+    "collections": "Collections"
   },
   "userMenu": {
     "profile": "My Profile",
@@ -1527,6 +1527,7 @@
     "useWholeItinerary": "Use the whole itinerary",
     "addPlaceShort": "Add",
     "copyItinerary": "Copy",
+    "useThisItinerary": "Use this itinerary",
     "copyItineraryLabel": "Copy the entire itinerary"
   },
   "quickCreate": {
@@ -1820,6 +1821,28 @@
     "verificationExpired": "Your reset session has expired. Please verify again."
   },
   "explore": {
+    "tripDestinationRequired": "This trip needs a destination for place suggestions.",
+    "publicTag": "Public",
+    "addingToTrip": "Adding ideas to this trip",
+    "changeTargetTrip": "Change trip",
+    "chooseTargetTrip": "Choose a trip",
+    "chooseTripForPlaces": "Choose a trip to add your favorite places.",
+    "viewCurrentItinerary": "View your itinerary",
+    "searchTargetTrips": "Search your trips",
+    "placeFilters": "Place filters",
+    "showResults": "Show results",
+    "discover": "Explore",
+    "discoverPlaces": "Discover places",
+    "destination": "Where do you want to go?",
+    "destinationExample": "For example: Da Lat",
+    "refinePlaces": "Search within category",
+    "chooseDestination": "Enter a destination for category suggestions",
+    "enterMoreCharacters": "Enter at least 2 characters to search",
+    "enterPlaceKeyword": "Enter a keyword for Other",
+    "viewPlace": "View place",
+    "collapseBrowse": "Collapse list",
+    "expandBrowse": "Expand list",
+    "emptyPlans": "No matching itineraries yet.",
     "search": "Search places",
     "itineraries": "Itineraries",
     "signIn": "Sign in",
@@ -1863,7 +1886,7 @@
     "showPublished": "Show itineraries on the map",
     "clearPublished": "Clear itinerary selection",
     "pickedPosition": "Selected position",
-    "addToCurrentPlan": "Add to current plan",
+    "addToCurrentPlan": "Add to trip",
     "noMapResults": "No matching places.",
     "mapSearchFailed": "Could not load place search results.",
     "mapSearchLogin": "Sign in to search places"

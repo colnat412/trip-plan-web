@@ -6,14 +6,13 @@ import {
   Stack,
   Typography,
   IconButton,
-  CircularProgress,
 } from "@mui/material";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import { useTranslations } from "next-intl";
-import { AppButton } from "@/base/components/ui";
+import { AppButton, AppLoadingIndicator } from "@/base/components/ui";
 import { normalizeActivityCategory } from "@/base/constants";
 import type { PlaceMapPin } from "@/base/components/ui/AppPlaceMap";
 import useTemplateDetail from "../hooks/useTemplateDetail";
@@ -256,7 +255,7 @@ export default function TemplateExploreSheet({
             startIcon={<AddLocationAltOutlinedIcon />}
             onClick={() => onRequestAdd(selectedSeed)}
           >
-            {t("addPlaceShort")}
+            {t("addPlaceToTrip")}
           </AppButton>
         </Stack>
       )}
@@ -273,7 +272,7 @@ export default function TemplateExploreSheet({
       >
         {!detail && !query.error && (
           <Box role="status">
-            <CircularProgress size={24} />
+            <AppLoadingIndicator />
           </Box>
         )}
         {query.error && (
@@ -369,7 +368,7 @@ export default function TemplateExploreSheet({
             aria-label={t("copyItineraryLabel")}
             onClick={() => setCopyOpen(true)}
           >
-            {t("copyItinerary")}
+            {t("useThisItinerary")}
           </AppButton>
         </Box>
       )}

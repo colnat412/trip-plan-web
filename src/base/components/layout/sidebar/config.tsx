@@ -47,7 +47,7 @@ export const DEFAULT_SIDEBAR_MENU: SidebarMenuItem[] = [
   {
     id: 'templates',
     href: '/explore',
-    label: 'Thư viện lịch trình',
+    label: 'Khám phá',
     messageKey: 'templates',
     icon: <ExploreOutlinedIcon />,
   },

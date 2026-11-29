@@ -16,16 +16,19 @@ import TemplateFilters from './TemplateFilters';
 import TemplateCard from './TemplateCard';
 import TemplateLibraryCard from './TemplateLibraryCard';
 import { TemplateSaveProvider } from './TemplateSaveControls';
+import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 
 interface TemplateLibraryProps {
   initialData?: TemplateListing | null;
   compact?: boolean;
   savedOnly?: boolean;
+  embedded?: boolean;
 }
 
-const TemplateLibrary = ({ initialData, compact = false, savedOnly = false }: TemplateLibraryProps) => {
+const TemplateLibrary = ({ initialData, compact = false, savedOnly = false, embedded = false }: TemplateLibraryProps) => {
   const t = useTranslations('planTemplate');
   const profile = useTranslations('profile');
+  const { navigate } = useAppNavigation();
   const [search, setSearch] = useState('');
   const [duration, setDuration] = useState('');
   const [tag, setTag] = useState('');
@@ -37,7 +40,7 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false }: Te
   const data = query.error ? null : query.listing;
   const content = (
     <Stack component={compact ? 'section' : 'div'} useFlexGap spacing={2} sx={{ ...(!compact ? contentColumn : {}), width: '100%', minWidth: 0 }}>
-      {compact ? (
+      {!embedded && (compact ? (
         <AppSectionHeader title={t('homeLibrary')} actions={
           <AppSectionLink href="/templates">
             {t('all')}
@@ -46,7 +49,7 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false }: Te
       ) : (
         savedOnly ? <AppBackHeader title={t('savedLibrary')} backHref="/profile" backLabel={profile('backToProfile')} titleAlign="left" />
           : <AppPageHeader title={t('library')} />
-      )}
+      ))}
       {!compact && !savedOnly && (
         <TemplateFilters
           search={search} duration={duration} tag={tag} sort={sort}
@@ -64,7 +67,8 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false }: Te
         <AppEmptyState
           title={t(savedOnly ? 'savedEmpty' : search || duration || tag ? 'noResults' : 'empty')}
           action={savedOnly ? (
-            <AppButton component={Link} href="/templates" intent="secondary" size="medium">
+            <AppButton component={Link} href="/explore" intent="secondary" size="medium"
+              onNavigate={(event: { preventDefault(): void }) => { if (navigate) { event.preventDefault(); navigate('/explore'); } }}>
               {t('navExplore')}
             </AppButton>
           ) : search || duration || tag ? (
@@ -104,7 +108,8 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false }: Te
             <Box key={item.id} sx={{
               flex: compact ? { xs: '0 0 152px', sm: '0 0 192px' } : {
                 xs: '0 0 calc((100% - 12px) / 2)', sm: '0 0 calc((100% - 16px) / 2)',
-                lg: '0 0 calc((100% - 32px) / 3)', xl: '0 0 calc((100% - 48px) / 4)',
+                lg: embedded ? '0 0 calc((100% - 16px) / 2)' : '0 0 calc((100% - 32px) / 3)',
+                xl: embedded ? '0 0 calc((100% - 16px) / 2)' : '0 0 calc((100% - 48px) / 4)',
               },
               scrollSnapAlign: compact ? 'start' : undefined,
               minWidth: 0,

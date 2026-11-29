@@ -1,7 +1,7 @@
 'use client';
 
 import { Box } from '@mui/material';
-import { usePathname } from 'next/navigation';
+import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 import { useTranslations } from 'next-intl';
 import AppNavigationLink from './AppNavigationLink';
 import { isAppNavigationActive } from './navigation/config';
@@ -11,7 +11,7 @@ import {
 } from './navigation/config';
 
 const AppDesktopNavigation = () => {
-  const pathname = usePathname();
+  const { pathname } = useAppNavigation();
   const t = useTranslations('navigation');
   return (
     <Box

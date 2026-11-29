@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Stack, Typography } from "@mui/material";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import { useLocale, useTranslations } from "next-intl";
 import {
   AppPageContainer,
@@ -124,9 +125,12 @@ export default function TemplateDetail({
               >
                 {detail.template.title}
               </Typography>
-              <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                {detail.template.destination}
-              </Typography>
+              <Stack direction="row" spacing={0.75} useFlexGap sx={{ alignItems: "flex-start", minWidth: 0 }}>
+                <PlaceOutlinedIcon fontSize="small" sx={{ color: "text.secondary", flexShrink: 0 }} />
+                <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 0 }}>
+                  {detail.template.destination}
+                </Typography>
+              </Stack>
               <Typography variant="body2" color="text.secondary">
                 {t("durationNightsLabel", {
                   days: detail.template.durationDays,

@@ -27,9 +27,10 @@ import { getTripCoverUrl } from '@/features/trip/utils/trip-cover';
 
 interface AppTripSwitcherProps {
   actions?: ReactNode;
+  navigateOnSelect?: boolean;
 }
 
-const AppTripSwitcher = ({ actions }: AppTripSwitcherProps) => {
+const AppTripSwitcher = ({ actions, navigateOnSelect = true }: AppTripSwitcherProps) => {
   const t = useTranslations('navigation');
   const pathname = usePathname();
   const router = useRouter();
@@ -270,7 +271,7 @@ const AppTripSwitcher = ({ actions }: AppTripSwitcherProps) => {
             onSelect={(trip) => {
               selectTrip(trip.id);
               handleClose();
-              router.push(`/plan?tripId=${encodeURIComponent(String(trip.id))}`);
+              if (navigateOnSelect) router.push(`/plan?tripId=${encodeURIComponent(String(trip.id))}`);
             }}
           />
         )}

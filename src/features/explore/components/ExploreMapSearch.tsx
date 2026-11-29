@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   Autocomplete,
   Box,
-  CircularProgress,
   InputAdornment,
   Stack,
   Typography,
@@ -14,6 +13,7 @@ import { useTranslations } from "next-intl";
 import {
   AppButton,
   AppMapSearchPaper,
+  AppLoadingIndicator,
   AppTextField,
 } from "@/base/components/ui";
 import type { MapPlacePrediction } from "@/base/types/maps";
@@ -109,14 +109,13 @@ export default function ExploreMapSearch({
             id={params.id}
             disabled={params.disabled}
             size="small"
+            variantType="search"
             placeholder={t("search")}
             fullWidth
             error={!!model.error}
             helperText={model.error ? t("mapSearchFailed") : undefined}
             sx={{
               minWidth: 0,
-              borderRadius: "var(--app-radius-control)",
-              boxShadow: 2,
             }}
             slotProps={{
               inputLabel: params.slotProps.inputLabel,
@@ -129,13 +128,13 @@ export default function ExploreMapSearch({
                 ...params.slotProps.input,
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchRoundedIcon fontSize="small" />
+                    <SearchRoundedIcon sx={{ color: "text.secondary", fontSize: 18 }} />
                   </InputAdornment>
                 ),
                 endAdornment: (
                   <>
                     {(model.loading || model.resolving) && (
-                      <CircularProgress size={18} />
+                      <AppLoadingIndicator />
                     )}
                     {params.slotProps.input.endAdornment}
                   </>

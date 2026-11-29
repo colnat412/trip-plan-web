@@ -9,6 +9,7 @@ import AppPageContainer from './AppPageContainer';
 import AppPageLoadingProvider from '@/base/providers/AppPageLoadingProvider';
 import { SEGMENTED_RADIUS } from '@/base/theme/segmented-control';
 import { getTabIndex, isSameTabSection } from '@/base/utils/tab-section';
+import AppNavigationContent from './AppNavigationContent';
 
 // Fade content without shifting the layout or viewport-fixed actions.
 const revealContent = keyframes`from { opacity: 0.35; } to { opacity: 1; }`;
@@ -36,6 +37,7 @@ export default function AppTabSection({ navigation, children, contained = false 
       }}>
         {navigation}
       </Box>
+      <AppNavigationContent contained={contained}>
       <AppPageLoadingProvider scope="section" contained={contained}>
         <Box key={pathname} sx={{
           ...contentColumn, position: 'relative', ...(contained && { flex: '1 1 0', overflow: 'hidden' }),
@@ -45,6 +47,7 @@ export default function AppTabSection({ navigation, children, contained = false 
           {children}
         </Box>
       </AppPageLoadingProvider>
+      </AppNavigationContent>
     </AppPageContainer>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { type FormEvent, useRef, useState } from 'react';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import {
   AppButton,
@@ -135,11 +135,11 @@ const ProfileForm = ({
   return (
     <Box component="form" onSubmit={handleSubmit} aria-busy={isSaving} noValidate>
       <Stack spacing={inline ? 2 : 2.5} useFlexGap>
-        {inline ? <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: 'flex-start', minWidth: 0 }}>
-          {avatarField}
-          <Stack spacing={1} useFlexGap sx={{ flex: 1, minWidth: 0 }}>
+        {inline ? <Stack spacing={2} useFlexGap sx={{ minWidth: 0 }}>
+          <Box sx={{ alignSelf: 'center' }}>{avatarField}</Box>
+          <Stack spacing={1.5} useFlexGap sx={{ minWidth: 0 }}>
             {nameField}
-            <Typography sx={{ fontSize: 13, color: 'text.secondary', overflowWrap: 'anywhere' }}>{profile?.email}</Typography>
+            <AppTextField label={t('email')} value={profile?.email || ''} size="small" disabled />
           </Stack>
         </Stack> : <>
           {avatarField}

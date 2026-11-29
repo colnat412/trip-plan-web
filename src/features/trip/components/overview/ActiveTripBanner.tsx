@@ -2,8 +2,6 @@
 
 import type { ReactNode } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
-import { alpha } from '@mui/material/styles';
-import { tonalSurface } from '@/base/theme/surfaces';
 import CalendarTodayRoundedIcon from '@mui/icons-material/CalendarTodayRounded';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
 import { useTranslations } from 'next-intl';
@@ -14,7 +12,7 @@ import { useTripContext } from '../../context/TripContext';
 import { useActiveTripMembers } from '../../hooks/useTripMembers';
 import type { Trip } from '../../types';
 import TripWeatherText from './TripWeatherText';
-import { getTripCoverUrl } from '../../utils/trip-cover';
+import TripCover from './TripCover';
 
 // Only the decorative seam is masked; text and member controls remain untouched.
 const TICKET_EDGE_MASK = 'radial-gradient(circle 10px at left center, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at right center, transparent 98%, #000) right / 51% 100% no-repeat';
@@ -31,7 +29,6 @@ const ActiveTripBanner = ({
   notice,
 }: ActiveTripBannerProps) => {
   const tMembers = useTranslations('members');
-  const coverUrl = getTripCoverUrl(trip);
   const { openMembers, isMembersOpen } = useTripContext();
   const { activeMembers, isLoading, isStale, error } = useActiveTripMembers({
     tripId: trip.id,
@@ -49,65 +46,14 @@ const ActiveTripBanner = ({
         flexShrink: 0,
       }}
     >
-      <Box
-        sx={(theme) => ({
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          minHeight: compact ? { xs: 160, md: 190 } : { xs: 300, md: 340 },
-          gap: compact ? 2 : 5,
-          p: compact ? { xs: 2, sm: 2.5 } : { xs: 2.5, sm: 4, md: 5 },
-          ...tonalSurface(theme, 22),
-          color: theme.palette.common.white,
-          backgroundColor: alpha(theme.palette.common.black, 0.64),
-          backgroundImage: `url(${JSON.stringify(coverUrl)})`,
-          backgroundBlendMode: 'multiply',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        })}
-      >
-        <Stack
-          direction="row"
-          useFlexGap
-          spacing={1}
-          sx={{
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            justifyContent: 'flex-end',
-          }}
-        >
-
-          <AppAvatarStack
-            items={!isStale && !error ? activeMembers : []}
-            loading={isLoading || (isStale && !error)}
-            label={
-              error || isStale
-                ? tMembers('dialogTitle')
-                : tMembers('viewMembers', { count: activeMembers.length })
-            }
-            onClick={() => openMembers(false)}
-          />
-        </Stack>
-        <Stack spacing={compact ? 1 : 2}>
-          {notice}
-          <Typography
-            component="h1"
-            sx={{
-              fontFamily: 'var(--font-display)',
-              fontSize: compact
-                ? { xs: '22px', sm: '24px', lg: '26px' }
-                : { xs: '26px', sm: '32px', lg: '36px' },
-              fontWeight: 700,
-              lineHeight: 1.12,
-              color: 'inherit',
-              overflowWrap: 'anywhere',
-              maxWidth: 960,
-            }}
-          >
-            {trip.name}
-          </Typography>
-        </Stack>
-      </Box>
+      <TripCover trip={trip} size={compact ? 'compact' : 'full'} notice={notice} actions={
+        <AppAvatarStack
+          items={!isStale && !error ? activeMembers : []}
+          loading={isLoading || (isStale && !error)}
+          label={error || isStale ? tMembers('dialogTitle') : tMembers('viewMembers', { count: activeMembers.length })}
+          onClick={() => openMembers(false)}
+        />
+      } />
       <Box aria-hidden="true" sx={{
         height: 24, display: 'flex', alignItems: 'center', px: compact ? 2 : 3,
         bgcolor: 'background.paper', mask: TICKET_EDGE_MASK, WebkitMask: TICKET_EDGE_MASK,

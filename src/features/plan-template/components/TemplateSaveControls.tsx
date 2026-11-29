@@ -86,6 +86,7 @@ interface TemplateSaveButtonProps {
   onImage?: boolean;
   compact?: boolean;
   showCount?: boolean;
+  hideZeroCount?: boolean;
   likeCount?: number;
 }
 
@@ -95,6 +96,7 @@ export function TemplateSaveButton({
   onImage = false,
   compact = false,
   showCount = false,
+  hideZeroCount = false,
   likeCount,
 }: TemplateSaveButtonProps) {
   const state = useContext(SaveContext);
@@ -102,7 +104,7 @@ export function TemplateSaveButton({
   if (!state) return null;
   const saved = state.savedIds.includes(id);
   const count = state.getLikeCount(id, likeCount);
-  const hasCount = showCount && typeof count === 'number' && Number.isFinite(count) && count >= 0;
+  const hasCount = showCount && typeof count === 'number' && Number.isFinite(count) && count >= (hideZeroCount ? 1 : 0);
   const countLabel = hasCount ? t('likesCount', { count }) : '';
   const heart = <Box component="span" className="template-save-icon">
     {saved ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}

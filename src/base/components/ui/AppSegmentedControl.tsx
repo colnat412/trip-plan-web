@@ -4,6 +4,7 @@ import type { ReactNode, KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { Box, ButtonBase, Tooltip, Typography, type SxProps, type Theme } from '@mui/material';
 import { segmentedFrame, segmentedIndicator, SEGMENTED_GAP, SEGMENTED_PADDING, SEGMENTED_RADIUS } from '@/base/theme/segmented-control';
+import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 
 export interface AppSegmentOption<T extends string | number> {
   value: T;
@@ -27,7 +28,10 @@ export interface AppSegmentedControlProps<T extends string | number> {
 export default function AppSegmentedControl<T extends string | number>({
   options, value, label, onChange, disabled = false, sx, buttonSx,
 }: AppSegmentedControlProps<T>) {
-  const activeIndex = options.findIndex(option => option.value === value);
+  const { pathname, isNavigating, navigate } = useAppNavigation();
+  const pendingOption = isNavigating ? options.find(option => option.href?.split(/[?#]/, 1)[0] === pathname) : undefined;
+  const selectedValue = pendingOption?.value ?? value;
+  const activeIndex = options.findIndex(option => option.value === selectedValue);
   const navigation = options.some(option => option.href);
   const moveFocus = (event: KeyboardEvent<HTMLElement>) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -48,7 +52,7 @@ export default function AppSegmentedControl<T extends string | number>({
       opacity: disabled ? 0.45 : 1,
     })} />}
     {options.map(option => {
-      const selected = option.value === value;
+      const selected = option.value === selectedValue;
       const unavailable = disabled || option.disabled;
       const content = typeof option.label === 'string' || typeof option.label === 'number'
         ? <Typography component="span" noWrap title={String(option.label)} sx={{ fontSize: 14, lineHeight: 1.5, fontWeight: selected ? 600 : 500, minWidth: 0 }}>{option.label}</Typography>
@@ -75,7 +79,8 @@ export default function AppSegmentedControl<T extends string | number>({
         children: content,
       };
       const button = option.href
-        ? <ButtonBase {...props} component={Link} href={option.href} scroll={false} aria-current={selected ? 'page' : undefined} />
+        ? <ButtonBase {...props} component={Link} href={option.href} scroll={false} aria-current={selected ? 'page' : undefined}
+            onNavigate={(event: { preventDefault(): void }) => { if (navigate) { event.preventDefault(); navigate(option.href!, { scroll: false }); } }} />
         : <ButtonBase {...props} type="button" aria-pressed={selected} onClick={() => { if (!unavailable && !selected) onChange?.(option.value); }} />;
       return <Tooltip key={option.value} title={option.ariaLabel ?? ''} disableHoverListener={unavailable}>{button}</Tooltip>;
     })}

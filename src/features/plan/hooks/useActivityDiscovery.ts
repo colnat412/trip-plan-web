@@ -12,6 +12,7 @@ const useActivityDiscovery = (
   disabled: boolean,
 ) => {
   const context = destination.trim();
+  const settledContext = useDebouncedValue(context);
   const term = input.trim();
   const debouncedTerm = useDebouncedValue(term);
   const locale = useLocale();
@@ -21,7 +22,7 @@ const useActivityDiscovery = (
     context.length >= 2 &&
     term.length !== 1 &&
     (category !== 'OTHER' || term.length >= 2);
-  const enabled = canSearch && term === debouncedTerm;
+  const enabled = canSearch && term === debouncedTerm && context === settledContext;
   const query = useQueryGet<{ predictions: MapPlacePrediction[] }>({
     queryKey: ['maps', 'discovery', context, category, debouncedTerm, language],
     endPoint: '/maps/discovery',

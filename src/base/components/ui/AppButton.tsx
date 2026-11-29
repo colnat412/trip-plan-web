@@ -5,6 +5,7 @@ import { Box, Button, ButtonProps } from "@mui/material";
 import AppLoadingIndicator from "./AppLoadingIndicator";
 
 import type { AnchorHTMLAttributes } from "react";
+import type { LinkProps } from "next/link";
 import type { Theme } from "@mui/material/styles";
 import { brandSurface, selectedSurface } from '@/base/theme/surfaces';
 import { interactionTransition } from '@/base/theme/interactions';
@@ -248,6 +249,7 @@ export interface AppButtonProps extends Omit<ButtonProps, "color" | "variant">,
     wrapLabel?: boolean;
     selected?: boolean;
     scroll?: boolean;
+    onNavigate?: LinkProps['onNavigate'];
   }
 
 const AppButton = ({

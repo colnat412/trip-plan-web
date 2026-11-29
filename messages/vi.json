@@ -101,7 +101,7 @@
       "expenses": "Tài chính",
       "settlement": "Chia tiền",
       "ai": "Trợ lý AI",
-      "templates": "Thư viện lịch trình",
+      "templates": "Khám phá",
       "savedTemplates": "Lịch trình đã lưu",
       "myTemplates": "Mẫu của tôi",
       "settings": "Cài đặt",
@@ -564,7 +564,7 @@
     "pageTitle": "Cá nhân",
     "editProfile": "Chỉnh sửa thông tin",
     "backToProfile": "Về trang cá nhân",
-    "collections": "Bộ sưu tập của bạn"
+    "collections": "Bộ sưu tập"
   },
   "userMenu": {
     "profile": "Thông tin tài khoản",
@@ -1527,6 +1527,7 @@
     "useWholeItinerary": "Dùng cả lịch trình",
     "addPlaceShort": "Thêm",
     "copyItinerary": "Sao chép",
+    "useThisItinerary": "Dùng lịch trình này",
     "copyItineraryLabel": "Sao chép cả lịch trình"
   },
   "quickCreate": {
@@ -1820,6 +1821,28 @@
     "verificationExpired": "Phiên đặt lại mật khẩu đã hết hạn. Vui lòng xác thực lại."
   },
   "explore": {
+    "tripDestinationRequired": "Chuyến đi chưa có điểm đến để gợi ý địa điểm.",
+    "publicTag": "Công khai",
+    "addingToTrip": "Đang bổ sung cho chuyến đi",
+    "changeTargetTrip": "Đổi chuyến đi",
+    "chooseTargetTrip": "Chọn chuyến đi",
+    "chooseTripForPlaces": "Chọn chuyến đi để thêm các địa điểm yêu thích.",
+    "viewCurrentItinerary": "Xem lịch trình của bạn",
+    "searchTargetTrips": "Tìm chuyến đi của bạn",
+    "placeFilters": "Lọc địa điểm",
+    "showResults": "Xem kết quả",
+    "discover": "Khám phá",
+    "discoverPlaces": "Khám phá địa điểm",
+    "destination": "Bạn muốn đi đâu?",
+    "destinationExample": "Ví dụ: Đà Lạt",
+    "refinePlaces": "Tìm thêm trong danh mục",
+    "chooseDestination": "Nhập điểm đến để xem gợi ý theo danh mục",
+    "enterMoreCharacters": "Nhập ít nhất 2 ký tự để tìm kiếm",
+    "enterPlaceKeyword": "Nhập từ khóa cho danh mục Khác",
+    "viewPlace": "Xem địa điểm",
+    "collapseBrowse": "Thu gọn danh sách",
+    "expandBrowse": "Mở rộng danh sách",
+    "emptyPlans": "Chưa có lịch trình phù hợp.",
     "search": "Tìm địa điểm",
     "itineraries": "Lịch trình",
     "signIn": "Đăng nhập",
@@ -1863,7 +1886,7 @@
     "showPublished": "Hiện lại lịch trình trên map",
     "clearPublished": "Bỏ chọn lịch trình",
     "pickedPosition": "Vị trí đã chọn",
-    "addToCurrentPlan": "Thêm vào plan hiện tại",
+    "addToCurrentPlan": "Thêm vào chuyến đi",
     "noMapResults": "Không có địa điểm phù hợp.",
     "mapSearchFailed": "Không tải được kết quả tìm địa điểm.",
     "mapSearchLogin": "Đăng nhập để tìm địa điểm"

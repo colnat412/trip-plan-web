@@ -25,6 +25,7 @@ import AppPageLoadingProvider from '@/base/providers/AppPageLoadingProvider';
 import { contentColumn } from '@/base/theme/content-layout';
 import { pageBackground } from '@/base/theme/page-background';
 import { isProfilePath } from '@/base/utils/navigation';
+import AppNavigationContent from './AppNavigationContent';
 
 export interface AppShellProps {
   children: ReactNode;
@@ -103,12 +104,14 @@ const AppShell = ({
           pr: 'env(safe-area-inset-right, 0px)',
         })}
       >
+        <AppNavigationContent contained={pathname === '/notes' || pathname === '/explore'} preserveTabs>
         <AppPageLoadingProvider contained={pathname === '/notes' || pathname === '/explore'}>
           <NotificationTargetContent>
             {tripWorkspace && withAccount ? <AppTripWorkspace>{children}</AppTripWorkspace> : children}
           </NotificationTargetContent>
           {withAccount && !tabSection && !isLibrary && !isProfilePath(pathname) && <GlobalLoadingHost />}
         </AppPageLoadingProvider>
+        </AppNavigationContent>
       </Box>
       {!tripWorkspace && <AppBottomNavigation guest={!withAccount} />}
       {withAccount && <CreateTripHost />}

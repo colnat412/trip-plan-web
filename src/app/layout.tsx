@@ -15,6 +15,7 @@ import {
 import AppThemeProvider from '@/base/providers/AppThemProvider';
 import AppInstallListener from '@/base/components/pwa/AppInstallListener';
 import AppStartupHost from '@/base/components/layout/AppStartupHost';
+import AppNavigationProvider from '@/base/providers/AppNavigationProvider';
 
 import './globals.css';
 
@@ -68,12 +69,14 @@ const RootLayout = async ({ children }: RootLayoutProps) => {
         <NextIntlClientProvider>
           <AppThemeProvider>
             <AppStartupHost />
-            <AppShell
-              sidebarDisabledPaths={sidebarDisabledPaths}
-              hasSession={hasSession}
-            >
-              {children}
-            </AppShell>
+            <AppNavigationProvider>
+              <AppShell
+                sidebarDisabledPaths={sidebarDisabledPaths}
+                hasSession={hasSession}
+              >
+                {children}
+              </AppShell>
+            </AppNavigationProvider>
           </AppThemeProvider>
         </NextIntlClientProvider>
       </body>

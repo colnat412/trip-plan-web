@@ -9,6 +9,7 @@ import { tonalSurface } from '@/base/theme/surfaces';
 import { AppCard } from '@/base/components/ui';
 import { TemplateSaveButton } from './TemplateSaveControls';
 import { safeHttpUrl } from '@/base/utils';
+import { DEFAULT_TRAVEL_IMAGE } from '@/base/constants/media';
 import type { TemplateCardData } from '../types';
 
 interface TemplateCardProps {
@@ -22,7 +23,7 @@ const TemplateCard = ({
 }: TemplateCardProps) => {
   const router = useRouter();
   const t = useTranslations('planTemplate');
-  const coverUrl = safeHttpUrl(template.coverUrl);
+  const coverUrl = safeHttpUrl(template.coverUrl) ?? DEFAULT_TRAVEL_IMAGE;
   const href = `/templates/${template.id}`;
 
   return (
@@ -43,11 +44,9 @@ const TemplateCard = ({
         cursor: 'pointer',
         WebkitTapHighlightColor: 'transparent',
         ...tonalSurface(theme, 22),
-        color: coverUrl ? theme.palette.common.white : tonalSurface(theme).color,
-        backgroundColor: coverUrl
-          ? alpha(theme.palette.common.black, 0.64)
-          : tonalSurface(theme, 22).backgroundColor,
-        backgroundImage: coverUrl ? `url(${JSON.stringify(coverUrl)})` : 'none',
+        color: theme.palette.common.white,
+        backgroundColor: alpha(theme.palette.common.black, 0.64),
+        backgroundImage: `url(${JSON.stringify(coverUrl)})`,
         backgroundBlendMode: 'multiply',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
@@ -60,7 +59,7 @@ const TemplateCard = ({
       }}
     >
       <Box data-template-save sx={{ display: 'flex', justifyContent: 'flex-end', p: 0.5 }}>
-        <TemplateSaveButton id={template.id} iconOnly onImage={Boolean(coverUrl)} compact={compact} showCount likeCount={template.likeCount} />
+        <TemplateSaveButton id={template.id} iconOnly onImage compact={compact} showCount likeCount={template.likeCount} />
       </Box>
       <Box
         component={Link}

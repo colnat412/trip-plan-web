@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Box, ButtonBase, Tooltip, Typography } from '@mui/material';
-import { usePathname } from 'next/navigation';
+import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 import { useTranslations } from 'next-intl';
 import { isAppNavigationActive, MOBILE_PRIMARY_NAVIGATION_ITEMS, DESKTOP_NAV_BREAKPOINT } from './navigation/config';
 import { SEGMENTED_RADIUS } from '@/base/theme/segmented-control';
@@ -13,7 +13,7 @@ import AppProfileNavigationAvatar from './AppProfileNavigationAvatar';
 interface AppBottomNavigationProps { guest?: boolean }
 
 const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
-  const pathname = usePathname();
+  const { pathname, navigate } = useAppNavigation();
   const t = useTranslations('navigation');
   const items = MOBILE_PRIMARY_NAVIGATION_ITEMS.filter(item => !guest || item.id !== 'profile');
   const activeIndex = items.findIndex(item => isAppNavigationActive(pathname, item));
@@ -44,6 +44,7 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
         {items.map(item => {
           const active = isAppNavigationActive(pathname, item);
           return <Tooltip key={item.id} title={t(`mobile.${item.id}`)}><ButtonBase component={Link} href={item.href}
+            onNavigate={(event: { preventDefault(): void }) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
             aria-label={t(`mobile.${item.id}`)} aria-current={active ? 'page' : undefined}
             sx={{ position: 'relative', minWidth: 44, minHeight: 44, gap: active ? 0.5 : 0, px: 1, borderRadius: SEGMENTED_RADIUS, cornerShape: 'round',
               color: active ? 'primary.main' : 'text.secondary',

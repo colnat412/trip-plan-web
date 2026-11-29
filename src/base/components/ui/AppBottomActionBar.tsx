@@ -1,7 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
 import { Box } from "@mui/material";
-import { glassSurface } from "@/base/theme/surfaces";
 interface AppBottomActionBarProps {
   children: ReactNode;
 }
@@ -23,18 +22,15 @@ export default function AppBottomActionBar({
       })}
     >
       <Box
-        sx={(theme) => ({
-          ...glassSurface(theme, "navigation"),
+        sx={{
           width: "100%",
           maxWidth: 1040,
           minWidth: 0,
-          p: 1,
           display: "flex",
           gap: 1,
           alignItems: "center",
-          borderRadius: "var(--app-radius-control)",
           pointerEvents: "auto",
-        })}
+        }}
       >
         {children}
       </Box>
