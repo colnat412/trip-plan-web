@@ -3,7 +3,7 @@
 import { contentColumn } from '@/base/theme/content-layout';
 import AppErrorState from '@/base/components/ui/AppErrorState';
 
-import { AppPagination, AppLoadingState, AppEmptyState, AppPageHeader, AppButton } from '@/base/components/ui';
+import { AppPagination, AppLoadingState, AppEmptyState, AppBackHeader, AppButton } from '@/base/components/ui';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Box, Stack } from '@mui/material';
@@ -14,8 +14,9 @@ import { useTranslations } from 'next-intl';
 import useMyTemplates from '../hooks/useMyTemplates';
 import { useUnpublishPlanTemplate } from '../hooks/usePlanTemplateMutation';
 import MyTemplateCard from './MyTemplateCard';
-const MyTemplates = () => {
+const MyTemplates = ({ embedded = false }: { embedded?: boolean }) => {
   const t = useTranslations('planTemplate');
+  const profile = useTranslations('profile');
   const [page, setPage] = useState(1);
   const query = useMyTemplates({ page });
   const unpublish = useUnpublishPlanTemplate({
@@ -26,7 +27,16 @@ const MyTemplates = () => {
   const currentData = query.error ? null : query.listing;
   return (
       <Stack spacing={2} sx={contentColumn}>
-        <AppPageHeader
+        {embedded ? (
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <AppButton component={Link} href="/plan" intent="primary" size="medium" startIcon={<PublishRoundedIcon />} wrapLabel>
+              {t('publishNew')}
+            </AppButton>
+          </Box>
+        ) : <AppBackHeader
+          backHref="/profile"
+          backLabel={profile('backToProfile')}
+          titleAlign="left"
           title={t('mine')}
           actions={
             <AppButton
@@ -40,7 +50,7 @@ const MyTemplates = () => {
               {t('publishNew')}
             </AppButton>
           }
-        />
+        />}
         {query.error && (
           <AppErrorState status={query.error.status} onRetry={() => query.refetch()} compact />
         )}
@@ -57,13 +67,14 @@ const MyTemplates = () => {
           {currentData?.content.map((item) => (
             <Box key={item.id} sx={{ minWidth: 0, display: 'flex', flex: {
               xs: '0 0 100%', sm: '0 0 calc((100% - 16px) / 2)',
-              lg: '0 0 calc((100% - 32px) / 3)', xl: '0 0 calc((100% - 48px) / 4)',
+              lg: embedded ? '0 0 calc((100% - 16px) / 2)' : '0 0 calc((100% - 32px) / 3)',
+              xl: embedded ? '0 0 calc((100% - 16px) / 2)' : '0 0 calc((100% - 48px) / 4)',
             } }}>
               <MyTemplateCard template={item} isUnpublishing={unpublish.isPending} onUnpublish={unpublish.mutate} />
             </Box>
           ))}
         </Box>
-        {(currentData?.totalPages ?? 0) > 0 && (
+        {(currentData?.totalPages ?? 0) > 1 && (
           <AppPagination
             page={page}
             count={currentData!.totalPages}

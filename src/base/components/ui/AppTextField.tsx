@@ -18,14 +18,31 @@ const AppTextField = ({
   const searchSx =
     variantType === 'search'
       ? {
-          '& .MuiOutlinedInput-root': {
+          '& .MuiOutlinedInput-root.MuiInputBase-root': {
             borderRadius: 'var(--app-radius-control)',
             bgcolor: 'background.paper',
             height: 38,
             minHeight: '38px !important',
             fontSize: { xs: '16px', sm: '13px' },
+            '&.MuiInputBase-adornedStart': {
+              paddingLeft: '14px',
+            },
+            '&.MuiAutocomplete-inputRoot': {
+              paddingTop: 0,
+              paddingBottom: 0,
+            },
+            '& .MuiInputAdornment-positionStart': {
+              color: 'text.secondary',
+              marginRight: 1,
+              '& .MuiSvgIcon-root': { fontSize: 18 },
+            },
             '& fieldset': {
               borderColor: 'divider',
+              ...(!textFieldProps.label && {
+                // Unlabelled search fields need no space for MUI's floating legend.
+                top: 0,
+                '& legend': { display: 'none' },
+              }),
             },
             '&:hover fieldset': {
               borderColor: 'primary.main',

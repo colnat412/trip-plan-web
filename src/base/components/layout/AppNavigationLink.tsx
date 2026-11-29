@@ -6,7 +6,9 @@ import Link from 'next/link';
 import { ButtonBase, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import type { AppNavigationItem } from './navigation/config';
+import AppProfileNavigationAvatar from './AppProfileNavigationAvatar';
 import { interactionTransition } from '@/base/theme/interactions';
+import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 
 interface AppNavigationLinkProps {
   item: AppNavigationItem;
@@ -22,11 +24,13 @@ const AppNavigationLink = ({
   onNavigate,
 }: AppNavigationLinkProps) => {
   const t = useTranslations('navigation');
+  const { navigate } = useAppNavigation();
   return (
     <ButtonBase
       component={Link}
       href={item.href}
       onClick={onNavigate}
+      onNavigate={(event: { preventDefault(): void }) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
       aria-current={active ? 'page' : undefined}
       sx={(theme) => ({
         ...interactionTransition(theme, ['background-color', 'color']),
@@ -56,7 +60,7 @@ const AppNavigationLink = ({
         '& .MuiSvgIcon-root': { fontSize: '20px', flexShrink: 0 },
       })}
     >
-      {expanded && item.icon}
+      {item.id === 'profile' ? <AppProfileNavigationAvatar active={active} /> : expanded && item.icon}
       <Typography
         component="span"
         sx={{

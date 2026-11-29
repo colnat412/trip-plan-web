@@ -1,0 +1,68 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { Box, Stack } from "@mui/material";
+import { useTranslations } from "next-intl";
+import { AppSegmentedControl } from "@/base/components/ui";
+import type { MapPlacePrediction } from "@/base/types/maps";
+import type { ActivityCategory } from "@/base/constants";
+import type useExplorePlaces from "../hooks/useExplorePlaces";
+import type { ExploreItinerary } from "../types";
+import PublishedTripPicker from "./PublishedTripPicker";
+import ExplorePlaceSuggestions from "./ExplorePlaceSuggestions";
+import ExploreTripTarget from "./ExploreTripTarget";
+
+interface Props {
+  visible: boolean;
+  tab: "itineraries" | "places";
+  onTabChange: (tab: "itineraries" | "places") => void;
+  model: ReturnType<typeof useExplorePlaces>;
+  onChooseTrip: (trip: ExploreItinerary) => void;
+  onChoosePlace: (place: MapPlacePrediction, category: ActivityCategory) => void;
+  onSuggestionsChange: (value: { places: MapPlacePrediction[]; category: ActivityCategory }) => void;
+  onPanelInsetChange: (inset: number) => void;
+}
+const ExploreBrowseSheet = ({ visible, tab, onTabChange, model, onChooseTrip, onChoosePlace, onSuggestionsChange, onPanelInsetChange }: Props) => {
+  const t = useTranslations("explore");
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = panel.current;
+    if (!node || !visible) return;
+    const report = () => onPanelInsetChange(Math.max(0, window.innerHeight - node.getBoundingClientRect().top));
+    const observer = new ResizeObserver(report);
+    observer.observe(node);
+    window.addEventListener("resize", report);
+    report();
+    return () => { observer.disconnect(); window.removeEventListener("resize", report); onPanelInsetChange(0); };
+  }, [onPanelInsetChange, visible]);
+  return (
+    <Stack component="section" ref={panel} aria-label={t("discover")} hidden={!visible} inert={!visible}
+      spacing={1} useFlexGap
+      sx={{ display: visible ? "flex" : "none", pointerEvents: "none", minHeight: 0,
+        height: "auto" }}>
+      <Stack sx={{ minHeight: 0, overflow: "hidden", flex: "1 1 auto", pointerEvents: "auto",
+        bgcolor: tab === "places" ? "background.paper" : "transparent",
+        borderRadius: tab === "places" ? "var(--app-radius-panel)" : 0, boxShadow: tab === "places" ? 3 : "none" }}>
+      <Box sx={{ display: tab === "places" ? "block" : "none", px: 1.5, py: 1, flexShrink: 0 }}>
+        <ExploreTripTarget />
+      </Box>
+      <Box sx={{ flex: "1 1 auto",
+        p: tab === "places" ? 1.5 : 0, pt: tab === "places" ? 0.5 : 0, overflowY: "auto", minHeight: 0, overscrollBehavior: "contain" }}>
+        <Box hidden={tab !== "itineraries"} sx={{ display: tab === "itineraries" ? "block" : "none" }}>
+          <PublishedTripPicker model={model} onChoose={onChooseTrip} />
+        </Box>
+        <Stack hidden={tab !== "places"} spacing={1} useFlexGap sx={{ display: tab === "places" ? "flex" : "none", minWidth: 0 }}>
+            <ExplorePlaceSuggestions active={visible && tab === "places"} onChoose={onChoosePlace}
+              onSuggestionsChange={onSuggestionsChange} />
+        </Stack>
+      </Box>
+      </Stack>
+      <Box sx={{ display: { xs: "block", md: "none" }, alignSelf: "center", width: "min(100%, 320px)", flexShrink: 0, pointerEvents: "auto" }}>
+        <AppSegmentedControl value={tab} label={t("discover")}
+          options={[{ value: "itineraries", label: t("itineraries") }, { value: "places", label: t("places") }]}
+          onChange={onTabChange}
+          />
+      </Box>
+    </Stack>
+  );
+};
+export default ExploreBrowseSheet;
