@@ -1,11 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { Box } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import {
-  AppLocationMap, AppLoadingIndicator, AppInteractiveMap,
+  AppButton, AppLoadingIndicator, AppInteractiveMap,
 } from '@/base/components/ui';
+import { useMapLocation } from '@/base/hooks';
 import usePlanMapStops from '../hooks/usePlanMapStops';
 import type { PlanActivity } from '../types';
 
@@ -26,11 +27,16 @@ const PlanMapPanel = ({
   activities, destination = '', loadingActivities = false, bottomInset = 0,
 }: PlanMapPanelProps) => {
   const t = useTranslations('plan.map');
+  const locationText = useTranslations('locationMap');
+  const mapText = useTranslations('interactiveMap');
   const [selectedId, setSelectedId] = useState('');
   const { stops, loading } = usePlanMapStops(
     loadingActivities ? [] : activities, destination,
   );
-  const busy = loading || loadingActivities;
+  const showDestination = !loading && !loadingActivities && stops.length === 0;
+  const fallback = useMapLocation(showDestination ? destination.trim() : '');
+  const busy = loading || loadingActivities || fallback.loading;
+  const destinationUnavailable = showDestination && !!destination.trim() && !fallback.loading && !fallback.location;
 
   return (
       <Box component="section" aria-busy={busy} sx={{
@@ -39,7 +45,7 @@ const PlanMapPanel = ({
         bgcolor: 'action.hover', overflow: 'hidden',
       }}>
         {/* Một bản đồ duy nhất luôn mounted: đổi ngày chỉ đổi điểm dừng và tự zoom vừa các điểm. */}
-        <AppInteractiveMap coordinates={stops[0]?.coordinates ?? DEFAULT_CENTER} title={t('title')}
+        <AppInteractiveMap coordinates={stops[0]?.coordinates ?? fallback.location?.coordinates ?? DEFAULT_CENTER} title={t('title')}
           stops={stops} selectedId={selectedId} onSelectStop={setSelectedId} bottomInset={bottomInset} />
         {busy ? (
           <Box sx={{
@@ -48,10 +54,14 @@ const PlanMapPanel = ({
           }}>
             <AppLoadingIndicator />
           </Box>
-        ) : stops.length === 0 && (
-          <Box sx={{ position: 'absolute', inset: 0, bottom: bottomInset, overflow: 'auto', bgcolor: 'background.paper' }}>
-            <AppLocationMap location={destination} />
-          </Box>
+        ) : destinationUnavailable && (
+          <Stack role="status" spacing={2} sx={{ position: 'absolute', inset: 0, bottom: bottomInset,
+            overflow: 'auto', bgcolor: 'background.paper', alignItems: 'center', justifyContent: 'center', p: 2 }}>
+            <Typography color="text.secondary">{locationText('unavailable')}</Typography>
+            <AppButton intent="secondary" onClick={() => { void fallback.refetch().catch(() => undefined); }}>
+              {mapText('retry')}
+            </AppButton>
+          </Stack>
         )}
 
       </Box>

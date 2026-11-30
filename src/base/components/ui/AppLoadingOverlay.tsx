@@ -2,6 +2,7 @@
 
 import { Backdrop, Box } from '@mui/material';
 import AppMascotLoading from './AppMascotLoading';
+import AppLoadingIndicator from './AppLoadingIndicator';
 
 export interface AppLoadingOverlayProps {
   open: boolean;
@@ -15,7 +16,7 @@ const AppLoadingOverlay = ({ open, message, scope = 'screen' }: AppLoadingOverla
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       gap: 1.5, flex: 1, minHeight: 0, minWidth: 0, py: 3,
     }}>
-      <AppMascotLoading message={message} />
+      <AppLoadingIndicator {...(message ? { 'aria-label': message } : {})} />
     </Box>
   ) : null
 ) : (

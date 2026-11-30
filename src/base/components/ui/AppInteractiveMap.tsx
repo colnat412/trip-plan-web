@@ -171,6 +171,14 @@ const AppInteractiveMap = ({
     map.fitBounds(bounds, { padding, maxZoom: 14, duration: 0 });
   }, [fitKey, styleVersion, fitVersion, unavailable, bottomInset]);
 
+  // Destination lookup can finish after initialization. Recenter the existing
+  // map when there are no itinerary stops instead of mounting a second map.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !styleReadyRef.current || unavailable || JSON.parse(fitKey).length) return;
+    map.jumpTo({ center: [coordinates.longitude, coordinates.latitude], zoom: 12 });
+  }, [coordinates.latitude, coordinates.longitude, fitKey, styleVersion, unavailable]);
+
   useEffect(() => {
     const map = mapRef.current;
     markersRef.current.forEach(({ id, marker }) => {

@@ -3,7 +3,7 @@
 import { Box, type BoxProps } from '@mui/material';
 import { useContext, useLayoutEffect } from 'react';
 import { AppPageLoadingContext } from '@/base/providers/AppPageLoadingProvider';
-import AppMascotLoading from './AppMascotLoading';
+import AppLoadingIndicator from './AppLoadingIndicator';
 
 interface AppLoadingStateProps extends BoxProps {
   pageOnly?: boolean;
@@ -34,7 +34,7 @@ const AppLoadingState = ({ sx, pageOnly = false, local = false, ...props }: AppL
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     >
-      <AppMascotLoading />
+      <AppLoadingIndicator />
     </Box>
   );
 };

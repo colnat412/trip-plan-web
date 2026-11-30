@@ -7,7 +7,7 @@ import {
   type SxProps,
   type Theme,
 } from '@mui/material';
-import AppMascot from './AppMascot';
+import { Box } from '@mui/material';
 
 export interface AppEmptyStateProps {
   title: ReactNode;
@@ -25,6 +25,7 @@ const AppEmptyState = ({
   description,
   action,
   illustration,
+  icon,
   compact = false,
   role = 'status',
   sx,
@@ -52,7 +53,12 @@ const AppEmptyState = ({
         spacing={1.5}
         sx={{ alignItems: 'center', minWidth: 0 }}
       >
-        {illustration ?? <AppMascot mood="empty_data" size={compact ? 64 : 104} />}
+        {illustration ?? (icon ? (
+          <Box aria-hidden="true" sx={{ display: 'flex', flexShrink: 0, color: 'text.secondary',
+            '& .MuiSvgIcon-root': { fontSize: compact ? 24 : 32 } }}>
+            {icon}
+          </Box>
+        ) : null)}
         <Stack
           spacing={0.5}
           sx={{

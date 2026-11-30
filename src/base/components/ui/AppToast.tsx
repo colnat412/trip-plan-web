@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
-import AppMascot from './AppMascot';
 import { Alert, Portal, Snackbar } from '@mui/material';
 
 export type AppToastSeverity = 'success' | 'info' | 'warning' | 'error';
@@ -52,7 +51,6 @@ const AppToast = ({
         <Alert
           severity={severity}
           variant="standard"
-          icon={<AppMascot size={44} mood={severity === 'info' ? 'welcome' : severity} />}
           onClose={onClose}
           sx={{
             bgcolor: 'background.paper',
