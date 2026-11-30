@@ -490,7 +490,7 @@
     "colCurrency": "Tiền tệ",
     "colStatus": "Trạng thái",
     "colActions": "Hành động",
-    "filterNamePlaceholder": "Tìm kiếm chuyến đi...",
+    "filterNamePlaceholder": "Tìm tên chuyến đi…",
     "filterDestinationPlaceholder": "Tìm điểm đến...",
     "viewTrip": "Xem / Chọn",
     "selected": "Đang chọn",
@@ -661,7 +661,6 @@
       "colActions": "Thao tác",
       "filterExpensePlaceholder": "Tìm kiếm chi tiêu...",
       "filterPayerPlaceholder": "Tìm người chi...",
-      "displayedRows": "{from}–{to} trên {count}",
       "dayTotal": ""
     },
     "row": {
@@ -905,7 +904,6 @@
     "noData": "Chưa có dữ liệu",
     "sortBy": "Sắp xếp theo {column}",
     "rowsPerPage": "Số dòng mỗi trang",
-    "displayedRows": "{from}–{to} trên {count}",
     "mobileControls": "Lọc và sắp xếp",
     "sortLabel": "Sắp xếp",
     "unsorted": "Mặc định",
@@ -1401,6 +1399,7 @@
     "backToAcceptance": "Quay lại xác nhận"
   },
   "planTemplate": {
+    "recommended": "Vi Vu gợi ý",
     "homeLibrary": "Lịch trình nổi bật",
     "durationLabel": "{days} ngày",
     "durationNightsLabel": "{days} ngày {nights} đêm",
@@ -1582,7 +1581,8 @@
   "interactiveMap": {
     "unavailable": "Chưa thể hiển thị bản đồ tương tác.",
     "retry": "Tải lại bản đồ",
-    "mapLabel": "Bản đồ địa điểm"
+    "mapLabel": "Bản đồ địa điểm",
+    "currentLocation": "Vị trí hiện tại của bạn"
   },
   "journey": {
     "destination": "Bạn muốn đi đâu?",
@@ -1821,6 +1821,7 @@
     "verificationExpired": "Phiên đặt lại mật khẩu đã hết hạn. Vui lòng xác thực lại."
   },
   "explore": {
+    "recommended": "Vi Vu gợi ý",
     "tripDestinationRequired": "Chuyến đi chưa có điểm đến để gợi ý địa điểm.",
     "publicTag": "Công khai",
     "addingToTrip": "Đang bổ sung cho chuyến đi",
@@ -1833,6 +1834,7 @@
     "showResults": "Xem kết quả",
     "discover": "Khám phá",
     "discoverPlaces": "Khám phá địa điểm",
+    "moreCategories": "Xem thêm {count} danh mục",
     "destination": "Bạn muốn đi đâu?",
     "destinationExample": "Ví dụ: Đà Lạt",
     "refinePlaces": "Tìm thêm trong danh mục",
@@ -1849,6 +1851,11 @@
     "all": "Tất cả",
     "places": "Địa điểm",
     "searchArea": "Tìm trong khu vực này",
+    "currentLocation": "Về vị trí hiện tại của bạn",
+    "locating": "Đang xác định vị trí…",
+    "locationDenied": "Bạn chưa cho phép truy cập vị trí. Hãy bật quyền vị trí cho trang web rồi thử lại.",
+    "locationTimeout": "Chưa xác định được vị trí kịp thời. Vui lòng thử lại.",
+    "locationUnavailable": "Không lấy được vị trí. Hãy bật dịch vụ vị trí và mở trang bằng HTTPS hoặc localhost.",
     "allAreas": "Mọi khu vực",
     "results": "{count} lịch trình đã tải",
     "loading": "Đang tải…",

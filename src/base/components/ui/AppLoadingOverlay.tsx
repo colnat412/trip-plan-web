@@ -2,7 +2,6 @@
 
 import { Backdrop, Box } from '@mui/material';
 import AppMascotLoading from './AppMascotLoading';
-import AppLoadingIndicator from './AppLoadingIndicator';
 
 export interface AppLoadingOverlayProps {
   open: boolean;
@@ -30,7 +29,7 @@ const AppLoadingOverlay = ({ open, message, scope = 'screen' }: AppLoadingOverla
       WebkitBackdropFilter: 'blur(12px)',
     })}
   >
-    <AppLoadingIndicator {...(message ? { 'aria-label': message } : {})} />
+    <AppMascotLoading message={message} />
   </Backdrop>
 );
 

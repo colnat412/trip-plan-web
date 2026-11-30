@@ -61,7 +61,7 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
         >
           {workspace ? <AppTripWorkspaceHeader /> : <><Box
             component={Link}
-            href="/overview"
+            href={pathname === '/explore' ? '/' : '/overview'}
             aria-label={t('homeLink')}
             sx={{
               display: 'inline-flex',

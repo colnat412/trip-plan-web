@@ -1,7 +1,6 @@
 "use client";
 import { IconButton, InputAdornment, Stack, Tooltip, Typography } from "@mui/material";
-import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
-import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
+import MyLocationRoundedIcon from "@mui/icons-material/MyLocationRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import RestaurantRoundedIcon from "@mui/icons-material/RestaurantRounded";
 import HotelRoundedIcon from "@mui/icons-material/HotelRounded";
@@ -14,11 +13,14 @@ import { PLACE_CATEGORIES, type ExploreItinerary } from "../types";
 import type useExplorePlaces from "../hooks/useExplorePlaces";
 import ExploreItineraryCard from "./ExploreItineraryCard";
 import { TemplateSaveProvider } from "@/features/plan-template/components/TemplateSaveControls";
+import { compactTouchTarget } from "@/base/theme/interactions";
 interface PublishedTripPickerProps {
   model: ReturnType<typeof useExplorePlaces>;
   onChoose: (trip: ExploreItinerary) => void;
+  onLocate: () => void;
+  locating: boolean;
 }
-const PublishedTripPicker = ({ model, onChoose }: PublishedTripPickerProps) => {
+const PublishedTripPicker = ({ model, onChoose, onLocate, locating }: PublishedTripPickerProps) => {
   const t = useTranslations("explore");
   return (
         <Stack spacing={1} useFlexGap sx={{ minWidth: 0 }}>
@@ -31,16 +33,13 @@ const PublishedTripPicker = ({ model, onChoose }: PublishedTripPickerProps) => {
                 htmlInput: { maxLength: 200, 'aria-label': t('searchPublished') },
                 input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon sx={{ color: "text.secondary", fontSize: 18 }} /></InputAdornment> },
               }} sx={{ flex: 1, minWidth: 0 }} />
-              <Tooltip title={t("searchArea")}>
-                <span><IconButton aria-label={t("searchArea")} disabled={!model.areaChanged} onClick={model.searchArea}
-                  sx={{ width: 44, height: 44, bgcolor: "background.paper", border: 1, borderColor: "divider", borderRadius: "var(--app-radius-control)",
-                    "&:hover, &.Mui-disabled": { bgcolor: "background.paper" } }}><MapOutlinedIcon /></IconButton></span>
+              <Tooltip title={t(locating ? "locating" : "currentLocation")}>
+                <span style={{ display: "flex" }}><IconButton aria-label={t(locating ? "locating" : "currentLocation")} disabled={locating} onClick={onLocate}
+                  aria-busy={locating}
+                  sx={{ ...compactTouchTarget, width: 38, height: 38, minWidth: 38, minHeight: 38, p: 0.5, bgcolor: "background.paper", border: 1, borderColor: "divider", borderRadius: "var(--app-radius-control)",
+                    "&::before": { ...compactTouchTarget["&::before"], top: -3, bottom: -3, insetInline: -3 },
+                    "&:hover, &.Mui-disabled": { bgcolor: "background.paper" } }}>{locating ? <AppLoadingIndicator /> : <MyLocationRoundedIcon sx={{ fontSize: 18 }} />}</IconButton></span>
               </Tooltip>
-              {model.area && <Tooltip title={t("allAreas")}>
-                <IconButton aria-label={t("allAreas")} onClick={model.resetArea}
-                  sx={{ width: 44, height: 44, bgcolor: "background.paper", border: 1, borderColor: "divider", borderRadius: "var(--app-radius-control)",
-                    "&:hover": { bgcolor: "background.paper" } }}><RestartAltRoundedIcon /></IconButton>
-              </Tooltip>}
             </Stack>
           <Stack
             direction="row"
@@ -93,7 +92,8 @@ const PublishedTripPicker = ({ model, onChoose }: PublishedTripPickerProps) => {
           {Boolean(model.items.length) && <TemplateSaveProvider ids={model.items.map((trip) => trip.id)}>
           <Stack direction="row" spacing={1} useFlexGap
             role="region" aria-label={t("communityTrips")} tabIndex={0}
-            sx={{ overflowX: "auto", minWidth: 0, pb: 0.5, scrollSnapType: "x proximity",
+            sx={{ overflowX: "auto", minWidth: 0, px: { xs: 0, md: 0.5 },
+              pt: { xs: 0, md: 0.5 }, pb: { xs: 0.5, md: 1 }, scrollSnapType: "x proximity",
               "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 } }}>
             {model.items.map((trip) => <ExploreItineraryCard key={trip.id} trip={trip}
               selected={model.selected?.id === trip.id} onChoose={onChoose} />)}

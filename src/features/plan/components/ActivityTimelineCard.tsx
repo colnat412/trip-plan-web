@@ -6,7 +6,7 @@ import { Box, ButtonBase, Tooltip, Typography } from '@mui/material';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
 import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded';
@@ -141,7 +141,7 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
               {
                 id: 'edit',
                 label: tDialog('editTitle'),
-                icon: <EditRoundedIcon fontSize="small" />,
+                icon: <AppEditIcon fontSize="small" />,
                 onClick: () => onEdit(activity),
               },
             ]

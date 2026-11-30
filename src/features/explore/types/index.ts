@@ -12,6 +12,7 @@ export interface PlacePin extends MapCoordinates {
   title: string;
 }
 export interface ExploreItinerary {
+  sourceType?: "COMMUNITY" | "ADMIN";
   id: string;
   title: string;
   destination: string;
@@ -20,6 +21,7 @@ export interface ExploreItinerary {
   likeCount: number;
   latitude: number | null;
   longitude: number | null;
+  categories?: string[];
 }
 
 export interface ExploreMapSelection extends PlacePin {

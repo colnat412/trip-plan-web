@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useId, useState } from 'react';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import { useTranslations } from 'next-intl';
 import { AppButton, AppDialog } from '@/base/components/ui';
 import { useActiveTripMembers } from '@/features/trip/hooks/useTripMembers';
@@ -44,7 +44,7 @@ const EditExpenseDialog = ({
       title={t('dialog.editTitle')}
       titleAlign="left"
       paperSx={expenseFormPaperSx}
-      icon={<EditRoundedIcon color="primary" />}
+      icon={<AppEditIcon color="primary" />}
       maxWidth="sm"
       actions={
         <>

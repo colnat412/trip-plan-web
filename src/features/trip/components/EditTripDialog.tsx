@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import EditCalendarRoundedIcon from '@mui/icons-material/EditCalendarRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import { useTranslations } from 'next-intl';
 
 import { AppDialog, AppToast } from '@/base/components/ui';
@@ -35,7 +35,7 @@ const EditTripDialog = ({
         closeDisabled={busy}
         title={t('editTitle')}
         // description={t('editDescription')}
-        icon={<EditCalendarRoundedIcon />}
+        icon={<AppEditIcon />}
         maxWidth="sm"
       >
         {open && trip && (

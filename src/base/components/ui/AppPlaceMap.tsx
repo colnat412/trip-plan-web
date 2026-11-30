@@ -28,6 +28,8 @@ export interface AppPlaceMapProps {
   onBoundsChange?: (bounds: PlaceMapBounds) => void;
   onPick?: (coordinates: MapCoordinates) => void;
   picked?: MapCoordinates | null;
+  currentLocation?: MapCoordinates | null;
+  locationVersion?: number;
 }
 // A dedicated clustered layer avoids itinerary numbering/route lines and keeps existing consumers intact.
 export default function AppPlaceMap({
@@ -40,6 +42,8 @@ export default function AppPlaceMap({
   onBoundsChange,
   onPick,
   picked,
+  currentLocation,
+  locationVersion = 0,
 }: AppPlaceMapProps) {
   const t = useTranslations("interactiveMap");
   const theme = useTheme();
@@ -53,12 +57,15 @@ export default function AppPlaceMap({
     time: number;
   }>({ token: focusVersion ?? null, inset: 0, time: 0 });
   const markerRef = useRef<Marker | null>(null);
+  const locationMarkerRef = useRef<Marker | null>(null);
+  const locationInset = useRef(bottomInset);
   const popupRef = useRef<import("maplibre-gl").Popup | null>(null);
   const [ready, setReady] = useState(0);
   const [failed, setFailed] = useState(false);
   const color = theme.palette.primary.main;
   useEffect(() => {
     callbacks.current = { onSelect, onBoundsChange, onPick };
+    locationInset.current = bottomInset;
   });
   useEffect(() => {
     if (failed) return;
@@ -288,6 +295,8 @@ export default function AppPlaceMap({
       clearTimeout(timer);
       observer?.disconnect();
       markerRef.current?.remove();
+      locationMarkerRef.current?.remove();
+      locationMarkerRef.current = null;
       popupRef.current?.remove();
       markerRef.current = null;
       mapRef.current = null;
@@ -388,6 +397,27 @@ export default function AppPlaceMap({
     bottomInset,
     focusVersion,
   ]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || failed || !currentLocation || !locationVersion) return;
+    let active = true;
+    void import("maplibre-gl").then(library => {
+      if (!active) return;
+      locationMarkerRef.current?.remove();
+      locationMarkerRef.current = new library.Marker({ color: theme.palette.info.main })
+        .setLngLat([currentLocation.longitude, currentLocation.latitude]).addTo(map);
+      const marker = locationMarkerRef.current.getElement();
+      marker.setAttribute("role", "img");
+      marker.setAttribute("aria-label", t("currentLocation"));
+      popupRef.current?.remove();
+      map.easeTo({
+        center: [currentLocation.longitude, currentLocation.latitude], zoom: 14,
+        duration: reducedMotion ? 0 : 300,
+        offset: [0, -Math.min(locationInset.current, Math.max(0, map.getCanvas().clientHeight - 160)) / 2],
+      });
+    });
+    return () => { active = false; };
+  }, [currentLocation, locationVersion, ready, failed, reducedMotion, theme.palette.info.main, t]);
   if (failed)
     return (
       <Stack

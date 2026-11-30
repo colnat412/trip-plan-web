@@ -2,7 +2,7 @@
 
 import { Avatar, Chip, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 
 import { AppButton } from '@/base/components/ui';
@@ -55,7 +55,7 @@ const TripMemberRow = ({
     menuItems.push({
       id: 'edit-role',
       label: t('actions.changeRole'),
-      icon: <EditRoundedIcon fontSize="small" />,
+      icon: <AppEditIcon fontSize="small" />,
       onClick: () => onEditRole(member),
     });
   }

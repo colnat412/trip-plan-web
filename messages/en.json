@@ -490,7 +490,7 @@
     "colCurrency": "Currency",
     "colStatus": "Status",
     "colActions": "Actions",
-    "filterNamePlaceholder": "Search trips...",
+    "filterNamePlaceholder": "Search trip names…",
     "filterDestinationPlaceholder": "Search destinations...",
     "viewTrip": "View / Select",
     "selected": "Selected",
@@ -661,7 +661,6 @@
       "colActions": "Actions",
       "filterExpensePlaceholder": "Search expenses...",
       "filterPayerPlaceholder": "Search payer...",
-      "displayedRows": "{from}–{to} of {count}",
       "dayTotal": "Day total"
     },
     "row": {
@@ -905,7 +904,6 @@
     "noData": "No data available",
     "sortBy": "Sort by {column}",
     "rowsPerPage": "Rows per page",
-    "displayedRows": "{from}–{to} of {count}",
     "mobileControls": "Filter and sort",
     "sortLabel": "Sort by",
     "unsorted": "Default",
@@ -1401,6 +1399,7 @@
     "backToAcceptance": "Back to acknowledgement"
   },
   "planTemplate": {
+    "recommended": "Vi Vu recommends",
     "homeLibrary": "Featured itineraries",
     "durationLabel": "{days, plural, one {# day} other {# days}}",
     "durationNightsLabel": "{days, plural, one {# day} other {# days}} {nights, plural, one {# night} other {# nights}}",
@@ -1582,7 +1581,8 @@
   "interactiveMap": {
     "unavailable": "The interactive map is unavailable.",
     "retry": "Reload map",
-    "mapLabel": "Places map"
+    "mapLabel": "Places map",
+    "currentLocation": "Your current location"
   },
   "journey": {
     "destination": "Where shall we go?",
@@ -1821,6 +1821,7 @@
     "verificationExpired": "Your reset session has expired. Please verify again."
   },
   "explore": {
+    "recommended": "Vi Vu recommends",
     "tripDestinationRequired": "This trip needs a destination for place suggestions.",
     "publicTag": "Public",
     "addingToTrip": "Adding ideas to this trip",
@@ -1833,6 +1834,7 @@
     "showResults": "Show results",
     "discover": "Explore",
     "discoverPlaces": "Discover places",
+    "moreCategories": "Show {count} more categories",
     "destination": "Where do you want to go?",
     "destinationExample": "For example: Da Lat",
     "refinePlaces": "Search within category",
@@ -1849,6 +1851,11 @@
     "all": "All",
     "places": "Places",
     "searchArea": "Search this area",
+    "currentLocation": "Back to your current location",
+    "locating": "Finding your location…",
+    "locationDenied": "Location access is blocked. Allow location access for this site and try again.",
+    "locationTimeout": "Finding your location took too long. Please try again.",
+    "locationUnavailable": "Location is unavailable. Enable location services and open the site using HTTPS or localhost.",
     "allAreas": "All areas",
     "results": "{count} itineraries loaded",
     "loading": "Loading…",

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Avatar, ButtonBase, IconButton, Stack, Tooltip, Typography } from '@mui/material';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import CollectionsBookmarkOutlinedIcon from '@mui/icons-material/CollectionsBookmarkOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
@@ -24,7 +24,7 @@ const ProfileView = () => {
         <Tooltip title={t('editProfile')}>
           <IconButton onClick={() => setEditOpen(true)} aria-label={t('editProfile')}
             disabled={isLoading || !user || !!error} sx={{ width: 44, height: 44, color: 'text.primary' }}>
-            <EditOutlinedIcon />
+            <AppEditIcon />
           </IconButton>
         </Tooltip>
       } />

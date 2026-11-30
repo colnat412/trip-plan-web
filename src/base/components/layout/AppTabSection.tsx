@@ -37,7 +37,7 @@ export default function AppTabSection({ navigation, children, contained = false 
       }}>
         {navigation}
       </Box>
-      <AppNavigationContent contained={contained}>
+      <AppNavigationContent contained={contained} scope="section">
       <AppPageLoadingProvider scope="section" contained={contained}>
         <Box key={pathname} sx={{
           ...contentColumn, position: 'relative', ...(contained && { flex: '1 1 0', overflow: 'hidden' }),

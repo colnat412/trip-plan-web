@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useId, useState } from 'react';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import { useTranslations } from 'next-intl';
 
 import { AppButton, AppDialog } from '@/base/components/ui';
@@ -41,7 +41,7 @@ const EditActivityDialog = ({
       closeDisabled={isLoading || saving}
       onClose={onClose}
       title={t('editTitle')}
-      icon={<EditRoundedIcon color="primary" />}
+      icon={<AppEditIcon color="primary" />}
       maxWidth="sm"
       actions={
         <>

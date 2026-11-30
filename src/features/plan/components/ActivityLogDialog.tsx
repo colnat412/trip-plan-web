@@ -14,7 +14,7 @@ import {
 import { Avatar, Box, Chip, Stack, Typography } from '@mui/material';
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
 import AddCircleRoundedIcon from '@mui/icons-material/AddCircleRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import SwapVertRoundedIcon from '@mui/icons-material/SwapVertRounded';
@@ -40,7 +40,7 @@ const ACTION_CONFIGS = {
     bg: 'rgba(14, 165, 233, 0.1)',
     color: '#0284C7',
     borderColor: 'rgba(14, 165, 233, 0.25)',
-    icon: <EditRoundedIcon sx={{ fontSize: '13px' }} />,
+    icon: <AppEditIcon sx={{ fontSize: '13px' }} />,
   },
   STATUS_CHANGED: {
     label: 'Trạng thái',

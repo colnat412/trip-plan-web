@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Avatar, Box, Divider, Stack, Typography } from '@mui/material';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
 import { useTranslations } from 'next-intl';
@@ -67,7 +67,7 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
   const selectedNote = actionTarget ? query.items.find(note => note.id === actionTarget.noteId) : undefined;
   const actions = (note: TripNote): AppActionMenuItem[] => [
     { id: 'history', label: t('history'), icon: <HistoryRoundedIcon fontSize="small" />, onClick: () => setHistoryId(note.id) },
-    ...(note.canEdit ? [{ id: 'edit', label: t('edit'), icon: <EditRoundedIcon fontSize="small" />,
+    ...(note.canEdit ? [{ id: 'edit', label: t('edit'), icon: <AppEditIcon fontSize="small" />,
       onClick: () => { setEditError(''); setEditing(note); }, disabled: query.busy }] : []),
     ...(note.canDelete ? [{ id: 'delete', label: t('delete'), icon: <DeleteOutlineRoundedIcon fontSize="small" />,
       onClick: () => setDeleting(note), danger: true, disabled: query.busy }] : []),

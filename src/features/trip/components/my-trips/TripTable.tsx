@@ -8,7 +8,7 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
 import { useTranslations } from 'next-intl';
 
@@ -196,7 +196,7 @@ const TripTable = ({
                   {
                     id: 'edit',
                     label: t('edit'),
-                    icon: <EditRoundedIcon fontSize="small" />,
+                    icon: <AppEditIcon fontSize="small" />,
                     onClick: () => onEditTrip(trip),
                   },
                 ]

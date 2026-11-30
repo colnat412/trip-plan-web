@@ -33,43 +33,26 @@ export interface TripFilterValues {
 
 export interface TripFilterBarProps {
   filters: TripFilterValues;
-  onDestinationSearch: (query: string) => void;
-  destinationOptionsLoading: boolean;
-  destinationOptionsError: boolean;
-  destinations: string[];
   currencies: string[];
   visitedDestinations: string[];
   onFilterChange: (patch: Partial<TripFilterValues>) => void;
   sort: TableSortState | null;
   onSortChange: (sort: TableSortState | null) => void;
-  totalTrips: number;
   viewMode: 'grid' | 'table';
   onViewModeChange: (mode: 'grid' | 'table') => void;
-  rowsPerPage: number;
-  onRowsPerPageChange: (size: number) => void;
 }
 
 const TripFilterBar = ({
-  filters, onDestinationSearch, destinationOptionsLoading, destinationOptionsError,
-  destinations, currencies, visitedDestinations,
+  filters, currencies, visitedDestinations,
   onFilterChange,
   sort,
   onSortChange,
-  totalTrips,
   viewMode,
   onViewModeChange,
-  rowsPerPage,
-  onRowsPerPageChange,
 }: TripFilterBarProps) => {
   const t = useTranslations('myTrips');
 
-
   const { search, destination, currency } = filters;
-
-  const destinationOptions: AppSelectOption[] = [
-    { value: '', label: t('all') },
-    ...destinations.map((d) => ({ value: d, label: d.split(',')[0].trim() || d, searchText: d })),
-  ];
 
   const currencyOptions: AppSelectOption[] = [
     { value: '', label: t('all') },
@@ -107,19 +90,14 @@ const TripFilterBar = ({
     }
   };
 
-  const filterSelectSx = {
-    flex: { xs: '1 1 calc(50% - 4px)', sm: '1 1 140px' },
-    minWidth: 0,
-  };
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mb: 0.5 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
       <Box
         sx={{
           display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
+          flexDirection: 'row',
           gap: 1,
-          alignItems: { xs: 'stretch', md: 'center' },
+          alignItems: 'center',
         }}
       >
         <AppTextField
@@ -155,42 +133,16 @@ const TripFilterBar = ({
           sx={{ flex: 1, minWidth: 0 }}
         />
 
-        <Box
-          sx={{
-            display: 'flex',
-            flexWrap: { xs: 'wrap', sm: 'nowrap' },
-            gap: 1,
-            width: { xs: '100%', md: 400 },
-            minWidth: 0,
-            flexShrink: 0,
-          }}
-        >
-          <AppSelect
-            variantType="filter"
-            label={t('allDestinations')}
-            searchable
-            onSearchChange={onDestinationSearch}
-            optionsLoading={destinationOptionsLoading}
-            optionsError={destinationOptionsError}
-            value={destination}
-            options={destinationOptions}
-            onChange={(e) =>
-              onFilterChange({ destination: String(e.target.value ?? '') })
-            }
-            sx={{ ...filterSelectSx, flexBasis: { xs: 'calc(50% - 4px)', sm: 240 } }}
-          />
-
-          <AppSelect
-            variantType="filter"
-            label={t('allCurrencies')}
-            value={currency}
-            options={currencyOptions}
-            onChange={(e) =>
-              onFilterChange({ currency: String(e.target.value ?? '') })
-            }
-            sx={filterSelectSx}
-          />
-        </Box>
+        <AppSelect
+          variantType="filter"
+          label={t('allCurrencies')}
+          value={currency}
+          options={currencyOptions}
+          onChange={(e) =>
+            onFilterChange({ currency: String(e.target.value ?? '') })
+          }
+          sx={{ width: { xs: 112, sm: 144, md: 160 }, minWidth: 0, flexShrink: 0 }}
+        />
       </Box>
 
       {quickTagOptions.length > 0 && <AppFilterChipGroup
@@ -210,41 +162,23 @@ const TripFilterBar = ({
       <Box
         sx={{
           display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          alignItems: { xs: 'stretch', sm: 'center' },
-          justifyContent: 'space-between',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'flex-end',
           gap: 1,
           pt: 1,
           borderTop: 1,
           borderColor: 'divider',
         }}
       >
-        <Typography
-          sx={{
-            fontSize: '12.5px',
-            fontWeight: 700,
-            color: 'text.secondary',
-          }}
-        >
-          {totalTrips} {t('resultsLabel') || 'kết quả'}
-        </Typography>
-
         <Stack
           direction="row"
           spacing={1}
           sx={{
             alignItems: 'center',
-            justifyContent: { xs: 'space-between', sm: 'flex-end' },
+            justifyContent: 'flex-end',
           }}
         >
-          <AppSelect
-            variantType="compact"
-            label={t('pageSizeLabel')}
-            value={rowsPerPage}
-            options={[3, 6, 12, 24].map((size) => ({ value: size, label: `${size} ${t('perPageLabel')}` }))}
-            onChange={(event) => onRowsPerPageChange(Number(event.target.value))}
-            sx={{ minWidth: { xs: 96, sm: 105 }, flexShrink: 0 }}
-          />
           <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
             <Typography
               variant="caption"

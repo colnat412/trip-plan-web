@@ -16,7 +16,8 @@ const ExploreTripTarget = () => {
   const trip = context?.activeTrip;
   if (account?.isLoading || (context?.isLoading && !trip)) return <AppLoadingState local />;
   if (!trip) return <Typography variant="body2" color="text.secondary">{t("noTrip")}</Typography>;
-  return <Box sx={{ minWidth: 0, overflow: "hidden", borderRadius: "var(--app-radius-card)" }}>
+  return <Box sx={{ minWidth: 0, flex: 1, display: "flex", flexDirection: "column", overflow: "hidden",
+    borderRadius: "var(--app-radius-card)", "& > *": { flex: 1 } }}>
     <TripCover trip={trip} size="summary" notice={<TripCountdown trip={trip} now={now} />} />
   </Box>;
 };

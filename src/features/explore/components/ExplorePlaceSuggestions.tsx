@@ -38,12 +38,12 @@ const ExplorePlaceSuggestions = ({ active, onChoose, onSuggestionsChange }: Prop
           <AppButton intent="secondary" onClick={() => void result.refetch()}>{t("retry")}</AppButton></Stack>
         : !result.options.length ? <AppEmptyState compact title={t("noMapResults")} />
         : <Stack direction="row" spacing={1} useFlexGap role="region" aria-label={t("discoverPlaces")} tabIndex={0}
-          sx={{ overflowX: "auto", minWidth: 0, pb: 0.5, scrollSnapType: "x proximity",
+          sx={{ overflowX: "auto", minWidth: 0, pb: 0.5, scrollSnapType: "x proximity", overscrollBehaviorX: "contain",
             "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 } }}>
         {result.options.map((place) => (
           <ButtonBase key={`${place.source}:${place.placeId}`} onClick={() => onChoose(place, category)}
             sx={{ p: 1, gap: 0.75, minHeight: 152, textAlign: "left", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", border: 1,
-              width: "min(168px, calc(100% - 24px))", minWidth: 0, flexShrink: 0, scrollSnapAlign: "start",
+              width: { xs: "min(168px, calc(100% - 24px))", md: "min(224px, calc(100% - 24px))" }, minWidth: 0, flexShrink: 0, scrollSnapAlign: "start",
               borderColor: "divider", borderRadius: "var(--app-radius-card)",
               "&:hover": { bgcolor: "action.hover" },
               "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: 2 } }}>
@@ -52,7 +52,8 @@ const ExplorePlaceSuggestions = ({ active, onChoose, onSuggestionsChange }: Prop
             </Stack>
             <Stack spacing={0.5} useFlexGap sx={{ minWidth: 0, flex: 1, overflowWrap: "anywhere" }}>
               <Typography variant="body2" sx={{ fontWeight: 700, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{place.mainText || place.description}</Typography>
-              <Typography variant="caption" color="text.secondary" noWrap>{place.secondaryText || place.description}</Typography>
+              <Typography variant="caption" color="text.secondary" title={place.secondaryText || place.description}
+                sx={{ overflow: "hidden", display: "-webkit-box", WebkitLineClamp: { xs: 1, md: 2 }, WebkitBoxOrient: "vertical" }}>{place.secondaryText || place.description}</Typography>
             </Stack>
           </ButtonBase>
         ))}</Stack>}

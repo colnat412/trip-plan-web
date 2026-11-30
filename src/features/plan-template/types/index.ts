@@ -1,4 +1,6 @@
 export interface TemplateCardData {
+  sourceType?: 'COMMUNITY' | 'ADMIN';
+  publicCode?: string | null;
   coverUrl?: string | null;
   sourceTripId?: string;
   id: string;

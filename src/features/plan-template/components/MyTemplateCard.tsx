@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { Chip, Stack, Typography } from '@mui/material';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import { useTranslations } from 'next-intl';
 import { AppActionMenu, AppCard } from '@/base/components/ui';
@@ -100,7 +100,7 @@ const MyTemplateCard = ({
                 ...(template.sourceTripId ? [{
                   id: 'edit',
                   label: t(published ? 'edit' : 'republish'),
-                  icon: <EditRoundedIcon fontSize="small" />,
+                  icon: <AppEditIcon fontSize="small" />,
                   onClick: () => router.push(`/plan?tripId=${encodeURIComponent(template.sourceTripId!)}&publish=1`),
                 }] : []),
                 ...(published ? [{

@@ -84,7 +84,7 @@ const AppShell = ({
         },
       })}
     >
-      {pathname !== '/explore' && <AppTopBar guest={!withAccount} />}
+      <AppTopBar guest={!withAccount} />
       {withAccount && pathname !== '/explore' && <AppDeviceHint />}
       <AppPullToRefreshIndicator {...pullToRefresh} />
       <Box
@@ -97,7 +97,7 @@ const AppShell = ({
           ...contentColumn,
           flex: 1,
           overflowY: 'auto',
-          scrollbarGutter: 'stable',
+          scrollbarGutter: 'stable both-edges',
           overscrollBehaviorY: 'contain',
           scrollPaddingBottom: 'var(--app-bottom-navigation-space, 0px)',
           pl: 'env(safe-area-inset-left, 0px)',

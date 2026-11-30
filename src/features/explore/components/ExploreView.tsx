@@ -5,11 +5,13 @@ import {
   IconButton,
   Stack,
   Typography,
+  Tooltip,
 } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import MyLocationRoundedIcon from "@mui/icons-material/MyLocationRounded";
 import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import { useTranslations } from "next-intl";
-import { AppButton, AppLoadingIndicator, AppSegmentedControl } from "@/base/components/ui";
+import { AppButton, AppLoadingIndicator, AppSegmentedControl, AppToast } from "@/base/components/ui";
 import AppPlaceMap, {
   type PlaceMapPin,
 } from "@/base/components/ui/AppPlaceMap";
@@ -22,15 +24,18 @@ import AddTemplatePlaceDialog, {
 } from "@/features/plan-template/components/AddTemplatePlaceDialog";
 import useExplorePlaces from "../hooks/useExplorePlaces";
 import useExploreMapSearch from "../hooks/useExploreMapSearch";
+import useExploreLocation from "../hooks/useExploreLocation";
 import type { ExploreItinerary, ExploreMapSelection } from "../types";
 import ExploreMapSearch from "./ExploreMapSearch";
 import ExploreBrowseSheet from "./ExploreBrowseSheet";
 import type { ActivityCategory } from "@/base/constants";
+import { compactTouchTarget } from "@/base/theme/interactions";
 const ignorePanelInset = () => undefined;
 export default function ExploreView() {
   const t = useTranslations("explore");
   const model = useExplorePlaces();
   const search = useExploreMapSearch();
+  const location = useExploreLocation();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [tab, setTab] = useState<"itineraries" | "places">("itineraries");
   const [suggestions, setSuggestions] = useState<{ places: MapPlacePrediction[]; category: ActivityCategory }>({ places: [], category: "OTHER" });
@@ -146,6 +151,7 @@ export default function ExploreView() {
   const selection = search.chosen
     ? search.selection
     : (pickedPlace ?? tripFocus);
+  const browsing = !sheetOpen && !placeCardOpen;
   return (
     <Box
       sx={{
@@ -171,9 +177,10 @@ export default function ExploreView() {
           selected={selection}
           focusVersion={focusVersion}
           bottomInset={placeCardOpen ? 0 : panelInset}
+          currentLocation={location.coordinates}
+          locationVersion={location.version}
           onSelect={selectPin}
           onPick={pickPosition}
-          onBoundsChange={model.setViewport}
         />
       </Box>
       <Box
@@ -195,6 +202,17 @@ export default function ExploreView() {
             search.changeSearch(text);
           }} />
           </Box>
+          {tab === "itineraries" && <Box sx={{ display: { xs: "none", md: "flex" } }}>
+            <Tooltip title={t(location.locating ? "locating" : "currentLocation")}>
+              <span style={{ display: "flex" }}><IconButton aria-label={t(location.locating ? "locating" : "currentLocation")}
+                aria-busy={location.locating} disabled={location.locating} onClick={location.locate}
+                sx={{ ...compactTouchTarget, width: 38, height: 38, minWidth: 38, minHeight: 38, p: 0.5, bgcolor: "background.paper", border: 1, borderColor: "divider",
+                  "&::before": { ...compactTouchTarget["&::before"], top: -3, bottom: -3, insetInline: -3 },
+                  borderRadius: "var(--app-radius-control)", "&:hover, &.Mui-disabled": { bgcolor: "background.paper" } }}>
+                {location.locating ? <AppLoadingIndicator /> : <MyLocationRoundedIcon sx={{ fontSize: 18 }} />}
+              </IconButton></span>
+            </Tooltip>
+          </Box>}
         </Stack>
       </Box>
       <Stack
@@ -207,8 +225,8 @@ export default function ExploreView() {
             md: !sheetOpen && !placeCardOpen ? "calc(var(--app-bottom-navigation-space, 0px) + 72px)" : "calc(var(--app-bottom-navigation-space, 0px) + 12px)",
           },
           left: 12,
-          right: { xs: 12, md: "auto" },
-          width: { md: 408 },
+          right: { xs: 12, md: browsing ? 12 : "auto" },
+          width: { md: browsing ? "auto" : 408 },
           maxHeight:
             { xs: "calc(100% - 80px - var(--app-bottom-navigation-space, 0px) - env(safe-area-inset-top, 0px))",
               md: `calc(100% - ${!sheetOpen && !placeCardOpen ? 140 : 80}px - var(--app-bottom-navigation-space, 0px) - env(safe-area-inset-top, 0px))` },
@@ -220,6 +238,7 @@ export default function ExploreView() {
           tab={tab} onTabChange={setTab}
           onSuggestionsChange={setSuggestions}
           model={model} onChooseTrip={chooseTrip}
+          onLocate={location.locate} locating={location.locating}
           onChoosePlace={choosePrediction} onPanelInsetChange={setPanelInset} />
         {model.selected && (
           <TemplateExploreSheet
@@ -316,6 +335,8 @@ export default function ExploreView() {
             onChange={setTab} />
         </Box>
       </Box>}
+      <AppToast open={Boolean(location.error)} message={location.error ? t(location.error) : ""}
+        severity="error" onClose={location.clearError} />
       {placeToAdd && (
         <AddTemplatePlaceDialog
           place={placeToAdd}

@@ -1,7 +1,7 @@
 'use client';
 
 import { Avatar, Box, Stack, Typography, IconButton, Tooltip } from '@mui/material';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -71,7 +71,7 @@ const ExpenseDetailDialog = ({ open, expense, onClose, onEdit, onDelete, isDelet
               <Tooltip title={t('row.edit')}>
                 <IconButton disabled={isDeleting} aria-label={t('row.edit')} onClick={() => { onClose(); onEdit(expense); }}
                   sx={{ width: 44, height: 44, flexShrink: 0, color: 'primary.main' }}>
-                  <EditRoundedIcon fontSize="small" />
+                  <AppEditIcon fontSize="small" />
                 </IconButton>
               </Tooltip>
             )}

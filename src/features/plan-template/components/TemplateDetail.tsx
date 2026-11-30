@@ -145,6 +145,7 @@ export default function TemplateDetail({
                 })}
               </Typography>
               <Typography variant="caption" color="text.secondary">
+                {detail.template.sourceType === "ADMIN" ? t("recommended") : null}{detail.template.sourceType === "ADMIN" ? " · " : null}
                 {t("author", {
                   name: detail.template.authorName,
                   count: detail.template.usageCount,

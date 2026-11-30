@@ -1,16 +1,14 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useDebouncedValue, useInfiniteQueryGet } from "@/base/hooks";
-import type { ExploreItinerary, PlaceBounds, PlacePin } from "../types";
+import type { ExploreItinerary, PlacePin } from "../types";
 
 export default function useExplorePlaces() {
   const [search, setSearch] = useState("");
   const settled = useDebouncedValue(search);
   const [category, setCategory] = useState("");
-  const [area, setArea] = useState<PlaceBounds | null>(null);
-  const [viewport, setViewport] = useState<PlaceBounds | null>(null);
   const [selected, setSelected] = useState<ExploreItinerary | null>(null);
-  const params = { q: settled, category, ...area };
+  const params = { q: settled, category };
   const query = useInfiniteQueryGet<ExploreItinerary>({
     queryKey: ["template-map", params],
     endPoint: "/public/plan-templates/map",
@@ -59,7 +57,6 @@ export default function useExplorePlaces() {
   return {
     search,
     category,
-    area,
     query,
     items,
     pins,
@@ -67,7 +64,6 @@ export default function useExplorePlaces() {
     selectedPin,
     selectedId,
     setSelectedId,
-    setViewport,
     loading: settled !== search || query.isLoading,
     missingCoordinates: items.some(
       (place) => place.latitude === null || place.longitude === null,
@@ -78,13 +74,5 @@ export default function useExplorePlaces() {
     changeCategory: (value: string) => {
       setCategory(value);
     },
-    searchArea: () => {
-      setArea(viewport);
-    },
-    resetArea: () => {
-      setArea(null);
-    },
-    areaChanged:
-      !!viewport && JSON.stringify(viewport) !== JSON.stringify(area),
   };
 }

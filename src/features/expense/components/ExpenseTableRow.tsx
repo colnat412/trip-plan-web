@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { TableRow, TableCell, Typography, Stack, Avatar } from '@mui/material';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { useTranslations } from 'next-intl';
 import { AppActionMenu, AppCategoryChip } from '@/base/components/ui';
@@ -30,7 +30,7 @@ const ExpenseTableRow = ({
     {
       id: 'edit',
       label: t('row.edit'),
-      icon: <EditRoundedIcon fontSize="small" />,
+      icon: <AppEditIcon fontSize="small" />,
       onClick: () => onEdit(expense),
     },
     {

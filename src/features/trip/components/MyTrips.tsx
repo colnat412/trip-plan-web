@@ -27,10 +27,9 @@ import type { Trip } from '../types';
 
 const MyTrips = () => {
   const router = useRouter();
-  const [destinationSearch, setDestinationSearch] = useState('');
-  const { options: filterOptions, refetch: refetchFilterOptions, loading: destinationOptionsLoading, error: destinationOptionsError } = useTripFilterOptions({ destinationSearch });
+  const { options: filterOptions, refetch: refetchFilterOptions } = useTripFilterOptions();
   const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(3);
+  const rowsPerPage = 3;
   const [sort, setSort] = useState<TableSortState | null>(null);
   const [filters, setFilters] = useState<Record<string, ColumnFilterValue>>({});
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
@@ -178,27 +177,17 @@ const MyTrips = () => {
 
   return (
     <AppPageContainer>
-      <MyTripsHeader totalTrips={totalCount} />
+      <MyTripsHeader />
 
       <TripFilterBar
         filters={filterValues}
-        onDestinationSearch={setDestinationSearch}
-        destinationOptionsLoading={destinationOptionsLoading}
-        destinationOptionsError={Boolean(destinationOptionsError)}
-        destinations={filterOptions?.destinations ?? []}
         currencies={filterOptions?.currencies ?? []}
         visitedDestinations={filterOptions?.visitedDestinations ?? []}
         onFilterChange={handleFilterUpdate}
         sort={sort}
         onSortChange={handleSortChange}
-        totalTrips={totalCount}
         viewMode={viewMode}
         onViewModeChange={setViewMode}
-        rowsPerPage={rowsPerPage}
-        onRowsPerPageChange={(size) => {
-          setRowsPerPage(size);
-          setPage(0);
-        }}
       />
 
       {error && !isDebouncing ? (

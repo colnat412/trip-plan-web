@@ -20,8 +20,6 @@ const AppTablePagination = ({
   const t = useTranslations('table');
 
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
-  const from = totalCount === 0 ? 0 : page * pageSize + 1;
-  const to = Math.min(totalCount, (page + 1) * pageSize);
 
   const sizeOptions = pageSizeOptions.map((size) => ({
     value: size,
@@ -35,7 +33,7 @@ const AppTablePagination = ({
         flexWrap: 'wrap',
         flexDirection: { xs: 'column', sm: 'row' },
         alignItems: 'center',
-        justifyContent: 'space-between',
+        justifyContent: onPageSizeChange ? 'space-between' : 'center',
         gap: { xs: 1.25, sm: 2 },
         px: { xs: 1.5, sm: 2 },
         py: 1.25,
@@ -45,34 +43,17 @@ const AppTablePagination = ({
         color: 'text.secondary',
       }}
     >
-      <Stack
+      {onPageSizeChange && <Stack
         direction="row"
-        spacing={1.5}
+        spacing={0.75}
         sx={{
           alignItems: 'center',
-          justifyContent: { xs: 'space-between', sm: 'flex-start' },
+          justifyContent: { xs: 'center', sm: 'flex-start' },
           width: { xs: '100%', sm: 'auto' },
           flexWrap: 'wrap',
           gap: 1,
         }}
       >
-        <Typography
-          variant="body2"
-          sx={{
-            fontSize: '13px',
-            fontWeight: 500,
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {t('displayedRows', {
-            from,
-            to,
-            count: totalCount,
-          })}
-        </Typography>
-
-        {onPageSizeChange && (
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
             <Typography
               variant="caption"
               sx={{
@@ -96,9 +77,7 @@ const AppTablePagination = ({
               }}
               sx={{ minWidth: 95 }}
             />
-          </Stack>
-        )}
-      </Stack>
+      </Stack>}
 
       <AppPagination
         count={totalPages}

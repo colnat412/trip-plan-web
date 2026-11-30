@@ -20,8 +20,10 @@ interface Props {
   onChoosePlace: (place: MapPlacePrediction, category: ActivityCategory) => void;
   onSuggestionsChange: (value: { places: MapPlacePrediction[]; category: ActivityCategory }) => void;
   onPanelInsetChange: (inset: number) => void;
+  onLocate: () => void;
+  locating: boolean;
 }
-const ExploreBrowseSheet = ({ visible, tab, onTabChange, model, onChooseTrip, onChoosePlace, onSuggestionsChange, onPanelInsetChange }: Props) => {
+const ExploreBrowseSheet = ({ visible, tab, onTabChange, model, onChooseTrip, onChoosePlace, onSuggestionsChange, onPanelInsetChange, onLocate, locating }: Props) => {
   const t = useTranslations("explore");
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -39,16 +41,19 @@ const ExploreBrowseSheet = ({ visible, tab, onTabChange, model, onChooseTrip, on
       spacing={1} useFlexGap
       sx={{ display: visible ? "flex" : "none", pointerEvents: "none", minHeight: 0,
         height: "auto" }}>
-      <Stack sx={{ minHeight: 0, overflow: "hidden", flex: "1 1 auto", pointerEvents: "auto",
+      <Stack sx={{ minHeight: 0, minWidth: 0, overflow: "hidden", flex: "1 1 auto", pointerEvents: "auto",
+        flexDirection: { xs: "column", md: tab === "places" ? "row" : "column" },
         bgcolor: tab === "places" ? "background.paper" : "transparent",
         borderRadius: tab === "places" ? "var(--app-radius-panel)" : 0, boxShadow: tab === "places" ? 3 : "none" }}>
-      <Box sx={{ display: tab === "places" ? "block" : "none", px: 1.5, py: 1, flexShrink: 0 }}>
+      <Box sx={{ display: tab === "places" ? "flex" : "none", px: 1.5, py: { xs: 1, md: 1.5 }, flexShrink: 0,
+        width: { md: 280 }, minWidth: 0,
+        borderRight: { xs: 0, md: 1 }, borderColor: "divider" }}>
         <ExploreTripTarget />
       </Box>
-      <Box sx={{ flex: "1 1 auto",
-        p: tab === "places" ? 1.5 : 0, pt: tab === "places" ? 0.5 : 0, overflowY: "auto", minHeight: 0, overscrollBehavior: "contain" }}>
+      <Box sx={{ flex: "1 1 auto", minWidth: 0,
+        p: tab === "places" ? 1.5 : 0, pt: tab === "places" ? { xs: 0.5, md: 1.5 } : 0, overflowY: "auto", minHeight: 0, overscrollBehavior: "contain" }}>
         <Box hidden={tab !== "itineraries"} sx={{ display: tab === "itineraries" ? "block" : "none" }}>
-          <PublishedTripPicker model={model} onChoose={onChooseTrip} />
+          <PublishedTripPicker model={model} onChoose={onChooseTrip} onLocate={onLocate} locating={locating} />
         </Box>
         <Stack hidden={tab !== "places"} spacing={1} useFlexGap sx={{ display: tab === "places" ? "flex" : "none", minWidth: 0 }}>
             <ExplorePlaceSuggestions active={visible && tab === "places"} onChoose={onChoosePlace}

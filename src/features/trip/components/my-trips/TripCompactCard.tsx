@@ -5,7 +5,7 @@ import { selectedSurface } from '@/base/theme/surfaces';
 import { Box, ButtonBase, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
 import { useTranslations } from 'next-intl';
@@ -125,7 +125,7 @@ const TripCompactCard = ({ trip, isActive = false, isOwner, onSelect, onEdit, on
             }
             ariaLabel={`${t('colActions')}: ${trip.name}`}
             items={[
-              ...(onEdit ? [{ id: 'edit', label: t('edit'), icon: <EditRoundedIcon fontSize="small" />, onClick: () => onEdit(trip) }] : []),
+              ...(onEdit ? [{ id: 'edit', label: t('edit'), icon: <AppEditIcon fontSize="small" />, onClick: () => onEdit(trip) }] : []),
               ...(onDelete ? [{ id: 'delete', label: t('delete'), icon: <DeleteOutlineRoundedIcon fontSize="small" />, danger: true, onClick: () => onDelete(trip) }] : []),
             ]}
           />

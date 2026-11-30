@@ -83,6 +83,7 @@ const TemplateCard = ({
         >
           {template.title}
         </Typography>
+        {template.sourceType === 'ADMIN' && <Typography component="span" sx={{ fontSize: 10, fontWeight: 600, color: 'inherit' }}>{t('recommended')}</Typography>}
         <Typography sx={{ fontSize: '12px', lineHeight: 1.4, color: 'inherit', overflowWrap: 'anywhere' }}>
           {t('durationNightsLabel', { days: template.durationDays, nights: Math.max(0, template.durationDays - 1) })}
         </Typography>

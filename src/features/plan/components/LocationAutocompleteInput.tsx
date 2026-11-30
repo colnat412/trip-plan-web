@@ -13,7 +13,7 @@ import {
 } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded';
-import EditLocationOutlinedIcon from '@mui/icons-material/EditLocationOutlined';
+import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import { useTranslations } from 'next-intl';
 
 import usePlacesSearch from '../hooks/usePlacesSearch';
@@ -169,7 +169,7 @@ const LocationAutocompleteInput = ({
               }}
             >
               {isCustom ? (
-                <EditLocationOutlinedIcon sx={{ fontSize: '18px' }} />
+                <AppEditIcon sx={{ fontSize: '18px' }} />
               ) : (
                 <PlaceRoundedIcon sx={{ fontSize: '18px' }} />
               )}
