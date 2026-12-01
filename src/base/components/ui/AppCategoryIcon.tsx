@@ -3,17 +3,7 @@
 import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { CATEGORY_CONFIG, type ActivityCategory } from '@/base/constants';
-
-
-
-const CATEGORY_TONES = {
-  ACCOMMODATION: 'primary',
-  TRANSPORTATION: 'info',
-  FOOD_BEVERAGE: 'warning',
-  VISIT: 'success',
-  SIGHTSEEING: 'info',
-  SHOPPING: 'secondary',
-} as const;
+import { categoryColors } from '@/base/theme/category-colors';
 
 export interface AppCategoryIconProps {
   category: ActivityCategory | string;
@@ -24,7 +14,6 @@ export interface AppCategoryIconProps {
 const AppCategoryIcon = ({ category, size = 40, bare = false }: AppCategoryIconProps) => {
   const t = useTranslations('expense.categories');
   const config = CATEGORY_CONFIG[category] ?? CATEGORY_CONFIG.OTHER;
-  const tone = CATEGORY_TONES[category as keyof typeof CATEGORY_TONES];
   const label = t(
     CATEGORY_CONFIG[category] ? (category as ActivityCategory) : 'OTHER',
   );
@@ -35,23 +24,17 @@ const AppCategoryIcon = ({ category, size = 40, bare = false }: AppCategoryIconP
       role="img"
       aria-label={label}
       title={label}
-      sx={(theme) => {
-        const palette = theme.vars?.palette ?? theme.palette;
-        return {
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: size,
-          height: size,
-          flexShrink: 0,
-          bgcolor: 'transparent',
-          color: tone ? palette[tone].dark : palette.text.secondary,
-          '& .MuiSvgIcon-root': { fontSize: Math.round(size * (bare ? 0.85 : 0.55)) },
-          ...theme.applyStyles('dark', {
-            color: tone ? palette[tone].light : palette.text.secondary,
-          }),
-        };
-      }}
+      sx={(theme) => ({
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: size,
+        height: size,
+        flexShrink: 0,
+        bgcolor: 'transparent',
+        ...categoryColors(theme, config.color),
+        '& .MuiSvgIcon-root': { fontSize: Math.round(size * (bare ? 0.85 : 0.55)) },
+      })}
     >
       {config.icon}
     </Box>

@@ -207,33 +207,32 @@
   "about": {
     "title": "About Vi Vu",
     "whyTitle": "Why Vi Vu?",
-    "whyProblem": "A trip often starts with scattered chats, place links and a spending spreadsheet. When plans change, it is easy to miss an update or lose track of who paid for what.",
-    "whyPurpose": "Vi Vu brings itineraries, preparation and expenses together so everyone can plan more easily, keep shared costs clear and spend more time enjoying the trip.",
+    "whyPurpose": "Vi Vu keeps plans, preparation and expenses together so your group can follow the trip in one place.",
     "featuresTitle": "Core features",
     "features": {
       "itinerary": {
-        "title": "Plan your itinerary",
-        "description": "Organize activities by day, view places on a map and explore AI suggestions."
+        "title": "Itinerary",
+        "description": "Organize daily activities and view the map."
       },
       "budget": {
-        "title": "Manage your budget",
-        "description": "Set a budget, record expenses and track spending for your trip."
+        "title": "Expenses",
+        "description": "Set a budget and record spending."
       },
       "settlement": {
-        "title": "Split costs clearly",
-        "description": "Split expenses, see who owes whom and track confirmed repayments."
+        "title": "Split costs",
+        "description": "See who owes whom and confirm repayments."
       },
       "collaboration": {
-        "title": "Prepare together",
-        "description": "Invite members, prepare checklists and share notes and photos within your trip."
+        "title": "Travel together",
+        "description": "Invite members, use checklists and notes."
       },
       "templates": {
-        "title": "Explore itinerary templates",
-        "description": "Browse, save and reuse community itineraries for your own plans."
+        "title": "Collection",
+        "description": "Save and reuse community itineraries."
       },
       "sharing": {
-        "title": "Share your trip",
-        "description": "Share a link with suitable access permissions or export your itinerary as images."
+        "title": "Sharing",
+        "description": "Send trip links and export itinerary images."
       }
     }
   },

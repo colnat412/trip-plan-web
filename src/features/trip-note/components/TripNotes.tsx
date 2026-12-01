@@ -10,7 +10,7 @@ import useLongPress from '@/base/hooks/use-long-press';
 import { ApiError } from '@/base/api';
 import { AppActionMenu, AppButton, AppConfirmDialog, AppDialog, AppEmptyState,
   AppErrorState, AppLoadingState, AppPageContainer, AppPageHeader, AppToast, type AppActionMenuItem } from '@/base/components/ui';
-import { formatDate, getUserInitials } from '@/base/utils';
+import { formatDate, getLocalDateTime, getUserInitials } from '@/base/utils';
 import { useTripContext } from '@/features/trip/context/TripContext';
 import useTripNotes from '../hooks/useTripNotes';
 import type { TripNote } from '../types';
@@ -36,6 +36,7 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
   const [failure, setFailure] = useState(false);
   const [atBottom, setAtBottom] = useState(true);
   const [lastSeenId, setLastSeenId] = useState<string | null>(null);
+  const [hasLoaded, setHasLoaded] = useState(false);
   const listRef = useRef<HTMLDivElement | null>(null);
   const followLatest = useRef(true);
   const loaded = useRef(false);
@@ -63,7 +64,10 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
   }, [query.items, query.isFetchingNextPage]);
 
   const accessDenied = [401, 403, 404].includes(query.error?.status ?? 0);
+  // An empty conversation can refresh too; only its first fetch blocks the page.
+  if (!query.isLoading && !hasLoaded) setHasLoaded(true);
   if (accessDenied) return <AppPageContainer embedded><AppErrorState status={query.error?.status} onRetry={() => query.refetch()} /></AppPageContainer>;
+  if (query.isLoading && !hasLoaded && query.items.length === 0) return <AppLoadingState />;
   const selectedNote = actionTarget ? query.items.find(note => note.id === actionTarget.noteId) : undefined;
   const actions = (note: TripNote): AppActionMenuItem[] => [
     { id: 'history', label: t('history'), icon: <HistoryRoundedIcon fontSize="small" />, onClick: () => setHistoryId(note.id) },
@@ -93,15 +97,15 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
             if (list) olderPosition.current = { height: list.scrollHeight, top: list.scrollTop };
             void query.fetchNextPage();
           }}>{t('loadMore')}</AppButton>}
-        {query.isLoading && query.items.length === 0 ? <AppLoadingState local />
-          : query.items.length === 0 && !query.error ? <AppEmptyState title={t('empty')} />
+        {query.items.length === 0 && !query.error ? <AppEmptyState title={t('empty')} />
           : orderedNotes.map((note, index) => {
             const own = note.canEdit;
             const author = note.authorName || t('member');
             const avatar = <Avatar src={note.authorAvatarUrl || undefined} alt={author}
               sx={{ width: 28, height: 28, fontSize: 11, flexShrink: 0 }}>{getUserInitials(author)}</Avatar>;
-            const day = note.createdAt?.slice(0, 10);
-            const startsDay = day && day !== orderedNotes[index - 1]?.createdAt?.slice(0, 10);
+            const localTime = getLocalDateTime(note.createdAt);
+            const day = localTime?.date;
+            const startsDay = day && day !== getLocalDateTime(orderedNotes[index - 1]?.createdAt ?? '')?.date;
             return <Stack key={note.id} spacing={1.5} sx={{ minWidth: 0 }}>
               {startsDay && <Divider sx={{ color: 'text.secondary', fontSize: 11, my: 0.5 }}>
                 <Box component="time" dateTime={day}>{formatDate(day)}</Box>
@@ -126,7 +130,7 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
                       if (list && followLatest.current) list.scrollTop = list.scrollHeight;
                     }} />
                     <Typography sx={{ alignSelf: 'flex-end', fontSize: 10, lineHeight: 1.3, color: own ? 'inherit' : 'text.secondary', opacity: own ? 0.85 : 1 }}>
-                      {note.version > 0 && `${t('edited')} · `}<Box component="time" dateTime={note.createdAt}>{note.createdAt?.slice(11, 16)}</Box>
+                      {note.version > 0 && `${t('edited')} · `}<Box component="time" dateTime={note.createdAt}>{localTime?.time}</Box>
                     </Typography>
                   </Stack>
                 </Box>

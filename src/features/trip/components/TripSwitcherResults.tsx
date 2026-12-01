@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import AppErrorState from '@/base/components/ui/AppErrorState';
 
-import { AppLoadingState, AppEmptyState, AppButton, AppInfiniteScrollTrigger } from '@/base/components/ui';
+import { AppLoadingIndicator, AppEmptyState, AppButton, AppInfiniteScrollTrigger } from '@/base/components/ui';
 
 import { Avatar, Box, Stack, Typography } from '@mui/material';
 import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
@@ -53,7 +53,9 @@ const TripSwitcherResults = ({
   } = useTripSwitcherSearch(search);
   if (isLoading)
     return (
-      <AppLoadingState local sx={{ minHeight: 160 }} />
+      <Box aria-busy="true" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 160 }}>
+        <AppLoadingIndicator />
+      </Box>
     );
   return (
     <Box aria-busy={isFetching || isFetchingNextPage}>

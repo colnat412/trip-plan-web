@@ -24,6 +24,7 @@ import {
 } from "./TemplateSaveControls";
 import CopyTemplateDialog from "./CopyTemplateDialog";
 import type { TemplatePlaceSeed } from "./AddTemplatePlaceDialog";
+import { glassSurface } from "@/base/theme/surfaces";
 export interface TemplateActivityMapPin extends PlaceMapPin {
   order: number;
   activity: TemplatePlaceSeed;
@@ -161,18 +162,18 @@ export default function TemplateExploreSheet({
       inert={!visible}
       aria-label={detail?.template.title ?? t("itinerary")}
       aria-busy={map.isFetching || map.isFetchingNextPage || undefined}
-      sx={{
+      sx={(theme) => ({
+        ...glassSurface(theme, 'panel'),
         display: visible ? "flex" : "none",
         width: "100%",
         minWidth: 0,
-        bgcolor: "background.paper",
+        color: "text.primary",
         borderRadius: "var(--app-radius-panel)",
         maxHeight: { xs: "56dvh", md: "65dvh" },
         minHeight: 0,
         overflow: "hidden",
-        boxShadow: 3,
         pointerEvents: "auto",
-      }}
+      })}
     >
       <Stack
         direction="row"
@@ -364,6 +365,7 @@ export default function TemplateExploreSheet({
           <AppButton
             fullWidth
             intent="secondary"
+            sx={{ bgcolor: 'transparent' }}
             startIcon={<ContentCopyRoundedIcon />}
             aria-label={t("copyItineraryLabel")}
             onClick={() => setCopyOpen(true)}

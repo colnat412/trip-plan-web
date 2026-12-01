@@ -28,33 +28,28 @@ export default function AboutDialog({ open, onClose }: AboutDialogProps) {
 
   return (
     <AppDialog open={open} onClose={onClose} title={t('title')} titleAlign="left" maxWidth="sm">
-      <Stack spacing={3} sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
-        <Stack component="section" aria-label={t('whyTitle')} spacing={1.5}>
+      <Stack spacing={2} sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+        <Stack component="section" aria-label={t('whyTitle')} spacing={0.75}>
           <AppSectionHeader title={t('whyTitle')} />
-          <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.75 }}>
-            {t('whyProblem')}
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.75 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.5 }}>
             {t('whyPurpose')}
           </Typography>
         </Stack>
-        <Stack component="section" aria-label={t('featuresTitle')} spacing={1.5}>
+        <Stack component="section" aria-label={t('featuresTitle')} spacing={1}>
           <AppSectionHeader title={t('featuresTitle')} />
-          <List disablePadding sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <List disablePadding sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
             {features.map(({ key, icon }) => (
-              <ListItem key={key} disableGutters disablePadding sx={{ alignItems: 'flex-start', gap: 1.5 }}>
+              <ListItem key={key} disableGutters disablePadding sx={{ alignItems: 'flex-start', gap: 1 }}>
                 <Box aria-hidden="true" sx={{ display: 'flex', alignItems: 'center', minHeight: 24, flexShrink: 0,
                   color: 'primary.main', '& .MuiSvgIcon-root': { fontSize: 20 } }}>
                   {icon}
                 </Box>
-                <Stack spacing={0.5} sx={{ minWidth: 0 }}>
-                  <Typography component="h3" sx={{ fontSize: 14, fontWeight: 600, lineHeight: 1.7 }}>
-                    {t(`features.${key}.title`)}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                    {t(`features.${key}.description`)}
-                  </Typography>
-                </Stack>
+                <Typography variant="body2" color="text.secondary" sx={{ minWidth: 0, lineHeight: 1.5 }}>
+                  <Box component="strong" sx={{ fontWeight: 600, color: 'text.primary' }}>
+                    {t(`features.${key}.title`)}{': '}
+                  </Box>
+                  {t(`features.${key}.description`)}
+                </Typography>
               </ListItem>
             ))}
           </List>

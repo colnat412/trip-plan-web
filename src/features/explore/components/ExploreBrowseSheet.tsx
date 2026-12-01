@@ -10,6 +10,7 @@ import type { ExploreItinerary } from "../types";
 import PublishedTripPicker from "./PublishedTripPicker";
 import ExplorePlaceSuggestions from "./ExplorePlaceSuggestions";
 import ExploreTripTarget from "./ExploreTripTarget";
+import { glassSurface } from "@/base/theme/surfaces";
 
 interface Props {
   visible: boolean;
@@ -41,10 +42,12 @@ const ExploreBrowseSheet = ({ visible, tab, onTabChange, model, onChooseTrip, on
       spacing={1} useFlexGap
       sx={{ display: visible ? "flex" : "none", pointerEvents: "none", minHeight: 0,
         height: "auto" }}>
-      <Stack sx={{ minHeight: 0, minWidth: 0, overflow: "hidden", flex: "1 1 auto", pointerEvents: "auto",
+      <Stack sx={(theme) => ({
+        ...(tab === "places" && glassSurface(theme, 'panel')),
+        minHeight: 0, minWidth: 0, overflow: "hidden", flex: "1 1 auto", pointerEvents: "auto",
         flexDirection: { xs: "column", md: tab === "places" ? "row" : "column" },
-        bgcolor: tab === "places" ? "background.paper" : "transparent",
-        borderRadius: tab === "places" ? "var(--app-radius-panel)" : 0, boxShadow: tab === "places" ? 3 : "none" }}>
+        color: "text.primary",
+        borderRadius: tab === "places" ? "var(--app-radius-panel)" : 0 })}>
       <Box sx={{ display: tab === "places" ? "flex" : "none", px: 1.5, py: { xs: 1, md: 1.5 }, flexShrink: 0,
         width: { md: 280 }, minWidth: 0,
         borderRight: { xs: 0, md: 1 }, borderColor: "divider" }}>

@@ -3,6 +3,7 @@
 import { Chip, type ChipProps } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { type TripCategory, CATEGORY_CONFIG } from '@/base/constants';
+import { categoryColors } from '@/base/theme/category-colors';
 
 export type CategoryType = TripCategory | string;
 export { CATEGORY_CONFIG };
@@ -43,8 +44,7 @@ const AppCategoryChip = ({
       label={label}
       sx={[
         (theme) => ({
-          backgroundColor: config.bg,
-          color: config.color,
+          ...categoryColors(theme, config.color, config.bg),
           fontWeight: 600,
           fontSize: '12px',
           borderRadius: 'var(--app-radius-badge)',
@@ -57,10 +57,6 @@ const AppCategoryChip = ({
           '& .MuiChip-icon': {
             color: 'inherit',
           },
-          ...theme.applyStyles('dark', {
-            backgroundColor: `color-mix(in srgb, ${config.color} 18%, ${(theme.vars?.palette ?? theme.palette).background.paper})`,
-            color: `color-mix(in srgb, ${config.color} 35%, ${(theme.vars?.palette ?? theme.palette).text.primary})`,
-          }),
         }),
         ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
       ]}

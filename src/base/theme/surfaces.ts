@@ -1,28 +1,28 @@
 import type { CSSObject, Theme } from '@mui/material/styles';
 
-type SurfaceKind = 'card' | 'overlay' | 'navigation';
+type SurfaceKind = 'card' | 'overlay' | 'navigation' | 'panel';
 
-/** Content stays opaque; reserve glass for floating controls and navigation. */
+/** Liquid glass with denser content cards and an opaque accessibility fallback. */
 export const glassSurface = (theme: Theme, kind: SurfaceKind = 'card'): CSSObject => {
   const palette = theme.vars?.palette ?? theme.palette;
   const floating = kind !== 'card';
-  const opacity = kind === 'navigation' ? 76 : 86;
+  const opacity = kind === 'card' ? 84 : kind === 'overlay' ? 86 : 76;
+  const blur = floating ? 24 : 16;
   const highlight = `color-mix(in srgb, ${palette.common.white} 20%, transparent)`;
 
   return {
     backgroundColor: palette.background.paper,
-    backgroundImage: floating ? `linear-gradient(150deg, color-mix(in srgb, ${palette.common.white} 14%, transparent), transparent 65%)` : 'none',
+    backgroundImage: `linear-gradient(150deg, color-mix(in srgb, ${palette.common.white} ${floating ? 14 : 6}%, transparent), transparent 65%)`,
     border: `1px solid ${floating ? `color-mix(in srgb, ${palette.common.white} 18%, ${palette.divider})` : palette.divider}`,
     boxShadow: `inset 0 1px 0 ${highlight}, 0 ${floating ? 12 : 2}px ${floating ? 36 : 12}px color-mix(in srgb, ${palette.common.black} ${floating ? 12 : 3}%, transparent)`,
-    ...(floating && {
-      '@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': {
-        backgroundColor: `color-mix(in srgb, ${palette.background.paper} ${opacity}%, transparent)`,
-        backdropFilter: 'blur(24px) saturate(150%)',
-        WebkitBackdropFilter: 'blur(24px) saturate(150%)',
-      },
-    }),
+    '@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': {
+      backgroundColor: `color-mix(in srgb, ${palette.background.paper} ${opacity}%, transparent)`,
+      backdropFilter: `blur(${blur}px) saturate(150%)`,
+      WebkitBackdropFilter: `blur(${blur}px) saturate(150%)`,
+    },
     '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)': {
       backgroundColor: palette.background.paper,
+      backgroundImage: 'none',
       backdropFilter: 'none',
       WebkitBackdropFilter: 'none',
       boxShadow: 'none',
@@ -56,6 +56,7 @@ export const selectedSurface = (theme: Theme): CSSObject => {
   const palette = theme.vars?.palette ?? theme.palette;
   return {
     ...brandSurface(theme),
+    '--app-selected-icon-color': palette.primary.contrastText,
     backgroundImage: 'none',
     boxShadow: 'none',
     '& .MuiSvgIcon-root, & .MuiListItemIcon-root': { color: 'inherit' },
@@ -68,12 +69,14 @@ export const selectedSurface = (theme: Theme): CSSObject => {
       boxShadow: 'none',
     },
     '@media (forced-colors: active)': {
+      '--app-selected-icon-color': 'HighlightText',
       backgroundColor: 'Highlight',
       color: 'HighlightText',
       borderColor: 'Highlight',
       '&:hover, &:active': { backgroundColor: 'Highlight', color: 'HighlightText' },
     },
     '&.Mui-disabled': {
+      '--app-selected-icon-color': palette.action.disabled,
       backgroundColor: palette.action.disabledBackground,
       color: palette.action.disabled,
       borderColor: 'transparent',

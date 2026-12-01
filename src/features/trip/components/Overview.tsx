@@ -12,15 +12,19 @@ import ActiveTripBanner from './overview/ActiveTripBanner';
 import OverviewDetails from './overview/OverviewDetails';
 import TripCountdown from './overview/TripCountdown';
 import OverviewActions from './overview/OverviewActions';
+import { Box } from '@mui/material';
+import AppTripBar from '@/base/components/layout/AppTripBar';
 
 const Overview = () => {
   const now = useCurrentTime();
   const { trips, activeTrip, isLoading, error, refetchTrips, openCreateTrip } =
     useTripContext();
+  const tripHeader = <Box sx={{ display: { xs: 'flex', sm: 'none' }, minWidth: 0 }}><AppTripBar /></Box>;
 
   if (isLoading) {
     return (
       <AppPageContainer>
+        {tripHeader}
         <AppLoadingState />
       </AppPageContainer>
     );
@@ -28,12 +32,14 @@ const Overview = () => {
   if (error)
     return (
       <AppPageContainer>
+        {tripHeader}
         <AppErrorState status={error.status} onRetry={() => refetchTrips()} />
       </AppPageContainer>
     );
   if (!activeTrip && !trips?.length)
     return (
       <AppPageContainer>
+        {tripHeader}
         <OverviewActions onCreateTrip={openCreateTrip} />
         <TemplateLibrary compact />
       </AppPageContainer>
@@ -42,6 +48,7 @@ const Overview = () => {
 
   return (
     <AppPageContainer>
+      {tripHeader}
       <ActiveTripBanner
         key={currentTrip.id}
         trip={currentTrip}

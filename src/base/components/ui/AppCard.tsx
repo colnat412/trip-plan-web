@@ -101,7 +101,7 @@ function getCardStyles(
         '@media (hover: hover) and (pointer: fine)': {
           '&:hover': {
             borderColor: palette.primary.main,
-            backgroundColor: `color-mix(in srgb, ${palette.primary.main} 3%, ${palette.background.paper})`,
+            backgroundImage: `linear-gradient(color-mix(in srgb, ${palette.primary.main} 3%, transparent), color-mix(in srgb, ${palette.primary.main} 3%, transparent))`,
             boxShadow: `0 4px 16px color-mix(in srgb, ${palette.common.black} 6%, transparent)`,
           },
         },

@@ -12,12 +12,14 @@ import AppTripBar from './AppTripBar';
 import AppDesktopNavigation from './AppDesktopNavigation';
 import { isProfilePath } from '@/base/utils/navigation';
 import { glassSurface } from '@/base/theme/surfaces';
+import { useMobileHeader } from '@/base/providers/AppMobileHeaderProvider';
 
 interface AppTopBarProps { guest?: boolean }
 
 const AppTopBar = ({ guest = false }: AppTopBarProps) => {
   const t = useTranslations('navigation');
   const pathname = usePathname();
+  const mobileHeader = useMobileHeader();
   const discovery = ['/explore', '/templates', '/saved-templates', '/my-templates'].some(path => pathname === path || pathname.startsWith(`${path}/`));
   const workspace = !guest && ['/plan', '/expenses', '/settlement', '/notes'].includes(pathname);
   return (
@@ -26,7 +28,7 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
       sx={(theme) => ({
         ...glassSurface(theme, 'navigation'),
         flexShrink: 0,
-        display: 'flex',
+        display: mobileHeader?.active ? { xs: 'none', sm: 'flex' } : 'flex',
         justifyContent: 'center',
         border: 0,
         boxShadow: 'none',
@@ -80,7 +82,7 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
           {!guest && !discovery && !isProfilePath(pathname) && <AppTripBar />}</>}
         </Box>
         {!workspace && <AppDesktopNavigation />}
-        {!guest && <NotificationBell />}
+        {!guest && <NotificationBell buttonContainer={mobileHeader?.actionContainer} />}
         {guest ? (
           <AppButton component={Link} href="/login" intent="secondary" size="small">
             {t('signIn')}

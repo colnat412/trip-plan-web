@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { tonalSurface } from '@/base/theme/surfaces';
 import { AppCard } from '@/base/components/ui';
 import { TemplateSaveButton } from './TemplateSaveControls';
 import { safeHttpUrl } from '@/base/utils';
@@ -29,6 +28,7 @@ const TemplateCard = ({
   return (
     <AppCard
       component="article"
+      variant="transparent"
       onClick={(event) => {
         // The native link handles text clicks; the surrounding image also opens the template.
         if (!(event.target as HTMLElement).closest('a, button, [data-template-save]')) {
@@ -43,15 +43,20 @@ const TemplateCard = ({
         overflow: 'hidden',
         cursor: 'pointer',
         WebkitTapHighlightColor: 'transparent',
-        ...tonalSurface(theme, 22),
         color: theme.palette.common.white,
-        backgroundColor: alpha(theme.palette.common.black, 0.64),
-        backgroundImage: `url(${JSON.stringify(coverUrl)})`,
-        backgroundBlendMode: 'multiply',
+        backgroundColor: theme.palette.common.black,
+        backgroundImage: `linear-gradient(180deg, ${alpha(theme.palette.common.black, 0.1)} 0%, ${alpha(theme.palette.common.black, 0.18)} 40%, ${alpha(theme.palette.common.black, 0.85)} 100%), url(${JSON.stringify(coverUrl)})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
+        border: '1px solid',
         borderColor: 'divider',
         '&:hover, &:focus-within': { borderColor: 'primary.light' },
+        '@media (forced-colors: active)': {
+          backgroundImage: 'none',
+          backgroundColor: 'Canvas',
+          color: 'CanvasText',
+          borderColor: 'CanvasText',
+        },
       })}
       contentSx={{
         display: 'flex', flexDirection: 'column', height: '100%',

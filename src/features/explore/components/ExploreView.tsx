@@ -30,6 +30,7 @@ import ExploreMapSearch from "./ExploreMapSearch";
 import ExploreBrowseSheet from "./ExploreBrowseSheet";
 import type { ActivityCategory } from "@/base/constants";
 import { compactTouchTarget } from "@/base/theme/interactions";
+import { glassSurface } from "@/base/theme/surfaces";
 const ignorePanelInset = () => undefined;
 export default function ExploreView() {
   const t = useTranslations("explore");
@@ -269,16 +270,16 @@ export default function ExploreView() {
           <Stack
             spacing={1}
             useFlexGap
-            sx={{
+            sx={(theme) => ({
+              ...glassSurface(theme, 'panel'),
               p: 1.5,
-              bgcolor: "background.paper",
+              color: "text.primary",
               borderRadius: "var(--app-radius-card)",
               minWidth: 0,
               maxHeight: "35dvh",
               overflowY: "auto",
               pointerEvents: "auto",
-              boxShadow: 3,
-            }}
+            })}
           >
             <Stack
               direction="row"

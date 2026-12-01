@@ -4,7 +4,7 @@ import { Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { AppButton, AppDialog, AppEmptyState, AppErrorState, AppLoadingState } from '@/base/components/ui';
 import useTripNoteHistory from '../hooks/useTripNoteHistory';
-import { formatDateTime } from '@/base/utils';
+import { formatLocalDateTime } from '@/base/utils';
 import TripNoteImage from './TripNoteImage';
 
 interface TripNoteHistoryDialogProps { tripId: string; noteId: string; onClose: () => void }
@@ -20,7 +20,7 @@ export default function TripNoteHistoryDialog({ tripId, noteId, onClose }: TripN
       {query.isLoading ? <AppLoadingState local /> : !denied && <>
         {query.items.length === 0 && !query.error && <AppEmptyState title={t('historyEmpty')} />}
         {revisions.map(revision => <Stack key={revision.id} spacing={0.75} sx={{ pb: 1.5, '&:last-child': { borderBottom: 0, pb: 0 }, borderBottom: 1, borderColor: 'divider' }}>
-          <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>{revision.editorName || t('member')} · {formatDateTime(revision.createdAt)}</Typography>
+          <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>{revision.editorName || t('member')} · {formatLocalDateTime(revision.createdAt)}</Typography>
           {revision.content && <Typography sx={{ fontSize: 14, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{revision.content}</Typography>}
           <TripNoteImage src={revision.imageUrl} />
         </Stack>)}

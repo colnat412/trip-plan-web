@@ -26,6 +26,7 @@ import { contentColumn } from '@/base/theme/content-layout';
 import { pageBackground } from '@/base/theme/page-background';
 import { isProfilePath } from '@/base/utils/navigation';
 import AppNavigationContent from './AppNavigationContent';
+import AppMobileHeaderProvider from '@/base/providers/AppMobileHeaderProvider';
 
 export interface AppShellProps {
   children: ReactNode;
@@ -68,6 +69,7 @@ const AppShell = ({
   const isLibrary =
     pathname === '/explore' || pathname === '/templates' || pathname.startsWith('/templates/');
   const renderFrame = (withAccount: boolean) => (
+    <AppMobileHeaderProvider active={withAccount}>
     <Box
       sx={(theme) => ({
         display: 'flex',
@@ -79,8 +81,7 @@ const AppShell = ({
         '--app-page-surface': pageBackground(theme).backgroundColor,
         [theme.breakpoints.down(DESKTOP_NAV_BREAKPOINT)]: {
           '--app-bottom-navigation-height': '56px',
-          '--app-bottom-navigation-space':
-            tripWorkspace ? 'env(safe-area-inset-bottom, 0px)' : 'calc(var(--app-bottom-navigation-height) + 12px + env(safe-area-inset-bottom, 0px))',
+          '--app-bottom-navigation-space': 'calc(var(--app-bottom-navigation-height) + 12px + env(safe-area-inset-bottom, 0px))',
         },
       })}
     >
@@ -102,6 +103,9 @@ const AppShell = ({
           scrollPaddingBottom: 'var(--app-bottom-navigation-space, 0px)',
           pl: 'env(safe-area-inset-left, 0px)',
           pr: 'env(safe-area-inset-right, 0px)',
+          ...(withAccount && pathname !== '/explore' && {
+            pt: { xs: 'env(safe-area-inset-top, 0px)', sm: 0 },
+          }),
         })}
       >
         <AppNavigationContent contained={pathname === '/notes' || pathname === '/explore'} preserveTabs>
@@ -113,10 +117,11 @@ const AppShell = ({
         </AppPageLoadingProvider>
         </AppNavigationContent>
       </Box>
-      {!tripWorkspace && <AppBottomNavigation guest={!withAccount} />}
+      <AppBottomNavigation guest={!withAccount} />
       {withAccount && <CreateTripHost />}
       {withAccount && <TripMembersHost />}
     </Box>
+    </AppMobileHeaderProvider>
   );
   if (isLibrary && !hasSession) {
     return renderFrame(false);

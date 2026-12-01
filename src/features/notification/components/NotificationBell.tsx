@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { Badge, IconButton, Tooltip } from '@mui/material';
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded';
@@ -8,7 +9,11 @@ import { useTranslations } from 'next-intl';
 import { useNotifications } from '../context/NotificationContext';
 import NotificationInbox from './NotificationInbox';
 
-const NotificationBell = () => {
+interface NotificationBellProps {
+  buttonContainer?: HTMLElement | null;
+}
+
+const NotificationBell = ({ buttonContainer }: NotificationBellProps) => {
   const t = useTranslations('notification');
   const notifications = useNotifications();
   const pathname = usePathname();
@@ -35,24 +40,31 @@ const NotificationBell = () => {
     return () => window.removeEventListener('focus', checkLink);
   }, [pathname, setInboxOpen]);
   if (!notifications) return null;
-  return (
-    <>
+  const button = (
       <Tooltip title={t('title')}>
         <IconButton
           color="primary"
+          aria-haspopup="dialog"
+          aria-expanded={notifications.inboxOpen}
           aria-label={t('bellLabel', { count: notifications.count })}
           onClick={() => {
             setInitialId(null);
             notifications.setInboxOpen(true);
             void notifications.refresh();
           }}
-          sx={{ width: 44, height: 44, flexShrink: 0 }}
+          sx={{ width: 44, height: 44, flexShrink: 0,
+            ...(buttonContainer && { color: notifications.inboxOpen ? 'primary.main' : 'text.secondary',
+              bgcolor: notifications.inboxOpen ? 'action.selected' : 'transparent' }) }}
         >
-          <Badge badgeContent={notifications.count} max={9} color="primary">
+          <Badge badgeContent={notifications.count} max={99} color="primary">
             <NotificationsNoneRoundedIcon sx={{ fontSize: 20 }} />
           </Badge>
         </IconButton>
       </Tooltip>
+  );
+  return (
+    <>
+      {buttonContainer ? createPortal(button, buttonContainer) : button}
       {notifications.inboxOpen && (
         <NotificationInbox
           initialId={initialId}

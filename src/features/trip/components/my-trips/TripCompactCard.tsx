@@ -26,21 +26,28 @@ const TripCompactCard = ({ trip, isActive = false, isOwner, onSelect, onEdit, on
 
   return (
     <AppCard
+      variant="transparent"
       onClick={() => onSelect(trip)}
       sx={(theme) => ({
         display: { xs: 'block', sm: 'none' },
         p: 0,
         minWidth: 0,
         cursor: 'pointer',
+        border: '1px solid',
         borderColor: 'divider',
         color: theme.palette.common.white,
-        backgroundColor: alpha(theme.palette.common.black, 0.64),
-        backgroundImage: `url(${JSON.stringify(coverUrl)})`,
-        backgroundBlendMode: 'multiply',
+        backgroundColor: theme.palette.common.black,
+        backgroundImage: `linear-gradient(90deg, ${alpha(theme.palette.common.black, 0.8)} 0%, ${alpha(theme.palette.common.black, 0.65)} 50%, ${alpha(theme.palette.common.black, 0.2)} 100%), url(${JSON.stringify(coverUrl)})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)': {
-          backgroundColor: theme.palette.common.black,
+        '@media (prefers-contrast: more)': {
+          backgroundImage: 'none',
+        },
+        '@media (forced-colors: active)': {
+          backgroundImage: 'none',
+          backgroundColor: 'Canvas',
+          color: 'CanvasText',
+          borderColor: 'CanvasText',
         },
       })}
       contentSx={{ display: 'flex', alignItems: 'stretch', minWidth: 0 }}

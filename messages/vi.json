@@ -207,33 +207,32 @@
   "about": {
     "title": "Giới thiệu Vi Vu",
     "whyTitle": "Vì sao có Vi Vu?",
-    "whyProblem": "Một chuyến đi thường bắt đầu bằng nhiều đoạn chat, những đường link địa điểm và một bảng tính chi tiêu. Khi kế hoạch thay đổi, cả nhóm dễ bỏ sót thông tin hoặc không rõ ai đã trả phần nào.",
-    "whyPurpose": "Vi Vu gom lịch trình, việc chuẩn bị và chi phí về cùng một nơi, giúp mọi người lên kế hoạch dễ hơn, theo dõi tiền bạc rõ ràng và dành nhiều thời gian hơn để tận hưởng chuyến đi.",
+    "whyPurpose": "Vi Vu gom lịch trình, việc chuẩn bị và chi phí vào một nơi để cả nhóm dễ theo dõi chuyến đi.",
     "featuresTitle": "Tính năng cốt lõi",
     "features": {
       "itinerary": {
-        "title": "Lên lịch trình",
-        "description": "Sắp xếp hoạt động theo ngày, xem địa điểm trên bản đồ và tham khảo gợi ý AI."
+        "title": "Lịch trình",
+        "description": "Sắp xếp hoạt động theo ngày, xem bản đồ."
       },
       "budget": {
-        "title": "Quản lý ngân sách",
-        "description": "Đặt ngân sách, ghi lại khoản chi và theo dõi chi tiêu của chuyến đi."
+        "title": "Chi tiêu",
+        "description": "Đặt ngân sách và ghi lại các khoản chi."
       },
       "settlement": {
-        "title": "Chia tiền rõ ràng",
-        "description": "Phân chia khoản chi, biết ai cần trả cho ai và theo dõi các khoản trả đã xác nhận."
+        "title": "Chia tiền",
+        "description": "Xem ai cần trả ai, xác nhận khoản trả."
       },
       "collaboration": {
-        "title": "Cùng nhau chuẩn bị",
-        "description": "Mời thành viên, chuẩn bị checklist và trao đổi ghi chú, hình ảnh trong chuyến đi."
+        "title": "Đi cùng nhau",
+        "description": "Mời thành viên, dùng checklist và ghi chú."
       },
       "templates": {
-        "title": "Khám phá mẫu lịch trình",
-        "description": "Tham khảo, lưu và dùng lại lịch trình cộng đồng cho kế hoạch của mình."
+        "title": "Bộ sưu tập",
+        "description": "Lưu và dùng lại lịch trình cộng đồng."
       },
       "sharing": {
-        "title": "Chia sẻ chuyến đi",
-        "description": "Chia sẻ qua đường link với quyền truy cập phù hợp hoặc xuất lịch trình thành ảnh."
+        "title": "Chia sẻ",
+        "description": "Gửi link chuyến đi, xuất lịch trình thành ảnh."
       }
     }
   },

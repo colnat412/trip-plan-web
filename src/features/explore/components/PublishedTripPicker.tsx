@@ -9,11 +9,21 @@ import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import AppsRoundedIcon from "@mui/icons-material/AppsRounded";
 import { useTranslations } from "next-intl";
 import { AppButton, AppFilterChip, AppLoadingIndicator, AppTextField } from "@/base/components/ui";
-import { PLACE_CATEGORIES, type ExploreItinerary } from "../types";
+import { PLACE_CATEGORIES, type ExploreItinerary, type PlaceCategory } from "../types";
 import type useExplorePlaces from "../hooks/useExplorePlaces";
 import ExploreItineraryCard from "./ExploreItineraryCard";
 import { TemplateSaveProvider } from "@/features/plan-template/components/TemplateSaveControls";
 import { compactTouchTarget } from "@/base/theme/interactions";
+import { CATEGORY_CONFIG, type ActivityCategory } from "@/base/constants/category.constants";
+import { categoryColors } from "@/base/theme/category-colors";
+
+const PLACE_CATEGORY_ICONS = {
+  SIGHT: { Icon: ExploreOutlinedIcon, category: 'VISIT' },
+  FOOD: { Icon: RestaurantRoundedIcon, category: 'FOOD_BEVERAGE' },
+  STAY: { Icon: HotelRoundedIcon, category: 'ACCOMMODATION' },
+  OTHER: { Icon: PlaceOutlinedIcon, category: 'OTHER' },
+} satisfies Record<PlaceCategory, { Icon: typeof PlaceOutlinedIcon; category: ActivityCategory }>;
+
 interface PublishedTripPickerProps {
   model: ReturnType<typeof useExplorePlaces>;
   onChoose: (trip: ExploreItinerary) => void;
@@ -55,26 +65,19 @@ const PublishedTripPicker = ({ model, onChoose, onLocate, locating }: PublishedT
               selected={!model.category}
               onClick={() => model.changeCategory("")}
             />
-            {PLACE_CATEGORIES.map((category) => (
-              <AppFilterChip
-                compact={false}
-                key={category}
-                label={t(`categories.${category}`)}
-                icon={
-                  category === "FOOD" ? (
-                    <RestaurantRoundedIcon />
-                  ) : category === "STAY" ? (
-                    <HotelRoundedIcon />
-                  ) : category === "SIGHT" ? (
-                    <ExploreOutlinedIcon />
-                  ) : (
-                    <PlaceOutlinedIcon />
-                  )
-                }
-                selected={model.category === category}
-                onClick={() => model.changeCategory(category)}
-              />
-            ))}
+            {PLACE_CATEGORIES.map((category) => {
+              const { Icon, category: iconCategory } = PLACE_CATEGORY_ICONS[category];
+              return (
+                <AppFilterChip
+                  compact={false}
+                  key={category}
+                  label={t(`categories.${category}`)}
+                  icon={<Icon sx={(theme) => ({ '&&': categoryColors(theme, CATEGORY_CONFIG[iconCategory].color) })} />}
+                  selected={model.category === category}
+                  onClick={() => model.changeCategory(category)}
+                />
+              );
+            })}
           </Stack>
           </Stack>
           {model.loading && <AppLoadingIndicator />}

@@ -133,3 +133,14 @@ export const getZonedDateTime = (date: Date, timeZone = 'Asia/Ho_Chi_Minh') => {
   const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? '';
   return { date: `${value('year')}-${value('month')}-${value('day')}`, time: `${value('hour')}:${value('minute')}` };
 };
+
+/** Convert an API timestamp to the device timezone, including its calendar day. */
+export const getLocalDateTime = (value: string) => {
+  const date = parseDate(value);
+  return date ? getZonedDateTime(date, Intl.DateTimeFormat().resolvedOptions().timeZone) : null;
+};
+
+export const formatLocalDateTime = (value: string): string => {
+  const local = getLocalDateTime(value);
+  return local ? `${formatDate(local.date)} · ${local.time}` : '';
+};

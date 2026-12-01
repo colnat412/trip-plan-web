@@ -89,6 +89,7 @@ export const AppFilterChip = ({
           color: 'text.primary',
         },
         ...(selected && selectedSurface(theme)),
+        '&.Mui-disabled .MuiSvgIcon-root': { color: 'inherit' },
       }), ...(Array.isArray(sx) ? sx : sx ? [sx] : []) ]}
     />
   );

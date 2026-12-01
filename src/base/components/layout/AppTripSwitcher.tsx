@@ -272,6 +272,12 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true }: AppTripSwitcherPr
               selectTrip(trip.id);
               handleClose();
               if (navigateOnSelect) router.push(`/plan?tripId=${encodeURIComponent(String(trip.id))}`);
+              else {
+                // Keep the current workspace tab and its URL in sync with the selected trip.
+                const url = new URL(window.location.href);
+                url.searchParams.set('tripId', String(trip.id));
+                router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
+              }
             }}
           />
         )}

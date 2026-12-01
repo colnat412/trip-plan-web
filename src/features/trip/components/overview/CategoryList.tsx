@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 
 import { CATEGORY_CONFIG } from '@/base/components/ui/AppCategoryChip';
 import { formatCurrency } from '@/base/utils';
+import { categoryColors } from '@/base/theme/category-colors';
 import useTripBudgetSummary from '@/features/expense/hooks/useTripBudgetSummary';
 
 export interface CategoryListProps {
@@ -63,7 +64,7 @@ const CategoryList = ({
             sx={{ alignItems: 'center' }}
           >
             <Box
-              sx={{
+              sx={(theme) => ({
                 width: 46,
                 height: 46,
                 display: 'flex',
@@ -71,15 +72,14 @@ const CategoryList = ({
                 justifyContent: 'center',
                 flexShrink: 0,
                 borderRadius: 'var(--app-radius-control)',
-                color: config.color,
-                bgcolor: config.bg,
+                ...categoryColors(theme, config.color, config.bg),
                 '& svg': { fontSize: '22px' },
                 '@media (max-height: 820px)': {
                   width: 38,
                   height: 38,
                   '& svg': { fontSize: '20px' },
                 },
-              }}
+              })}
             >
               {config.icon}
             </Box>

@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import type { ExploreItinerary } from "../types";
 import { TemplateSaveButton } from "@/features/plan-template/components/TemplateSaveControls";
 import ExploreItineraryCategories from "./ExploreItineraryCategories";
+import { glassSurface } from "@/base/theme/surfaces";
 
 interface Props {
   trip: ExploreItinerary;
@@ -22,14 +23,12 @@ const ExploreItineraryCard = ({ trip, selected, onChoose }: Props) => {
     }}
       sx={(theme) => {
         const palette = theme.vars?.palette ?? theme.palette;
-        return { display: "flex", width: { xs: "min(340px, calc(100% - 16px))", md: "min(280px, calc(100% - 32px))" }, flexShrink: 0, minWidth: 0, p: 0, overflow: "hidden", flexDirection: { xs: "row", md: "column" }, cursor: "pointer",
-        textAlign: "left", justifyContent: "flex-start", alignItems: "stretch", scrollSnapAlign: "start", boxShadow: 3,
+        return { ...glassSurface(theme), display: "flex", width: { xs: "min(340px, calc(100% - 16px))", md: "min(280px, calc(100% - 32px))" }, flexShrink: 0, minWidth: 0, p: 0, overflow: "hidden", flexDirection: { xs: "row", md: "column" }, cursor: "pointer",
+        textAlign: "left", justifyContent: "flex-start", alignItems: "stretch", scrollSnapAlign: "start",
         color: palette.text.primary,
-        backgroundColor: selected
-          ? `color-mix(in srgb, ${palette.primary.main} 7%, ${palette.background.paper})`
-          : palette.background.paper,
+        ...(selected && { backgroundImage: `linear-gradient(color-mix(in srgb, ${palette.primary.main} 7%, transparent), color-mix(in srgb, ${palette.primary.main} 7%, transparent))` }),
         border: 1, borderColor: selected ? "primary.main" : "divider", borderRadius: "var(--app-radius-card)",
-        "&:hover": { backgroundColor: `color-mix(in srgb, ${palette.primary.main} 3%, ${palette.background.paper})`, borderColor: "primary.main" },
+        "&:hover": { backgroundImage: `linear-gradient(color-mix(in srgb, ${palette.primary.main} 3%, transparent), color-mix(in srgb, ${palette.primary.main} 3%, transparent))`, borderColor: "primary.main" },
         "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 } };
       }}>
       <ButtonBase onClick={() => onChoose(trip)} aria-pressed={selected}
