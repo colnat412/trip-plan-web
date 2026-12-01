@@ -3,20 +3,28 @@
 import { createContext, useCallback, useContext, useMemo, useOptimistic, useTransition, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
+interface NavigationOptions {
+  scroll?: boolean;
+}
+
 interface NavigationState {
   pathname: string;
   isNavigating: boolean;
-  navigate: (href: string, options?: { scroll?: boolean }) => void;
+  navigate: (href: string, options?: NavigationOptions) => void;
 }
 
 const AppNavigationContext = createContext<NavigationState | null>(null);
 
-export default function AppNavigationProvider({ children }: { children: ReactNode }) {
+interface AppNavigationProviderProps {
+  children: ReactNode;
+}
+
+export default function AppNavigationProvider({ children }: AppNavigationProviderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [selectedPathname, selectPathname] = useOptimistic(pathname);
-  const navigate = useCallback((href: string, options?: { scroll?: boolean }) => {
+  const navigate = useCallback((href: string, options?: NavigationOptions) => {
     startTransition(() => {
       // Optimistic selection lasts only for this router transition, including cancellation.
       selectPathname(href.split(/[?#]/, 1)[0]);

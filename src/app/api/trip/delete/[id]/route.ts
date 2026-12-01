@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -57,7 +58,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       );
     }
 
-    console.error('Error in BFF PUT /api/trip/delete/[id]:', error);
+    logServerError('Error in BFF PUT /api/trip/delete/[id]:', error);
     return NextResponse.json(
       {
         status: 500,

@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -12,10 +13,10 @@ interface LoginRequestBody {
 // auto call when post /api/auth/login
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json().catch(() => ({}))) as LoginRequestBody;
+    const body = ((await request.json().catch(() => ({}))) ?? {}) as LoginRequestBody;
     const { email, password, rememberMe = false } = body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
       return NextResponse.json(
         {
           status: 400,
@@ -70,16 +71,19 @@ export async function POST(request: NextRequest) {
       identityData?.data?.accessToken || identityData?.accessToken;
     const user = identityData?.data?.user || identityData?.user || null;
 
+    if (typeof accessToken !== 'string' || !accessToken) {
+      return NextResponse.json({ status: 502, message: 'Invalid login response', data: null }, { status: 502 });
+    }
+
     const response = NextResponse.json(
       {
         status: 200,
         message: 'Login successful',
         data: {
-          accessToken,
           user,
         },
       },
-      { status: 200 },
+      { status: 200, headers: { 'Cache-Control': 'no-store' } },
     );
 
     const accessTokenMaxAge = rememberMe
@@ -122,7 +126,7 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error during BFF login:', error);
+    logServerError('Error during BFF login:', error);
     return NextResponse.json(
       {
         status: 500,

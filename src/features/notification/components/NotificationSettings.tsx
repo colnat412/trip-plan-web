@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Stack, Switch, Typography } from '@mui/material';
+import { Switch } from '@mui/material';
 import Alert from '@/base/components/ui/AppAlert';
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded';
 import { useTranslations } from 'next-intl';
 import useDisableNotifications from '../hooks/useDisableNotifications';
 import { AppErrorState, AppLoadingIndicator } from '@/base/components/ui';
 import AppPreferenceRow from '@/base/components/preferences/AppPreferenceRow';
+import AppPreferenceGroup from '@/base/components/preferences/AppPreferenceGroup';
 import { useNotifications } from '../context/NotificationContext';
 import useEnableNotifications from '../hooks/useEnableNotifications';
 
@@ -16,7 +17,6 @@ interface NotificationSettingsProps { compact?: boolean }
 const NotificationSettings = ({ compact = false }: NotificationSettingsProps) => {
   const notifications = useNotifications();
   const t = useTranslations('notification');
-  const p = useTranslations('preferences');
   const { enable, isEnabling, error: enableError, clearError: clearEnableError } = useEnableNotifications();
   const { mutateAsync: disableNotifications, isPending: saving } = useDisableNotifications();
   const [error, setError] = useState<string | null>(null);
@@ -29,8 +29,7 @@ const NotificationSettings = ({ compact = false }: NotificationSettingsProps) =>
       await disableNotifications();
     } catch { setError(t('saveError')); }
   };
-  return <Stack component="section" aria-labelledby="settings-notifications" spacing={compact ? 0.5 : 1} sx={{ pb: compact ? 1.5 : 2, borderBottom: 1, borderColor: 'divider' }}>
-    <Typography id="settings-notifications" component="h2" sx={{ fontSize: 12, fontWeight: 500, color: 'text.secondary' }}>{p('systemGroup')}</Typography>
+  return <AppPreferenceGroup title={t('title')}>
     {!current && notifications.preferencesLoading ? <AppLoadingIndicator /> : !current ? <AppErrorState compact onRetry={() => notifications.refreshPreferences()} /> : <>
       <AppPreferenceRow compact={compact} icon={<NotificationsNoneRoundedIcon />} label={t('push')}>
         <Switch checked={current.pushEnabled} disabled={saving || isEnabling}
@@ -41,6 +40,6 @@ const NotificationSettings = ({ compact = false }: NotificationSettingsProps) =>
     </>}
     {saving && <AppLoadingIndicator />}
     {(error || enableError || notifications.pushError) && <Alert severity="warning">{error ?? enableError ?? t('registrationError')}</Alert>}
-  </Stack>;
+  </AppPreferenceGroup>;
 };
 export default NotificationSettings;

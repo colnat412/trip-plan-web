@@ -102,7 +102,10 @@ const useQueryGet = <TResponse>({
         ...currentRequest.config,
         signal: sharedAbortController.signal,
       }).finally(() => {
-        inFlightRequests.delete(cacheKey);
+        // An aborted request may settle after a replacement has taken its key.
+        if (inFlightRequests.get(cacheKey)?.sharedAbortController === sharedAbortController) {
+          inFlightRequests.delete(cacheKey);
+        }
       });
 
       entry = {
@@ -120,7 +123,9 @@ const useQueryGet = <TResponse>({
       currentEntry.subscribers.delete(localAbortController);
       if (currentEntry.subscribers.size === 0) {
         currentEntry.sharedAbortController.abort();
-        inFlightRequests.delete(cacheKey);
+        if (inFlightRequests.get(cacheKey) === currentEntry) {
+          inFlightRequests.delete(cacheKey);
+        }
       }
     };
 
@@ -182,7 +187,13 @@ const useQueryGet = <TResponse>({
       void refetch().catch(() => undefined);
     }, 0);
 
-    return () => window.clearTimeout(timeoutId);
+    return () => {
+      window.clearTimeout(timeoutId);
+      requestVersionRef.current += 1;
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
+      setIsFetching(false);
+    };
   }, [enabled, queryKeyValue, refetch]);
 
   const replaceData = useCallback((responseData: TResponse) => {

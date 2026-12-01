@@ -52,7 +52,7 @@ const AppInstallButton = ({ menuItem = false, divider = false, compact = false }
                 else void requestInstallation();
               }}
               sx={{
-                display: 'flex', width: '100%', minHeight: compact ? 52 : 56,
+                display: 'flex', width: '100%', minHeight: compact ? 48 : 56,
                 px: 0, py: 0, textAlign: 'left', justifyContent: 'flex-start',
                 borderRadius: 'var(--app-radius-small)',
                 bgcolor: 'transparent', color: 'text.primary',

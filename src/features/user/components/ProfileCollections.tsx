@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 import { AppBackHeader, AppPageContainer, AppSegmentedControl } from '@/base/components/ui';
 import TemplateLibrary from '@/features/plan-template/components/TemplateLibrary';
 import MyTemplates from '@/features/plan-template/components/MyTemplates';
+import AppPageLoadingProvider from '@/base/providers/AppPageLoadingProvider';
+import { contentColumn } from '@/base/theme/content-layout';
 
 export default function ProfileCollections() {
   const t = useTranslations('profile');
@@ -14,7 +16,7 @@ export default function ProfileCollections() {
 
   return (
     <AppPageContainer>
-      <Stack spacing={2.5} useFlexGap sx={{ width: '100%', maxWidth: 1040, alignSelf: 'center', minWidth: 0 }}>
+      <Stack spacing={2.5} useFlexGap sx={{ ...contentColumn, width: '100%', maxWidth: 1040, alignSelf: 'center' }}>
         <AppBackHeader title={t('collections')} backHref="/profile" backLabel={t('backToProfile')} titleAlign="left" />
         <AppSegmentedControl<'saved' | 'mine'>
           label={t('collections')}
@@ -25,8 +27,10 @@ export default function ProfileCollections() {
             { value: 'mine', label: templates('mine') },
           ]}
         />
-        <Stack role="region" aria-label={templates(collection === 'saved' ? 'savedLibrary' : 'mine')} sx={{ minWidth: 0 }}>
-          {collection === 'saved' ? <TemplateLibrary savedOnly embedded /> : <MyTemplates embedded />}
+        <Stack role="region" aria-label={templates(collection === 'saved' ? 'savedLibrary' : 'mine')} sx={contentColumn}>
+          <AppPageLoadingProvider scope="section">
+            {collection === 'saved' ? <TemplateLibrary savedOnly embedded /> : <MyTemplates embedded />}
+          </AppPageLoadingProvider>
         </Stack>
       </Stack>
     </AppPageContainer>

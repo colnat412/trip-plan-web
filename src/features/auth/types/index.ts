@@ -17,7 +17,6 @@ export interface LoginPayload {
 }
 
 export interface LoginData {
-  accessToken?: string;
   user?: UserProfile | null;
 }
 

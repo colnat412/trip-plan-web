@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -10,12 +11,12 @@ interface VerifyOtpRequestBody {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request
+    const body = ((await request
       .json()
-      .catch(() => ({}))) as VerifyOtpRequestBody;
+      .catch(() => ({}))) ?? {}) as VerifyOtpRequestBody;
     const { email, otp } = body;
 
-    if (!email || !otp) {
+    if (typeof email !== 'string' || !email.trim() || typeof otp !== 'string' || !otp.trim()) {
       return NextResponse.json(
         {
           status: 400,
@@ -70,16 +71,19 @@ export async function POST(request: NextRequest) {
       identityData?.data?.accessToken || identityData?.accessToken;
     const user = identityData?.data?.user || identityData?.user || null;
 
+    if (typeof accessToken !== 'string' || !accessToken) {
+      return NextResponse.json({ status: 502, message: 'Invalid login response', data: null }, { status: 502 });
+    }
+
     const response = NextResponse.json(
       {
         status: 200,
         message: 'OTP verification successful',
         data: {
-          accessToken,
           user,
         },
       },
-      { status: 200 },
+      { status: 200, headers: { 'Cache-Control': 'no-store' } },
     );
 
     if (accessToken) {
@@ -118,7 +122,7 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error during BFF verify-otp:', error);
+    logServerError('Error during BFF verify-otp:', error);
     return NextResponse.json(
       {
         status: 500,

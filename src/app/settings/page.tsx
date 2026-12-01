@@ -1,3 +1,3 @@
-import SettingsView from '@/features/user/components/SettingsView';
+import { redirect } from 'next/navigation';
 
-export default function SettingsPage() { return <SettingsView />; }
+export default function SettingsPage() { redirect('/profile'); }

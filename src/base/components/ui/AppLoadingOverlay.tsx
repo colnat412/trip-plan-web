@@ -2,7 +2,7 @@
 
 import { Backdrop, Box } from '@mui/material';
 import AppMascotLoading from './AppMascotLoading';
-import AppLoadingIndicator from './AppLoadingIndicator';
+import { glassSurface } from '@/base/theme/surfaces';
 
 export interface AppLoadingOverlayProps {
   open: boolean;
@@ -16,7 +16,7 @@ const AppLoadingOverlay = ({ open, message, scope = 'screen' }: AppLoadingOverla
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       gap: 1.5, flex: 1, minHeight: 0, minWidth: 0, py: 3,
     }}>
-      <AppLoadingIndicator {...(message ? { 'aria-label': message } : {})} />
+      <AppMascotLoading message={message} />
     </Box>
   ) : null
 ) : (
@@ -24,10 +24,12 @@ const AppLoadingOverlay = ({ open, message, scope = 'screen' }: AppLoadingOverla
     open={open}
     transitionDuration={250}
     sx={(theme) => ({
+      ...glassSurface(theme, 'overlay'),
       zIndex: theme.zIndex.modal + 20,
-      bgcolor: `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).background.paper} 70%, transparent)`,
-      backdropFilter: 'blur(12px)',
-      WebkitBackdropFilter: 'blur(12px)',
+      border: 0,
+      backgroundImage: 'none',
+      boxShadow: 'none',
+      '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
     })}
   >
     <AppMascotLoading message={message} />

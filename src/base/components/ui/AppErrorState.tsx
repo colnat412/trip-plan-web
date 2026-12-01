@@ -11,6 +11,7 @@ import AppEmptyState from './AppEmptyState';
 import AppErrorIllustration from './AppErrorIllustration';
 
 export interface AppErrorStateProps {
+  title?: ReactNode;
   variant?: 'load' | 'unexpected' | 'notFound' | 'forbidden' | 'offline' | 'maintenance';
   status?: number | null;
   compact?: boolean;
@@ -23,6 +24,7 @@ export interface AppErrorStateProps {
 }
 
 const AppErrorState = ({
+  title,
   variant,
   status,
   compact = false,
@@ -92,7 +94,7 @@ const AppErrorState = ({
               lineHeight: 1.5,
             }}
           >
-            {t(kind === 'load' || kind === 'unexpected' ? 'title' : kind)}
+            {title ?? t(kind === 'load' || kind === 'unexpected' ? 'title' : kind)}
           </Box>
         }
         action={

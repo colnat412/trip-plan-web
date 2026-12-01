@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { hasSameRequestOrigin } from './base/api/server/request-origin';
 
 import {
   AUTH_COOKIE_NAMES,
@@ -10,6 +11,18 @@ import {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === '/api' || pathname.startsWith('/api/')) {
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method) && !hasSameRequestOrigin(request)) {
+      return NextResponse.json({ status: 403, message: 'Invalid origin', data: null }, { status: 403 });
+    }
+    // API handlers own authentication and return JSON errors instead of page redirects.
+    return NextResponse.next();
+  }
+
+  if (pathname === '/maplibre/maplibre-gl-worker.mjs' || pathname === '/maplibre/maplibre-gl-shared.mjs') {
+    return NextResponse.next();
+  }
 
   if ((pathname === '/manifest.webmanifest' || pathname === '/firebase-messaging-sw.js')) {
     return NextResponse.next();
@@ -62,8 +75,10 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/api/:path*',
     /*
-     * Match all request paths except for:
+     * The API entry above covers mutation guards; this entry covers page auth.
+     * Exclude:
      * - api routes (/api/*)
      * - Next.js internal files (_next/static, _next/image)
      * - favicon.ico

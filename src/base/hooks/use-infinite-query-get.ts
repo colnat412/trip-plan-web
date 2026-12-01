@@ -88,7 +88,7 @@ const useInfiniteQueryGet = <TItem>({
           ),
         );
 
-        if (!mountedRef.current || version !== versionRef.current) return;
+        if (!mountedRef.current || version !== versionRef.current || controller.signal.aborted) return;
 
         const fetchedItems = responses.flatMap((res) => res.data?.items ?? []);
         const merged =
@@ -160,6 +160,8 @@ const useInfiniteQueryGet = <TItem>({
 
   const fetchNextPage = useCallback(async (): Promise<void> => {
     if (nextPagePromiseRef.current) return nextPagePromiseRef.current;
+    // A refresh owns the complete list; appending concurrently can overwrite it.
+    if (controllersRef.current.size > 0) return;
     if (!hasNextPageRef.current) return;
 
     const version = versionRef.current;
@@ -219,8 +221,15 @@ const useInfiniteQueryGet = <TItem>({
       void resetAndLoad(queryKeyValue);
     }, 0);
 
-    return () => window.clearTimeout(timeoutId);
-  }, [enabled, queryKeyValue, resetAndLoad]);
+    return () => {
+      window.clearTimeout(timeoutId);
+      versionRef.current += 1;
+      abortAll();
+      nextPagePromiseRef.current = null;
+      setIsFetching(false);
+      setIsFetchingNextPage(false);
+    };
+  }, [enabled, queryKeyValue, resetAndLoad, abortAll]);
 
   const isStale = dataKey !== queryKeyValue;
 
@@ -233,7 +242,7 @@ const useInfiniteQueryGet = <TItem>({
     items: isStale ? [] : items,
     totalElements: isStale ? 0 : totalElements,
     hasNextPage: !isStale && hasNextPage,
-    error,
+    error: isStale ? null : error,
     isFetching,
     isFetchingNextPage,
     isLoading: enabled && (isStale || (isFetching && items.length === 0)),

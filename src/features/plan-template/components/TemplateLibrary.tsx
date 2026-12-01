@@ -68,7 +68,7 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false, embe
           title={t(savedOnly ? 'savedEmpty' : search || duration || tag ? 'noResults' : 'empty')}
           action={savedOnly ? (
             <AppButton component={Link} href="/explore" intent="secondary" size="medium"
-              onNavigate={(event: { preventDefault(): void }) => { if (navigate) { event.preventDefault(); navigate('/explore'); } }}>
+              onNavigate={(event) => { if (navigate) { event.preventDefault(); navigate('/explore'); } }}>
               {t('navExplore')}
             </AppButton>
           ) : search || duration || tag ? (

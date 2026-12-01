@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -46,7 +47,7 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
       );
     }
 
-    console.error(
+    logServerError(
       'Error in BFF DELETE /api/trip/[id]/settlement/[settlementId]:',
       error,
     );

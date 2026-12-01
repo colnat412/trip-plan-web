@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import { requirePolicyAcceptance } from '@/base/api/server/policy-access';
@@ -69,8 +70,8 @@ export async function POST(request: NextRequest) {
       { status: 200 },
     );
   } catch (error) {
-    console.error(
-      `Error in BFF POST /api/ai/scan-receipt (Target URL: ${CORE_SERVICE_URL}):`,
+    logServerError(
+      'Error in BFF POST /api/ai/scan-receipt:',
       error,
     );
     return NextResponse.json(

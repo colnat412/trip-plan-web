@@ -8,6 +8,7 @@ import {
   type Theme,
 } from '@mui/material';
 import { Box } from '@mui/material';
+import AppMascot from './AppMascot';
 
 export interface AppEmptyStateProps {
   title: ReactNode;
@@ -40,6 +41,8 @@ const AppEmptyState = ({
           justifyContent: 'center',
           textAlign: compact ? 'left' : 'center',
           minWidth: 0,
+          minHeight: 0,
+          ...(!compact && { flex: '1 0 auto' }),
           width: '100%',
           py: compact ? 0 : 4,
           px: compact ? 0 : 2,
@@ -58,7 +61,7 @@ const AppEmptyState = ({
             '& .MuiSvgIcon-root': { fontSize: compact ? 24 : 32 } }}>
             {icon}
           </Box>
-        ) : null)}
+        ) : <AppMascot mood="empty_data" size={compact ? 64 : 104} />)}
         <Stack
           spacing={0.5}
           sx={{

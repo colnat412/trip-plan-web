@@ -80,7 +80,7 @@ export default function AppSegmentedControl<T extends string | number>({
       };
       const button = option.href
         ? <ButtonBase {...props} component={Link} href={option.href} scroll={false} aria-current={selected ? 'page' : undefined}
-            onNavigate={(event: { preventDefault(): void }) => { if (navigate) { event.preventDefault(); navigate(option.href!, { scroll: false }); } }} />
+            onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(option.href!, { scroll: false }); } }} />
         : <ButtonBase {...props} type="button" aria-pressed={selected} onClick={() => { if (!unavailable && !selected) onChange?.(option.value); }} />;
       return <Tooltip key={option.value} title={option.ariaLabel ?? ''} disableHoverListener={unavailable}>{button}</Tooltip>;
     })}

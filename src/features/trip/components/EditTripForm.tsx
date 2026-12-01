@@ -123,7 +123,8 @@ const EditTripForm = ({
         },
         onError: (err) => {
           setToastMessage(err.message?.includes('TRIP_DATES_HAVE_ACTIVITIES')
-            ? t('datesHaveActivities') : err.message || t('updateFailed'));
+            ? t('datesHaveActivities') : err.message?.includes('TRIP_CURRENCY_HAS_FINANCIAL_DATA')
+              ? t('currencyHasFinancialData') : err.message || t('updateFailed'));
         },
       },
     );

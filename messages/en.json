@@ -204,6 +204,39 @@
     "systemGroup": "System",
     "deleteAccount": "Delete account"
   },
+  "about": {
+    "title": "About Vi Vu",
+    "whyTitle": "Why Vi Vu?",
+    "whyProblem": "A trip often starts with scattered chats, place links and a spending spreadsheet. When plans change, it is easy to miss an update or lose track of who paid for what.",
+    "whyPurpose": "Vi Vu brings itineraries, preparation and expenses together so everyone can plan more easily, keep shared costs clear and spend more time enjoying the trip.",
+    "featuresTitle": "Core features",
+    "features": {
+      "itinerary": {
+        "title": "Plan your itinerary",
+        "description": "Organize activities by day, view places on a map and explore AI suggestions."
+      },
+      "budget": {
+        "title": "Manage your budget",
+        "description": "Set a budget, record expenses and track spending for your trip."
+      },
+      "settlement": {
+        "title": "Split costs clearly",
+        "description": "Split expenses, see who owes whom and track confirmed repayments."
+      },
+      "collaboration": {
+        "title": "Prepare together",
+        "description": "Invite members, prepare checklists and share notes and photos within your trip."
+      },
+      "templates": {
+        "title": "Explore itinerary templates",
+        "description": "Browse, save and reuse community itineraries for your own plans."
+      },
+      "sharing": {
+        "title": "Share your trip",
+        "description": "Share a link with suitable access permissions or export your itinerary as images."
+      }
+    }
+  },
   "topBar": {
     "addExpense": "Add expense",
     "inviteMember": "Member",
@@ -478,7 +511,8 @@
       "homeBtn": "Go Home",
       "noActivitiesNotice": "This trip has no activities planned yet."
     },
-    "datesHaveActivities": "Days outside the new trip dates contain activities. Move or remove those activities before changing the dates."
+    "datesHaveActivities": "Days outside the new trip dates contain activities. Move or remove those activities before changing the dates.",
+    "currencyHasFinancialData": "The currency cannot change after a trip has a budget, expense or payment."
   },
   "myTrips": {
     "title": "My Trips",
@@ -1549,6 +1583,7 @@
     "searchUnavailable": "Place search is unavailable. Please try again."
   },
   "errors": {
+    "financialCurrencyConflict": "Financial records use a different currency from this trip. Review the records before calculating totals.",
     "title": "Something went wrong. Please try again.",
     "retry": "Try again",
     "home": "Back to home",

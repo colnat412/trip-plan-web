@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -49,7 +50,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
       );
     }
 
-    console.error(
+    logServerError(
       'Error in BFF GET /api/trip/[id]/plan/days/[dayId]/activities:',
       error,
     );
@@ -107,7 +108,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
       );
     }
 
-    console.error(
+    logServerError(
       'Error in BFF POST /api/trip/[id]/plan/days/[dayId]/activities:',
       error,
     );
@@ -162,7 +163,7 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
       );
     }
 
-    console.error(
+    logServerError(
       'Error in BFF DELETE /api/trip/[id]/plan/days/[dayId]/activities:',
       error,
     );

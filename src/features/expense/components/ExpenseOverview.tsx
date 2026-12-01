@@ -53,6 +53,7 @@ const SHOW_EXPENSE_FILTERS = false;
 const ExpenseOverview = () => {
   const router = useRouter();
   const t = useTranslations('expense');
+  const tErrors = useTranslations('errors');
   const {
     activeTrip,
     error: tripError,
@@ -236,6 +237,7 @@ const ExpenseOverview = () => {
     return (
       <AppPageContainer embedded>
         <AppErrorState
+          title={!tripError && summaryError?.message.includes('TRIP_FINANCIAL_CURRENCY_CONFLICT') ? tErrors('financialCurrencyConflict') : undefined}
           status={(tripError ?? summaryError ?? expensesError)?.status}
           onRetry={() =>
             tripError

@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -52,7 +53,7 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error in BFF POST /api/auth/logout:', error);
+    logServerError('Error in BFF POST /api/auth/logout:', error);
 
     const response = NextResponse.json(
       {

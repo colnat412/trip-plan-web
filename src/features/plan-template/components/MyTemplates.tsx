@@ -14,7 +14,11 @@ import { useTranslations } from 'next-intl';
 import useMyTemplates from '../hooks/useMyTemplates';
 import { useUnpublishPlanTemplate } from '../hooks/usePlanTemplateMutation';
 import MyTemplateCard from './MyTemplateCard';
-const MyTemplates = ({ embedded = false }: { embedded?: boolean }) => {
+interface MyTemplatesProps {
+  embedded?: boolean;
+}
+
+const MyTemplates = ({ embedded = false }: MyTemplatesProps) => {
   const t = useTranslations('planTemplate');
   const profile = useTranslations('profile');
   const [page, setPage] = useState(1);
@@ -63,7 +67,7 @@ const MyTemplates = ({ embedded = false }: { embedded?: boolean }) => {
             {t('unpublishError')}
           </Alert>
         )}
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, minWidth: 0 }}>
+        {!!currentData?.content.length && <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, minWidth: 0 }}>
           {currentData?.content.map((item) => (
             <Box key={item.id} sx={{ minWidth: 0, display: 'flex', flex: {
               xs: '0 0 100%', sm: '0 0 calc((100% - 16px) / 2)',
@@ -73,7 +77,7 @@ const MyTemplates = ({ embedded = false }: { embedded?: boolean }) => {
               <MyTemplateCard template={item} isUnpublishing={unpublish.isPending} onUnpublish={unpublish.mutate} />
             </Box>
           ))}
-        </Box>
+        </Box>}
         {(currentData?.totalPages ?? 0) > 1 && (
           <AppPagination
             page={page}

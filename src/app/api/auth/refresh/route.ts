@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -77,11 +78,9 @@ export async function POST(request: NextRequest) {
       {
         status: 200,
         message: 'Token refreshed successfully',
-        data: {
-          accessToken,
-        },
+        data: null,
       },
-      { status: 200 },
+      { status: 200, headers: { 'Cache-Control': 'no-store' } },
     );
 
     if (accessToken) {
@@ -120,7 +119,7 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error during BFF token refresh:', error);
+    logServerError('Error during BFF token refresh:', error);
     const errorResponse = NextResponse.json(
       {
         status: 500,

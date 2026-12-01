@@ -26,6 +26,7 @@ const emptyPagination: SettlementPagination = { page: 0, size: 3, totalElements:
 
 const SettlementOverview = () => {
   const t = useTranslations('settlement');
+  const tErrors = useTranslations('errors');
   const tTrip = useTranslations('trip');
   const {
     activeTrip,
@@ -170,11 +171,13 @@ const SettlementOverview = () => {
     return <AppPageContainer embedded><AppLoadingState /></AppPageContainer>;
   }
 
-  const accessLost = [401, 403, 404].includes(summaryError?.status ?? 0);
+  const financialCurrencyConflict = summaryError?.message.includes('TRIP_FINANCIAL_CURRENCY_CONFLICT');
+  const accessLost = [401, 403, 404].includes(summaryError?.status ?? 0) || financialCurrencyConflict;
   if (tripError || (summaryError && (!summary || isStale || accessLost))) {
     return (
       <AppPageContainer embedded>
         <AppErrorState
+          title={!tripError && financialCurrencyConflict ? tErrors('financialCurrencyConflict') : undefined}
           status={(tripError ?? summaryError)?.status}
           onRetry={() => tripError ? refetchTrips() : refetch()}
         />

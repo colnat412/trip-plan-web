@@ -30,7 +30,7 @@ const AppNavigationLink = ({
       component={Link}
       href={item.href}
       onClick={onNavigate}
-      onNavigate={(event: { preventDefault(): void }) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
+      onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
       aria-current={active ? 'page' : undefined}
       sx={(theme) => ({
         ...interactionTransition(theme, ['background-color', 'color']),

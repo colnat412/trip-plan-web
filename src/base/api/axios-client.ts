@@ -8,6 +8,7 @@ interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
 export const axiosClient = axios.create({
   baseURL: API_URL,
   withCredentials: true,
+  timeout: 90_000,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -95,6 +96,7 @@ axiosClient.interceptors.response.use(
           {},
           {
             withCredentials: true,
+            timeout: 15_000,
             headers: {
               'Content-Type': 'application/json',
               Accept: 'application/json',

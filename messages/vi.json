@@ -204,6 +204,39 @@
     "systemGroup": "Hệ thống",
     "deleteAccount": "Xóa tài khoản"
   },
+  "about": {
+    "title": "Giới thiệu Vi Vu",
+    "whyTitle": "Vì sao có Vi Vu?",
+    "whyProblem": "Một chuyến đi thường bắt đầu bằng nhiều đoạn chat, những đường link địa điểm và một bảng tính chi tiêu. Khi kế hoạch thay đổi, cả nhóm dễ bỏ sót thông tin hoặc không rõ ai đã trả phần nào.",
+    "whyPurpose": "Vi Vu gom lịch trình, việc chuẩn bị và chi phí về cùng một nơi, giúp mọi người lên kế hoạch dễ hơn, theo dõi tiền bạc rõ ràng và dành nhiều thời gian hơn để tận hưởng chuyến đi.",
+    "featuresTitle": "Tính năng cốt lõi",
+    "features": {
+      "itinerary": {
+        "title": "Lên lịch trình",
+        "description": "Sắp xếp hoạt động theo ngày, xem địa điểm trên bản đồ và tham khảo gợi ý AI."
+      },
+      "budget": {
+        "title": "Quản lý ngân sách",
+        "description": "Đặt ngân sách, ghi lại khoản chi và theo dõi chi tiêu của chuyến đi."
+      },
+      "settlement": {
+        "title": "Chia tiền rõ ràng",
+        "description": "Phân chia khoản chi, biết ai cần trả cho ai và theo dõi các khoản trả đã xác nhận."
+      },
+      "collaboration": {
+        "title": "Cùng nhau chuẩn bị",
+        "description": "Mời thành viên, chuẩn bị checklist và trao đổi ghi chú, hình ảnh trong chuyến đi."
+      },
+      "templates": {
+        "title": "Khám phá mẫu lịch trình",
+        "description": "Tham khảo, lưu và dùng lại lịch trình cộng đồng cho kế hoạch của mình."
+      },
+      "sharing": {
+        "title": "Chia sẻ chuyến đi",
+        "description": "Chia sẻ qua đường link với quyền truy cập phù hợp hoặc xuất lịch trình thành ảnh."
+      }
+    }
+  },
   "topBar": {
     "addExpense": "Thêm khoản chi",
     "inviteMember": "Thành viên",
@@ -478,7 +511,8 @@
       "homeBtn": "Về trang chủ",
       "noActivitiesNotice": "Chuyến đi này chưa có hoạt động nào trong lịch trình."
     },
-    "datesHaveActivities": "Các ngày bị rút ngắn đang có hoạt động. Hãy chuyển hoặc xóa các hoạt động đó trước khi đổi ngày."
+    "datesHaveActivities": "Các ngày bị rút ngắn đang có hoạt động. Hãy chuyển hoặc xóa các hoạt động đó trước khi đổi ngày.",
+    "currencyHasFinancialData": "Không thể đổi tiền tệ khi chuyến đi đã có ngân sách, khoản chi hoặc khoản trả."
   },
   "myTrips": {
     "title": "Chuyến đi của tôi",
@@ -1549,6 +1583,7 @@
     "searchUnavailable": "Chưa thể tìm địa điểm. Vui lòng thử lại."
   },
   "errors": {
+    "financialCurrencyConflict": "Dữ liệu tài chính đang dùng tiền tệ khác với chuyến đi. Cần kiểm tra dữ liệu trước khi tính tổng.",
     "title": "Đã có lỗi xảy ra. Vui lòng thử lại.",
     "retry": "Thử lại",
     "home": "Về trang chủ",

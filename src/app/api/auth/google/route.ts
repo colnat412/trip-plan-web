@@ -1,3 +1,4 @@
+import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
 import axios from 'axios';
@@ -9,10 +10,10 @@ interface GoogleRequestBody {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json().catch(() => ({}))) as GoogleRequestBody;
+    const body = ((await request.json().catch(() => ({}))) ?? {}) as GoogleRequestBody;
     const { credential } = body;
 
-    if (!credential) {
+    if (typeof credential !== 'string' || !credential.trim()) {
       return NextResponse.json(
         {
           status: 400,
@@ -64,16 +65,19 @@ export async function POST(request: NextRequest) {
       identityData?.data?.accessToken || identityData?.accessToken;
     const user = identityData?.data?.user || identityData?.user || null;
 
+    if (typeof accessToken !== 'string' || !accessToken) {
+      return NextResponse.json({ status: 502, message: 'Invalid login response', data: null }, { status: 502 });
+    }
+
     const response = NextResponse.json(
       {
         status: 200,
         message: 'Google login successful',
         data: {
-          accessToken,
           user,
         },
       },
-      { status: 200 },
+      { status: 200, headers: { 'Cache-Control': 'no-store' } },
     );
 
     if (accessToken) {
@@ -112,7 +116,7 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error during BFF Google login:', error);
+    logServerError('Error during BFF Google login:', error);
     return NextResponse.json(
       {
         status: 500,
