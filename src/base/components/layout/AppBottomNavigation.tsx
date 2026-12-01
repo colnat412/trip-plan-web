@@ -10,6 +10,7 @@ import { glassSurface } from '@/base/theme/surfaces';
 import AppCreateTripButton from './AppCreateTripButton';
 import AppProfileNavigationAvatar from './AppProfileNavigationAvatar';
 import AppNotificationDockSlot from './AppNotificationDockSlot';
+import AppWorkspaceActionDockSlot from './AppWorkspaceActionDockSlot';
 
 interface MobileNavigationEntry {
   id: string;
@@ -21,6 +22,7 @@ interface AppBottomNavigationProps { guest?: boolean }
 const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
   const { pathname, navigate } = useAppNavigation();
   const t = useTranslations('navigation');
+  const workspaceAction = ['/plan', '/expenses', '/settlement'].includes(pathname);
   const items = MOBILE_PRIMARY_NAVIGATION_ITEMS.filter(item => !guest || item.id !== 'profile');
   const entries = items.flatMap<MobileNavigationEntry>(item => !guest && item.id === 'profile'
     ? [{ id: 'notifications' }, { id: item.id, item }] : [{ id: item.id, item }]);
@@ -68,7 +70,7 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
             }}>{item.id === 'profile' ? <AppProfileNavigationAvatar active={active} /> : item.icon}<Typography component="span" sx={{ fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: active ? 110 : 0, overflow: 'hidden', opacity: active ? 1 : 0, transition: 'max-width 280ms ease, opacity 180ms ease', '@media (prefers-reduced-motion: reduce)': { transition: 'none' }, '@media (max-width: 419.95px)': { display: 'none' } }}>{t(`mobile.${item.id}`)}</Typography></ButtonBase></Tooltip>;
         })}
       </Box>
-      {!guest && <AppCreateTripButton />}
+      {!guest && (workspaceAction ? <AppWorkspaceActionDockSlot /> : <AppCreateTripButton />)}
     </Box>
   </Box>;
 };

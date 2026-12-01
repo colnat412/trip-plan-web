@@ -9,6 +9,9 @@ interface MobileHeaderContextValue {
   active: boolean;
   actionContainer: HTMLElement | null;
   registerActionContainer: (element: HTMLElement | null) => void;
+  dockActionEnabled: boolean;
+  dockActionContainer: HTMLElement | null;
+  registerDockActionContainer: (element: HTMLElement | null) => void;
 }
 
 const MobileHeaderContext = createContext<MobileHeaderContextValue | null>(null);
@@ -22,11 +25,15 @@ export default function AppMobileHeaderProvider({ active, children }: AppMobileH
   const theme = useTheme();
   const mobile = useMediaQuery(theme.breakpoints.down(DESKTOP_NAV_BREAKPOINT));
   const [container, setContainer] = useState<HTMLElement | null>(null);
+  const [dockContainer, setDockContainer] = useState<HTMLElement | null>(null);
   const value = useMemo(() => ({
     active,
     actionContainer: active && mobile ? container : null,
     registerActionContainer: setContainer,
-  }), [active, mobile, container]);
+    dockActionEnabled: active && mobile,
+    dockActionContainer: active && mobile ? dockContainer : null,
+    registerDockActionContainer: setDockContainer,
+  }), [active, mobile, container, dockContainer]);
 
   return <MobileHeaderContext.Provider value={value}>{children}</MobileHeaderContext.Provider>;
 }

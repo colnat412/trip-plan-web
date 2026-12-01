@@ -44,6 +44,12 @@ const RecordSettlementDialog = ({
       title={t('dialog.title')}
       icon={<HandshakeRoundedIcon sx={{ fontSize: '22px' }} />}
       maxWidth="sm"
+      paperSx={(theme) => ({
+        [theme.breakpoints.down('sm')]: {
+          '& .MuiDialogTitle-root': { minHeight: 48, py: 1 },
+          '& .MuiDialogTitle-root + .MuiDialogContent-root': { pt: 1.5 },
+        },
+      })}
     >
       <RecordSettlementForm
         members={members}

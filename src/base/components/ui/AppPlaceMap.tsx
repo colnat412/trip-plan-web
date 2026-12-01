@@ -7,10 +7,12 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { MapCoordinates } from "@/base/types/maps";
 import { getVietmapStyle } from "@/base/utils/maps";
 import AppButton from "./AppButton";
+import { createJourneyPin, getJourneyPinImage, createCurrentLocationDot } from "@/base/utils/place-map-markers";
 
 export interface PlaceMapPin extends MapCoordinates {
   id: string;
   title: string;
+  order?: number;
 }
 export interface PlaceMapBounds {
   west: number;
@@ -63,6 +65,7 @@ export default function AppPlaceMap({
   const [ready, setReady] = useState(0);
   const [failed, setFailed] = useState(false);
   const color = theme.palette.primary.main;
+  const selectedOrder = selected ? pins.find(pin => pin.id === selected.id)?.order : undefined;
   useEffect(() => {
     callbacks.current = { onSelect, onBoundsChange, onPick };
     locationInset.current = bottomInset;
@@ -148,16 +151,17 @@ export default function AppPlaceMap({
             },
             paint: { "text-color": "#ffffff" },
           });
+          map.addImage('journey-pin', getJourneyPinImage(color), { pixelRatio: 2 });
           map.addLayer({
             id: "place-pins",
-            type: "circle",
+            type: "symbol",
             source: "places",
             filter: ["!", ["has", "point_count"]],
-            paint: {
-              "circle-color": color,
-              "circle-radius": 12,
-              "circle-stroke-color": "#ffffff",
-              "circle-stroke-width": 3,
+            layout: {
+              "icon-image": ["get", "pinImage"],
+              "icon-anchor": "bottom",
+              "icon-allow-overlap": true,
+              "icon-ignore-placement": true,
             },
           });
           // Transparent hit layer provides a 44px target around each visible pin.
@@ -166,7 +170,7 @@ export default function AppPlaceMap({
             type: "circle",
             source: "places",
             filter: ["!", ["has", "point_count"]],
-            paint: { "circle-radius": 22, "circle-opacity": 0 },
+            paint: { "circle-radius": 22, "circle-opacity": 0, "circle-translate": [0, -24], "circle-translate-anchor": "viewport" },
           });
           setReady((value) => value + 1);
           reportBounds();
@@ -309,19 +313,29 @@ export default function AppPlaceMap({
     const map = mapRef.current;
     if (!map || !ready || failed) return;
     popupRef.current?.remove();
+    map.updateImage('journey-pin', getJourneyPinImage(color));
+    const numberedPins = new Set(pins.map(pin => pin.order));
+    for (const order of numberedPins) {
+      if (order == null || !Number.isInteger(order) || order <= 0) continue;
+      const imageId = `journey-pin-${order}`;
+      const image = getJourneyPinImage(color, order);
+      if (map.hasImage(imageId)) map.updateImage(imageId, image);
+      else map.addImage(imageId, image, { pixelRatio: 2 });
+    }
     (map.getSource("places") as GeoJSONSource | undefined)?.setData({
       type: "FeatureCollection",
       features: pins.map((pin) => ({
         type: "Feature",
-        properties: { id: pin.id, title: pin.title },
+        properties: { id: pin.id, title: pin.title,
+          pinImage: pin.order != null && Number.isInteger(pin.order) && pin.order > 0 ? `journey-pin-${pin.order}` : 'journey-pin' },
         geometry: { type: "Point", coordinates: [pin.longitude, pin.latitude] },
       })),
     });
     if (map.getLayer("place-pins"))
-      map.setPaintProperty("place-pins", "circle-color", color);
+      map.setFilter("place-pins", ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], !picked ? selected?.id ?? '' : '']]);
     if (map.getLayer("clusters"))
       map.setPaintProperty("clusters", "circle-color", color);
-  }, [pins, ready, color, failed]);
+  }, [pins, ready, color, failed, selected?.id, picked]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || failed || !fitVersion || !pins.length) return;
@@ -354,7 +368,14 @@ export default function AppPlaceMap({
     if (point) {
       void import("maplibre-gl").then((library) => {
         if (!active) return;
-        markerRef.current = new library.Marker({ color })
+        const element = createJourneyPin(color, picked ? undefined : selectedOrder);
+        element.style.width = '48px';
+        element.style.height = '58px';
+        element.style.pointerEvents = 'none';
+        element.style.filter = 'drop-shadow(0 3px 5px #00000040)';
+        element.setAttribute('role', 'img');
+        element.setAttribute('aria-label', selected?.title ?? t('mapLabel'));
+        markerRef.current = new library.Marker({ element, anchor: 'bottom' })
           .setLngLat([point.longitude, point.latitude])
           .addTo(map);
         const now = Date.now();
@@ -396,6 +417,8 @@ export default function AppPlaceMap({
     reducedMotion,
     bottomInset,
     focusVersion,
+    selectedOrder,
+    t,
   ]);
   useEffect(() => {
     const map = mapRef.current;
@@ -404,7 +427,7 @@ export default function AppPlaceMap({
     void import("maplibre-gl").then(library => {
       if (!active) return;
       locationMarkerRef.current?.remove();
-      locationMarkerRef.current = new library.Marker({ color: theme.palette.info.main })
+      locationMarkerRef.current = new library.Marker({ element: createCurrentLocationDot(theme.palette.info.main, t('currentLocation')), anchor: 'center' })
         .setLngLat([currentLocation.longitude, currentLocation.latitude]).addTo(map);
       const marker = locationMarkerRef.current.getElement();
       marker.setAttribute("role", "img");

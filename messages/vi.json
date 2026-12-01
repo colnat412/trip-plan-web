@@ -1009,7 +1009,7 @@
     "methodBank": "Chuyển khoản",
     "methodOther": "Khác",
     "dialog": {
-      "title": "Ghi nhận trả tiền",
+      "title": "Ghi nhận khoản trả",
       "payerLabel": "Người trả",
       "payeeLabel": "Người nhận",
       "amountLabel": "Số tiền",
