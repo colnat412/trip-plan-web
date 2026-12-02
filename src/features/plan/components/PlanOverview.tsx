@@ -75,12 +75,14 @@ interface PlanOverviewProps {
   initialDayId?: string;
   initialAiOpen?: boolean;
   initialPublishOpen?: boolean;
+  initialChecklistOpen?: boolean;
 }
 
 const PlanOverview = ({
   initialDayId = '',
   initialAiOpen = false,
   initialPublishOpen = false,
+  initialChecklistOpen = false,
 }: PlanOverviewProps) => {
   const t = useTranslations('plan');
   const {
@@ -102,10 +104,11 @@ const PlanOverview = ({
   const { members, role, canWrite, canManage, canManageRecord } =
     useTripPermissions(tripId);
 
+  const [timelineRoot, setTimelineRoot] = useState<HTMLDivElement | null>(null);
   const [selectedDayId, setSelectedDayId] = useState<string>(initialDayId);
   const [addActivityOpen, setAddActivityOpen] = useState(false);
   const [aiPlannerOpen, setAiPlannerOpen] = useState(initialAiOpen);
-  const [checklistOpen, setChecklistOpen] = useState(false);
+  const [checklistOpen, setChecklistOpen] = useState(initialChecklistOpen);
   const [resetDayConfirmOpen, setResetDayConfirmOpen] = useState(false);
   const [isLoadingRoute, setIsLoadingRoute] = useState(false);
   const [isSavingOrder, setIsSavingOrder] = useState(false);
@@ -421,7 +424,7 @@ const PlanOverview = ({
   }
 
   return (
-    <AppPageContainer embedded sx={{ gap: 0 }} floatingAction={canWrite && selectedDay && !isLoading && !isStale && !planError && !activitiesError ? (
+    <AppPageContainer embedded sx={{ gap: 0, pb: 0, flex: '1 1 0', minHeight: 0, overflow: 'hidden' }} floatingAction={canWrite && selectedDay && !isLoading && !isStale && !planError && !activitiesError ? (
       <AppFloatingActionButton label={t('addActivity')} onClick={() => setAddActivityOpen(true)} />
     ) : undefined}>
       <PlanMapWorkspace
@@ -435,6 +438,11 @@ const PlanOverview = ({
             onSelectDay={(dayId) => setSelectedDayId(dayId)} />
         ) : null}
       >
+      <Box key={`${tripId}:${activeDayId}`} ref={setTimelineRoot} role="region" aria-label={t('pageTitle')} tabIndex={0}
+        sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, minWidth: 0,
+          overflowY: 'auto', overflowX: 'hidden', overscrollBehaviorY: 'contain', scrollbarGutter: 'stable',
+          gap: 1.5, px: 1, pb: { xs: 2, md: 10 },
+          '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
       {isLoading || (isStale && !planError) ? null : !planError ? (
         <PlanHeader
           totalDays={overview?.totalDays ?? overview?.days.length ?? 0}
@@ -497,7 +505,7 @@ const PlanOverview = ({
             }}
           >
             {isLoading || (isStale && !planError) || isLoadingActivities ? (
-              <AppLoadingState sx={{ flex: 1 }} />
+              <AppLoadingState local sx={{ flex: 1 }} />
             ) : (
               <DayTimelineList
                 key={`${tripId}:${selectedDay?.id}`}
@@ -507,6 +515,7 @@ const PlanOverview = ({
                   overview?.baseCurrency ?? activeTrip?.baseCurrency ?? 'VND'
                 }
                 destinationContext={activeTrip?.destination}
+                onAddActivity={() => setAddActivityOpen(true)}
                 onViewActivity={setViewingActivity}
                 onEditActivity={(activity) => setEditingActivity(activity)}
                 canDeleteActivity={(activity) =>
@@ -526,6 +535,8 @@ const PlanOverview = ({
 
             {!isLoading && !isStale && !planError && !isLoadingActivities && (
               <AppInfiniteScrollTrigger
+                root={timelineRoot}
+                enabled={Boolean(timelineRoot)}
                 hasMore={hasMoreActivities && !activitiesError}
                 loading={isFetchingMoreActivities}
                 onLoadMore={() => void fetchMoreActivities()}
@@ -535,6 +546,7 @@ const PlanOverview = ({
         </Box>
       )}
 
+      </Box>
       </PlanMapWorkspace>
 
       <AddActivityDialog
@@ -584,6 +596,7 @@ const PlanOverview = ({
       />
 
       <ChecklistDialog
+        trip={activeTrip}
         open={checklistOpen}
         onClose={() => setChecklistOpen(false)}
         checklists={overview?.checklists ?? []}

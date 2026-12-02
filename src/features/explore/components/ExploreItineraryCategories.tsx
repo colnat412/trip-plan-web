@@ -7,9 +7,9 @@ import { AppCategoryChip } from "@/base/components/ui";
 import { compactTouchTarget } from "@/base/theme/interactions";
 
 const chipSx = {
-  fontSize: 11, flexShrink: 0, maxWidth: "none",
+  fontSize: 12, flexShrink: 0, maxWidth: "none",
   "& .MuiChip-label": { whiteSpace: "nowrap" },
-  "& .MuiChip-icon": { fontSize: 14 },
+  "& .MuiChip-icon": { fontSize: 16 },
 };
 const GAP = 4;
 const MORE_WIDTH = 36;
@@ -66,7 +66,7 @@ const ExploreItineraryCategories = ({ categories }: ExploreItineraryCategoriesPr
           </Stack>}>
           <ButtonBase aria-label={t("moreCategories", { count: hidden.length })} aria-expanded={open}
             onClick={event => { event.stopPropagation(); setOpen(true); }}
-            sx={{ ...compactTouchTarget, width: MORE_WIDTH, height: 24, flexShrink: 0, fontSize: 11, fontWeight: 700,
+            sx={{ ...compactTouchTarget, width: MORE_WIDTH, height: 24, flexShrink: 0, fontSize: 12, fontWeight: 700,
               borderRadius: "var(--app-radius-badge)", bgcolor: "action.hover", color: "text.secondary",
               "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 } }}>
             +{hidden.length}

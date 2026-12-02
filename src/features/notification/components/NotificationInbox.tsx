@@ -245,7 +245,7 @@ const NotificationInbox = ({
               <AppLoadingState local sx={{ minHeight: 200 }} />
             ) : null}
             {!page.loading && !page.error && !page.items.length && (
-              <AppEmptyState title={t('empty')} />
+              <AppEmptyState title={t(unreadOnly ? 'allRead' : 'empty')} />
             )}
             <NotificationList
               items={page.items}

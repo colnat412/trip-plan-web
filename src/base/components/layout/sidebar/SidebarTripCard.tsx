@@ -66,7 +66,7 @@ const SidebarTripCard = () => {
   };
 
   if (isLoading) {
-    return <AppLoadingState />;
+    return <AppLoadingState local />;
   }
 
   if (!trips || trips.length === 0) {

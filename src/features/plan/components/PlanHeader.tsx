@@ -55,18 +55,19 @@ const PlanHeader = ({
   return (
     <AppPageHeader
       sx={{ alignItems: { xs: 'stretch', md: 'center' } }}
-      title={t('pageTitle')}
+      title={<Typography component="h1" sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: 17, sm: 19 }, fontWeight: 600 }}>{t('pageTitle')}</Typography>}
       subtitle={
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 1,
+            columnGap: 1,
+            rowGap: 0.5,
           }}
         >
-          <Typography sx={{ fontSize: '13px', color: 'text.secondary' }}>
-            {t('itinerarySummary', {
+          <Typography sx={{ fontSize: '12px', color: 'text.secondary' }}>
+            {t(completedActivities > 0 ? 'itinerarySummary' : 'itinerarySummaryCompact', {
               days: totalDays,
               activities: totalActivities,
               completed: completedActivities,
@@ -84,11 +85,11 @@ const PlanHeader = ({
             >
               <Typography
                 component="span"
-                sx={{ fontSize: '13px', color: 'text.secondary' }}
+                sx={{ fontSize: '12px', color: 'text.secondary' }}
               >
-                {t('totalEstimatedCost')}:
+                {t('estimatedShort')}:
               </Typography>
-              <AppMetricValue sx={{ fontSize: '13px' }}>
+              <AppMetricValue sx={{ fontSize: '12px' }}>
                 {formatCurrency(totalEstimatedCost, currency, locale)}
               </AppMetricValue>
             </Box>
@@ -121,7 +122,7 @@ const PlanHeader = ({
                 id: 'templates',
                 label: tTemplate('chooseTemplate'),
                 icon: <CollectionsBookmarkOutlinedIcon fontSize="small" />,
-                onClick: () => router.push('/templates'),
+                onClick: () => router.push('/explore'),
               },
               {
                 id: 'checklist',

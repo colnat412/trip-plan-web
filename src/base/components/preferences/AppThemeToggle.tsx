@@ -10,14 +10,14 @@ interface AppThemeToggleProps {
 export default function AppThemeToggle({ dark, label, disabled = false, onChange }: AppThemeToggleProps) {
   return <ButtonBase role="switch" aria-checked={dark} aria-label={label} disabled={disabled}
     onClick={() => onChange(!dark)}
-    sx={{ width: 88, height: 44, flexShrink: 0, borderRadius: '999px', overflow: 'hidden',
+    sx={{ width: 76, height: 44, flexShrink: 0, borderRadius: '999px', overflow: 'hidden',
       '--theme-toggle-sky': theme => theme.palette.primary.light,
       '--theme-toggle-night': '#091728',
       '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 3 },
       '& .theme-thumb, & .theme-day, & .theme-night': { transition: 'transform 260ms ease, opacity 260ms ease' },
       '@media (prefers-reduced-motion: reduce)': { '& *': { transition: 'none !important' } },
     }}>
-    <svg width="84" height="38" viewBox="0 0 104 48" aria-hidden="true" focusable="false">
+    <svg width="72" height="33" viewBox="0 0 104 48" aria-hidden="true" focusable="false">
       <rect width="104" height="48" rx="24" fill={dark ? 'var(--theme-toggle-night)' : 'var(--theme-toggle-sky)'} />
       <g className="theme-day" opacity={dark ? 0 : 1}>
         <circle cx="24" cy="24" r="43" fill="#fff" opacity=".12" />

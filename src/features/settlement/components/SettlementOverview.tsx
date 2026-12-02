@@ -221,7 +221,6 @@ const SettlementOverview = () => {
         myBalance={summary?.myBalance ?? 0}
         myStatus={summary?.myStatus ?? 'SETTLED'}
         currency={currency}
-        totalExpenses={summary?.totalExpenses ?? 0}
       />
 
       <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, sm: 3 }, opacity: viewBusy ? 0.65 : 1 }}>

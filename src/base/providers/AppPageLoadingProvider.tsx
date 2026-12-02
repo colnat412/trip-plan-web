@@ -14,9 +14,10 @@ interface AppPageLoadingProviderProps {
   scope?: 'page' | 'section';
   /** Keep wrappers within their parent when children own scrolling. */
   contained?: boolean;
+  variant?: 'page' | 'component';
 }
 
-const AppPageLoadingProvider = ({ children, scope = 'page', contained = false }: AppPageLoadingProviderProps) => {
+const AppPageLoadingProvider = ({ children, scope = 'page', contained = false, variant = 'page' }: AppPageLoadingProviderProps) => {
   // Each mounted section owns a token. Keep aggregating after the first load:
   // changing trips, retrying and dependent queries must use the same boundary.
   const [pending, setPending] = useState<Set<symbol>>(() => new Set());
@@ -43,7 +44,7 @@ const AppPageLoadingProvider = ({ children, scope = 'page', contained = false }:
         <Box hidden={isPageLoading} inert={isPageLoading} sx={{ ...columnSx, display: isPageLoading ? 'none' : 'flex' }}>
           {children}
         </Box>
-        <AppLoadingOverlay open={isPageLoading} scope="content" />
+        <AppLoadingOverlay open={isPageLoading} scope="content" variant={variant} />
       </Box>
     </AppPageLoadingContext.Provider>
   );

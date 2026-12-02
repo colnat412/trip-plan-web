@@ -104,7 +104,7 @@ const TripItineraryPreview = ({ trip, now }: TripItineraryPreviewProps) => {
             }
           />
           {!now || isLoading || (isStale && !error) ? (
-            <AppLoadingState />
+            <AppLoadingState local />
           ) : error ? (
             <AppErrorState
               status={error.status}

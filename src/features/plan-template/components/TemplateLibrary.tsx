@@ -6,7 +6,7 @@ import AppErrorState from '@/base/components/ui/AppErrorState';
 import { AppPagination, AppLoadingState, AppButton, AppEmptyState, AppPageHeader, AppBackHeader, AppSectionHeader, AppSectionLink } from '@/base/components/ui';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/base/components/ui/AppLink';
 import { Box, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
@@ -62,7 +62,7 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false, embe
       {query.error && (
         <AppErrorState status={query.error.status} onRetry={() => query.refetch()} compact />
       )}
-      {!data && !query.error && <AppLoadingState />}
+      {!data && !query.error && <AppLoadingState local={compact || embedded} />}
       {data && !data.content.length && (
         <AppEmptyState
           title={t(savedOnly ? 'savedEmpty' : search || duration || tag ? 'noResults' : 'empty')}

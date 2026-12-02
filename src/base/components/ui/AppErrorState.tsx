@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/base/components/ui/AppLink';
 import { Box, Stack, type SxProps, type Theme } from '@mui/material';
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
 import { useTranslations } from 'next-intl';

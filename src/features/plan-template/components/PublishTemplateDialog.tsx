@@ -159,7 +159,7 @@ const PublishTemplateDialog = ({
         {planQuery.error ? (
             <AppErrorState status={planQuery.error.status} onRetry={() => planQuery.refetch()} compact />
           ) : !planReady ? (
-            <AppLoadingState />
+            <AppLoadingState local />
           ) : null}
         {preview ? (
           <>
@@ -187,7 +187,7 @@ const PublishTemplateDialog = ({
                   coverUpload.clearError();
                   update({ coverUploadId: undefined, removeCover: file === null });
                 }}
-              /> : !coverQuery.error ? <AppLoadingState /> : (
+              /> : !coverQuery.error ? <AppLoadingState local /> : (
                 <AppErrorState status={coverQuery.error?.status} onRetry={() => coverQuery.refetch()} compact />
               )}
               {coverUpload.error && <Alert severity="error">{t('bannerUploadError')}</Alert>}

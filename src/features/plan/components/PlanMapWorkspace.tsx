@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 import { Box } from '@mui/material';
 
 // Reserve the fading edge when fitting stops so markers remain easy to see.
-const MAP_FADE_INSET = 72;
+const MAP_FADE_INSET = 24;
 
-/** The map dissolves into the page canvas; the itinerary follows in normal document flow. */
+/** Keep the compact map and day picker above the independently scrolling itinerary. */
 interface PlanMapWorkspaceProps {
   map: (bottomInset: number) => ReactNode;
   navigation: ReactNode;
@@ -15,12 +15,12 @@ interface PlanMapWorkspaceProps {
 
 export default function PlanMapWorkspace({ map, navigation, children }: PlanMapWorkspaceProps) {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', flex: '1 0 auto', minWidth: 0 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
       <Box sx={(theme) => ({
         position: 'relative', isolation: 'isolate', zIndex: 0, overflow: 'hidden',
-        height: { xs: 'clamp(260px, 38dvh, 380px)', md: 420 }, flexShrink: 0,
+        height: { xs: 'clamp(120px, 22dvh, 190px)', md: 'clamp(160px, 24dvh, 260px)' }, flexShrink: 0,
         '&::after': {
-          content: '""', position: 'absolute', insetInline: 0, bottom: 0, height: 96,
+          content: '""', position: 'absolute', insetInline: 0, bottom: 0, height: 24,
           zIndex: 2, pointerEvents: 'none',
           background: `linear-gradient(to bottom, transparent, var(--app-page-surface, ${(theme.vars?.palette ?? theme.palette).background.default}))`,
         },
@@ -28,8 +28,8 @@ export default function PlanMapWorkspace({ map, navigation, children }: PlanMapW
           '&::after': { display: 'none' },
         },
       })}>{map(MAP_FADE_INSET)}</Box>
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, md: 3 }, minWidth: 0 }}>
-        {navigation}
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, minWidth: 0, minHeight: 0, flex: '1 1 0', overflow: 'hidden' }}>
+        {navigation && <Box sx={{ flexShrink: 0, minWidth: 0 }}>{navigation}</Box>}
         {children}
       </Box>
     </Box>

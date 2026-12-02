@@ -41,6 +41,7 @@ const AppShell = ({
 }: AppShellProps) => {
   const pathname = usePathname();
   const tabSection = getTabSection(pathname);
+  const containedContent = ['/plan', '/notes', '/explore'].includes(pathname);
   const tripWorkspace = ['/plan', '/expenses', '/settlement', '/notes'].includes(pathname);
   const mainRef = useRef<HTMLElement | null>(null);
   const [mainElement, setMainElement] = useState<HTMLElement | null>(null);
@@ -54,7 +55,7 @@ const AppShell = ({
   useLayoutEffect(() => {
     const keepScroll = isSameTabSection(previousPath.current, pathname);
     previousPath.current = pathname;
-    if (keepScroll) return;
+    if (keepScroll && pathname !== '/plan') return;
     if (mainRef.current) {
       mainRef.current.scrollTop = 0;
       mainRef.current.scrollLeft = 0;
@@ -97,7 +98,7 @@ const AppShell = ({
           ...pageBackground(theme),
           ...contentColumn,
           flex: 1,
-          overflowY: 'auto',
+          overflowY: pathname === '/plan' ? 'hidden' : 'auto',
           scrollbarGutter: 'stable both-edges',
           overscrollBehaviorY: 'contain',
           scrollPaddingBottom: 'var(--app-bottom-navigation-space, 0px)',
@@ -108,8 +109,8 @@ const AppShell = ({
           }),
         })}
       >
-        <AppNavigationContent contained={pathname === '/notes' || pathname === '/explore'} preserveTabs>
-        <AppPageLoadingProvider contained={pathname === '/notes' || pathname === '/explore'}>
+        <AppNavigationContent contained={containedContent} preserveTabs>
+        <AppPageLoadingProvider contained={containedContent}>
           <NotificationTargetContent>
             {tripWorkspace && withAccount ? <AppTripWorkspace>{children}</AppTripWorkspace> : children}
           </NotificationTargetContent>

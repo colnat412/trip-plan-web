@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import NextLink from 'next/link';
+import NextLink from '@/base/components/ui/AppLink';
 import { ButtonBase } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 

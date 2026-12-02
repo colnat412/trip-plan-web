@@ -6,7 +6,7 @@ import type { Theme } from '@mui/material/styles';
 import AppErrorState from '@/base/components/ui/AppErrorState';
 
 import { createContext, useContext, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/base/components/ui/AppLink';
 import { Box, Stack, IconButton, Tooltip } from '@mui/material';
 import Alert from '@/base/components/ui/AppAlert';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';

@@ -76,7 +76,7 @@ const MobileBudgetSummaryCard = ({
       }}
     >
       {isLoading ? (
-        <AppLoadingState />
+        <AppLoadingState local />
       ) : unavailable ? (
         <AppErrorState status={errorStatus} onRetry={onRetry} compact />
       ) : (

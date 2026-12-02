@@ -16,14 +16,12 @@ export interface MyBalanceCardProps {
   myBalance: number;
   myStatus: BalanceStatus;
   currency: string;
-  totalExpenses: number;
 }
 
 const MyBalanceCard = ({
   myBalance,
   myStatus,
   currency,
-  totalExpenses,
 }: MyBalanceCardProps) => {
   const t = useTranslations('settlement');
 
@@ -142,31 +140,6 @@ const MyBalanceCard = ({
           </Stack>
         </Box>
 
-        <Box
-          sx={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 2,
-            pt: 3,
-            borderTop: '1px dashed',
-            borderColor: 'divider',
-          }}
-        >
-          <Box sx={{ flex: '1 1 160px', minWidth: 0 }}>
-            <Typography
-              sx={{
-                fontSize: '12px',
-                color: 'text.secondary',
-                fontWeight: 500,
-              }}
-            >
-              {t('totalSpent')}
-            </Typography>
-            <AppMetricValue tone="primary" sx={{ fontSize: '16px' }}>
-              {formatCurrency(totalExpenses, currency)}
-            </AppMetricValue>
-          </Box>
-        </Box>
       </Stack>
     </AppCard>
   );

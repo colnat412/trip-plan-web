@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Stack, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import type { Trip } from '../../types';
+import PreparationCard from '@/features/preparation/components/PreparationCard';
 import TripWorkspaceLinks from './TripWorkspaceLinks';
 import TripItineraryPreview from './TripItineraryPreview';
 import TripBudgetCard from './TripBudgetCard';
@@ -17,6 +18,7 @@ const OverviewDetails = ({ trip, now }: OverviewDetailsProps) => {
   const [planRevision, setPlanRevision] = useState(0);
   return <Stack useFlexGap sx={{ width: '100%', minWidth: 0, gap: 'inherit' }}>
     <TripWorkspaceLinks tripId={trip.id} />
+    <PreparationCard key={`preparation-${trip.id}`} trip={trip} />
     <TripItineraryPreview key={`itinerary-${trip.id}-${planRevision}`} trip={trip} now={now} />
     <TripBudgetCard key={`budget-${trip.id}`} trip={trip} compact={!desktop} />
     <TripPlaceSuggestions trip={trip} onActivityAdded={() => setPlanRevision(value => value + 1)} />

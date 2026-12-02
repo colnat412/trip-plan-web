@@ -60,7 +60,8 @@ const AddActivityForm = ({
   const tDialog = useTranslations('plan.dialog');
 
   const [title, setTitle] = useState(initialValues?.title ?? '');
-  const [category, setCategory] = useState<ActivityCategory>(initialValues?.category ?? 'FOOD_BEVERAGE');
+  const [category, setCategory] = useState<ActivityCategory | ''>(initialValues?.category ?? '');
+  const discoveryCategory = category || 'FOOD_BEVERAGE';
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
   const [location, setLocation] = useState(initialValues?.location ?? '');
@@ -85,6 +86,7 @@ const AddActivityForm = ({
     <AppSelect
       disabled={busy}
       label={tDialog('categoryLabel')}
+      emptyLabel={tDialog('categoryPlaceholder')}
       value={category}
       onChange={(e) => setCategory(e.target.value as ActivityCategory)}
       options={categoryOptions}
@@ -137,7 +139,7 @@ const AddActivityForm = ({
       await onSubmit({
         imageUploadId,
         title: title.trim(),
-        category,
+        category: category || undefined,
         startTime: startTime.trim() || undefined,
         endTime: endTime.trim() || undefined,
         location: location.trim() || undefined,
@@ -157,9 +159,9 @@ const AddActivityForm = ({
     <Box id={formId} component="form" onSubmit={handleSubmit} sx={{ width: '100%',
       ...(discovering && { display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0 }) }}>
       <Stack spacing={2.5} sx={discovering ? { flex: '1 1 0', minHeight: 0 } : undefined}>
-        {discovering ? <ActivityDiscovery destination={destination} category={category} disabled={busy}
+        {discovering ? <ActivityDiscovery destination={destination} category={discoveryCategory} disabled={busy}
           onCategoryChange={setCategory}
-          onChoose={(place) => { setTitle(place.mainText); setLocation(place.description || place.mainText); setTitleError(''); setDiscovering(false); }} /> : <>
+          onChoose={(place) => { setTitle(place.mainText); setLocation(place.description || place.mainText); setCategory(discoveryCategory); setTitleError(''); setDiscovering(false); }} /> : <>
         <AppToast open={imageError} message={tToast('error')} severity="error" onClose={() => setImageError(false)} />
         <AppTextField
           disabled={busy}

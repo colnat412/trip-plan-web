@@ -33,7 +33,7 @@ const TripMemberList = ({
   const t = useTranslations('members');
 
   if (isLoading) {
-    return <AppLoadingState />;
+    return <AppLoadingState local />;
   }
 
   if (members.length === 0) {

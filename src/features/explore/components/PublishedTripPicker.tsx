@@ -2,10 +2,6 @@
 import { IconButton, InputAdornment, Stack, Tooltip, Typography } from "@mui/material";
 import MyLocationRoundedIcon from "@mui/icons-material/MyLocationRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
-import RestaurantRoundedIcon from "@mui/icons-material/RestaurantRounded";
-import HotelRoundedIcon from "@mui/icons-material/HotelRounded";
-import ExploreOutlinedIcon from "@mui/icons-material/ExploreOutlined";
-import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import AppsRoundedIcon from "@mui/icons-material/AppsRounded";
 import { useTranslations } from "next-intl";
 import { AppButton, AppFilterChip, AppLoadingIndicator, AppTextField } from "@/base/components/ui";
@@ -15,14 +11,13 @@ import ExploreItineraryCard from "./ExploreItineraryCard";
 import { TemplateSaveProvider } from "@/features/plan-template/components/TemplateSaveControls";
 import { compactTouchTarget } from "@/base/theme/interactions";
 import { CATEGORY_CONFIG, type ActivityCategory } from "@/base/constants/category.constants";
-import { categoryColors } from "@/base/theme/category-colors";
 
-const PLACE_CATEGORY_ICONS = {
-  SIGHT: { Icon: ExploreOutlinedIcon, category: 'VISIT' },
-  FOOD: { Icon: RestaurantRoundedIcon, category: 'FOOD_BEVERAGE' },
-  STAY: { Icon: HotelRoundedIcon, category: 'ACCOMMODATION' },
-  OTHER: { Icon: PlaceOutlinedIcon, category: 'OTHER' },
-} satisfies Record<PlaceCategory, { Icon: typeof PlaceOutlinedIcon; category: ActivityCategory }>;
+const PLACE_CATEGORY_MAPPING = {
+  SIGHT: 'VISIT',
+  FOOD: 'FOOD_BEVERAGE',
+  STAY: 'ACCOMMODATION',
+  OTHER: 'OTHER',
+} satisfies Record<PlaceCategory, ActivityCategory>;
 
 interface PublishedTripPickerProps {
   model: ReturnType<typeof useExplorePlaces>;
@@ -32,6 +27,7 @@ interface PublishedTripPickerProps {
 }
 const PublishedTripPicker = ({ model, onChoose, onLocate, locating }: PublishedTripPickerProps) => {
   const t = useTranslations("explore");
+  const tCategory = useTranslations("expense.categories");
   return (
         <Stack spacing={1} useFlexGap sx={{ minWidth: 0 }}>
           <Stack component="section" aria-label={t("searchPublished")} spacing={0.5} useFlexGap
@@ -66,13 +62,14 @@ const PublishedTripPicker = ({ model, onChoose, onLocate, locating }: PublishedT
               onClick={() => model.changeCategory("")}
             />
             {PLACE_CATEGORIES.map((category) => {
-              const { Icon, category: iconCategory } = PLACE_CATEGORY_ICONS[category];
+              const activityCategory = PLACE_CATEGORY_MAPPING[category];
               return (
                 <AppFilterChip
                   compact={false}
                   key={category}
-                  label={t(`categories.${category}`)}
-                  icon={<Icon sx={(theme) => ({ '&&': categoryColors(theme, CATEGORY_CONFIG[iconCategory].color) })} />}
+                  label={tCategory(activityCategory)}
+                  icon={CATEGORY_CONFIG[activityCategory].icon}
+                  sx={{ fontWeight: model.category === category ? 700 : 600, '& .MuiChip-icon': { fontSize: 16 } }}
                   selected={model.category === category}
                   onClick={() => model.changeCategory(category)}
                 />

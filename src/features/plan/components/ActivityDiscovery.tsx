@@ -29,7 +29,7 @@ const ActivityDiscovery = ({ destination, category, disabled, onCategoryChange, 
   const resultKey = JSON.stringify([destination.trim(), category, search.trim()]);
   const visibleCount = page.key === resultKey ? page.count : 6;
   const { options, loading, error } = useActivityDiscovery(destination, category, search, disabled);
-  const prompt = destination.trim().length < 2 ? 'discoveryDestinationRequired'
+  const prompt = !search.trim() && destination.trim().length < 2 ? 'discoveryDestinationRequired'
     : search.trim().length === 1 ? 'discoverySearchMinLength'
     : category === 'OTHER' && !search.trim() ? 'discoverySearchRequired' : null;
   return (
@@ -44,7 +44,7 @@ const ActivityDiscovery = ({ destination, category, disabled, onCategoryChange, 
         options={ACTIVITY_CATEGORIES.map((value) => ({ value, label: c(value), icon: CATEGORY_CONFIG[value].icon }))} />
       <AppTextField label={j('search')} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)}
         slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon /></InputAdornment> } }} />
-      <Typography component="h3" sx={{ fontWeight: 700 }}>{destination ? j('suggestions', { destination }) : j('choose')}</Typography>
+      <Typography component="h3" sx={{ fontWeight: 700 }}>{search.trim() ? j('searchResults') : destination ? j('suggestions', { destination }) : j('choose')}</Typography>
       </Stack>
       {prompt ? <AppEmptyState compact title={j(prompt)} /> : loading ? <AppLoadingState local sx={{ flex: '1 1 0', minHeight: 0 }} /> : error ? (
         <Typography role="status" color="text.secondary">{j('unavailable')}</Typography>

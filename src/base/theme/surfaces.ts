@@ -2,26 +2,33 @@ import type { CSSObject, Theme } from '@mui/material/styles';
 
 type SurfaceKind = 'card' | 'overlay' | 'navigation' | 'panel';
 
+interface GlassSurfaceOptions {
+  backgroundColor?: string;
+  opacity?: number;
+  blur?: number;
+}
+
 /** Liquid glass with denser content cards and an opaque accessibility fallback. */
-export const glassSurface = (theme: Theme, kind: SurfaceKind = 'card'): CSSObject => {
+export const glassSurface = (theme: Theme, kind: SurfaceKind = 'card', options: GlassSurfaceOptions = {}): CSSObject => {
   const palette = theme.vars?.palette ?? theme.palette;
   const floating = kind !== 'card';
-  const opacity = kind === 'card' ? 84 : kind === 'overlay' ? 86 : 76;
-  const blur = floating ? 24 : 16;
+  const opacity = options.opacity ?? (kind === 'card' ? 84 : kind === 'overlay' ? 86 : 76);
+  const blur = options.blur ?? (floating ? 24 : 16);
+  const backgroundColor = options.backgroundColor ?? palette.background.paper;
   const highlight = `color-mix(in srgb, ${palette.common.white} 20%, transparent)`;
 
   return {
-    backgroundColor: palette.background.paper,
+    backgroundColor,
     backgroundImage: `linear-gradient(150deg, color-mix(in srgb, ${palette.common.white} ${floating ? 14 : 6}%, transparent), transparent 65%)`,
     border: `1px solid ${floating ? `color-mix(in srgb, ${palette.common.white} 18%, ${palette.divider})` : palette.divider}`,
     boxShadow: `inset 0 1px 0 ${highlight}, 0 ${floating ? 12 : 2}px ${floating ? 36 : 12}px color-mix(in srgb, ${palette.common.black} ${floating ? 12 : 3}%, transparent)`,
     '@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': {
-      backgroundColor: `color-mix(in srgb, ${palette.background.paper} ${opacity}%, transparent)`,
+      backgroundColor: `color-mix(in srgb, ${backgroundColor} ${opacity}%, transparent)`,
       backdropFilter: `blur(${blur}px) saturate(150%)`,
       WebkitBackdropFilter: `blur(${blur}px) saturate(150%)`,
     },
     '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)': {
-      backgroundColor: palette.background.paper,
+      backgroundColor,
       backgroundImage: 'none',
       backdropFilter: 'none',
       WebkitBackdropFilter: 'none',

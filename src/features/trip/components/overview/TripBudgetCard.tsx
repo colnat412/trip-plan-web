@@ -91,7 +91,7 @@ const TripBudgetCard = ({
       >
         {header}
         {isLoading || (isStale && !error) ? (
-          <AppLoadingState />
+          <AppLoadingState local />
         ) : error || !summary ? (
           <AppErrorState
             status={error?.status}
@@ -192,7 +192,7 @@ const TripBudgetCard = ({
       <Stack spacing={2.5}>
         {header}
         {isLoading ? (
-          <AppLoadingState />
+          <AppLoadingState local />
         ) : error ? (
           <AppErrorState
             status={error?.status}

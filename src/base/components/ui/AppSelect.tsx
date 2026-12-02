@@ -31,6 +31,7 @@ export interface AppSelectOption {
 
 export interface AppSelectProps extends Omit<SelectProps, 'onChange'> {
   label: string;
+  emptyLabel?: string;
   options: AppSelectOption[];
   helperText?: string;
   searchable?: boolean;
@@ -48,6 +49,7 @@ export interface AppSelectProps extends Omit<SelectProps, 'onChange'> {
 
 const AppSelectControl = ({
   label,
+  emptyLabel,
   options,
   helperText,
   searchable = false,
@@ -378,7 +380,7 @@ const AppSelectControl = ({
   const isFullWidth = fullWidth ?? true;
   return (
     <FormControl fullWidth={isFullWidth} error={error} size={size}>
-      <InputLabel id={labelId}>{label}</InputLabel>
+      <InputLabel id={labelId} shrink={emptyLabel ? true : undefined}>{label}</InputLabel>
       <Select
         {...selectProps}
         {...menu}
@@ -386,6 +388,10 @@ const AppSelectControl = ({
         label={label}
         value={value}
         onChange={onChange}
+        displayEmpty={Boolean(emptyLabel) || selectProps.displayEmpty}
+        renderValue={emptyLabel && (value === '' || value === null || value === undefined)
+          ? () => <Box component="span" sx={{ color: 'text.secondary' }}>{emptyLabel}</Box>
+          : selectProps.renderValue}
         sx={sx}
       >
         {options.map((option) => {

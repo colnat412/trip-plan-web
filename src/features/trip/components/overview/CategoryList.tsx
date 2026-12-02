@@ -25,7 +25,7 @@ const CategoryList = ({
   const { summary, isLoading } = useTripBudgetSummary({ tripId });
 
   if (isLoading) {
-    return <AppLoadingState />;
+    return <AppLoadingState local />;
   }
 
   const activeCategories =

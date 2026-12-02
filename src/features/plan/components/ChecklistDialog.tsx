@@ -11,6 +11,8 @@ import {
   AppLinearProgress,
 } from '@/base/components/ui';
 import type { CreateChecklistPayload, PlanChecklist } from '../types';
+import type { Trip } from '@/features/trip/types';
+import PackingSuggestionCard from '@/features/preparation/components/PackingSuggestionCard';
 import AddChecklistForm from './AddChecklistForm';
 import ChecklistRow from './ChecklistRow';
 
@@ -18,7 +20,8 @@ export interface ChecklistDialogProps {
   open: boolean;
   onClose: () => void;
   checklists: PlanChecklist[];
-  onAdd: (payload: CreateChecklistPayload) => void;
+  onAdd: (payload: CreateChecklistPayload) => void | Promise<unknown>;
+  trip?: Trip;
   onToggle: (item: PlanChecklist) => void;
   onDelete: (item: PlanChecklist) => void;
   isLoading?: boolean;
@@ -34,8 +37,10 @@ const ChecklistDialog = ({
   onDelete,
   isLoading = false,
   readOnly = false,
+  trip,
 }: ChecklistDialogProps) => {
   const t = useTranslations('plan');
+  const preparation = useTranslations('preparation');
 
   const total = checklists.length;
   const completed = checklists.filter((c) => c.isCompleted).length;
@@ -85,6 +90,8 @@ const ChecklistDialog = ({
           </Stack>
         )}
 
+        {total > completed && <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{preparation('remaining', { count: total - completed })}</Typography>}
+
         {!readOnly && (
           <AddChecklistForm onSubmit={onAdd} isLoading={isLoading} />
         )}
@@ -115,6 +122,7 @@ const ChecklistDialog = ({
             ))}
           </Stack>
         )}
+        {trip && !readOnly && <PackingSuggestionCard trip={trip} checklists={checklists} onAdd={onAdd} disabled={isLoading} />}
       </Stack>
     </AppDialog>
   );

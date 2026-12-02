@@ -138,7 +138,7 @@ const appTheme = createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           borderRadius: 'var(--app-radius-small)',
-          '&.Mui-selected': selectedSurface(theme),
+          '&.Mui-selected, &.Mui-selected.Mui-focusVisible': selectedSurface(theme),
         }),
       },
     },

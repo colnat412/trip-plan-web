@@ -42,7 +42,7 @@ const RecentExpenseList = ({
   });
 
   if (isLoading || (isStale && !error)) {
-    return <AppLoadingState />;
+    return <AppLoadingState local />;
   }
 
   if (error) {

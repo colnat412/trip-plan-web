@@ -6,6 +6,7 @@ interface PlanPageProps {
     dayId?: string;
     ai?: string;
     publish?: string;
+    checklist?: string;
   }>;
 }
 
@@ -19,6 +20,7 @@ const PlanPage = async ({
       dayId={params.dayId}
       ai={params.ai === '1'}
       publish={params.publish === '1'}
+      checklist={params.checklist === '1'}
     />
   );
 };

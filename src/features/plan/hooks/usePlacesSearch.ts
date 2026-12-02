@@ -12,13 +12,13 @@ const usePlacesSearch = (input: string, destination = '') => {
   const locale = useLocale();
   const language = locale === 'en' ? 'en' : 'vi';
   const query = useQueryGet<{ predictions: PlacePrediction[] }>({
-    queryKey: ['maps', 'places', debouncedTerm, language, context],
+    queryKey: ['maps', 'places', 'text-global-v2', debouncedTerm, language, context],
     endPoint: '/maps/places',
     config: { params: { q: debouncedTerm, lang: language, destination: context } },
     enabled,
   });
   return {
-    options: !enabled || query.isStale ? [] : (query.data?.predictions ?? []),
+    options: !enabled || query.isStale || query.error ? [] : (query.data?.predictions ?? []),
     error: enabled ? query.error : null,
     loading:
       term.length >= 2 &&

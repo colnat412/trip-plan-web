@@ -42,15 +42,18 @@ const ExploreItineraryCard = ({ trip, selected, onChoose }: Props) => {
           bgcolor: "background.default", color: "primary.main" }}><RouteRoundedIcon /></Box>}
       </ButtonBase>
       <Stack spacing={0.5} useFlexGap sx={{ flex: 1, minWidth: 0, pb: 1, justifyContent: "flex-start" }}>
+      <Stack direction="row" spacing={0.5} useFlexGap sx={{ alignItems: "flex-start", px: { xs: 1, md: 1.5 }, pt: 0.5, minWidth: 0 }}>
       <ButtonBase onClick={() => onChoose(trip)} aria-pressed={selected}
         aria-label={`${t("viewItinerary")} · ${trip.title}`}
-        sx={{ px: { xs: 1, md: 1.5 }, pt: 1, minWidth: 0, gap: 0.5, justifyContent: "flex-start", textAlign: "left", color: "inherit",
+        sx={{ flex: 1, py: 0.5, minHeight: 36, minWidth: 0, gap: 0.5, justifyContent: "flex-start", textAlign: "left", color: "inherit",
           "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 } }}>
         <Typography variant="body2" sx={{ flex: 1, minWidth: 0, fontWeight: 700, overflow: "hidden", display: "-webkit-box",
           WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflowWrap: "anywhere" }}>{trip.title}</Typography>
         {trip.sourceType === "ADMIN" && <AppStatusChip tone="primary" label={t("recommended")}
           sx={{ flexShrink: 0, fontSize: 9, minHeight: 20, "& .MuiChip-label": { whiteSpace: "nowrap" } }} />}
       </ButtonBase>
+        <TemplateSaveButton id={trip.id} iconOnly compact showCount hideZeroCount likeCount={trip.likeCount} />
+      </Stack>
       <Stack direction="row" spacing={0.5} useFlexGap sx={{ alignItems: "center", px: { xs: 1, md: 1.5 }, minWidth: 0 }}>
         <Stack direction="row" spacing={0.5} useFlexGap sx={{ flex: 1, minWidth: 0, alignItems: "center" }}>
           <AppStatusChip label={t("duration", { days: trip.durationDays, nights: Math.max(0, trip.durationDays - 1) })}
@@ -58,7 +61,6 @@ const ExploreItineraryCard = ({ trip, selected, onChoose }: Props) => {
           {trip.destination && <AppStatusChip label={trip.destination} title={trip.destination} icon={<PlaceOutlinedIcon />}
             sx={{ minWidth: 0, alignSelf: "center", "& .MuiChip-label": { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }} />}
         </Stack>
-        <TemplateSaveButton id={trip.id} iconOnly compact showCount hideZeroCount likeCount={trip.likeCount} />
       </Stack>
       {trip.categories && trip.categories.length > 0 && <ExploreItineraryCategories categories={trip.categories} />}
       </Stack>

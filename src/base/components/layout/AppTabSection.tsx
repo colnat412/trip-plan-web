@@ -7,7 +7,6 @@ import { keyframes } from '@mui/material/styles';
 import { Box } from '@mui/material';
 import AppPageContainer from './AppPageContainer';
 import AppPageLoadingProvider from '@/base/providers/AppPageLoadingProvider';
-import { SEGMENTED_RADIUS } from '@/base/theme/segmented-control';
 import { getTabIndex, isSameTabSection } from '@/base/utils/tab-section';
 import AppNavigationContent from './AppNavigationContent';
 
@@ -33,7 +32,7 @@ export default function AppTabSection({ navigation, children, contained = false 
     <AppPageContainer sx={{ flex: contained ? '1 1 0' : 1, minHeight: 0, ...(contained && { overflow: 'hidden' }) }}>
       <Box data-tab-navigation sx={{
         position: 'sticky', top: 0, zIndex: 2, flexShrink: 0,
-        bgcolor: 'transparent', borderRadius: SEGMENTED_RADIUS,
+        bgcolor: 'transparent',
       }}>
         {navigation}
       </Box>

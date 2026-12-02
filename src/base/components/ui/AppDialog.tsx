@@ -329,7 +329,7 @@ const AppDialog = ({
             overscrollBehaviorY: 'contain',
           }}
         >
-          <AppPageLoadingProvider scope="section" contained={contentScroll === 'children'}>
+          <AppPageLoadingProvider scope="section" variant="component" contained={contentScroll === 'children'}>
             <Box sx={{ ...contentColumn, gap: 2.5,
               ...(contentScroll === 'children' && { flex: '1 1 0', overflow: 'hidden' }) }}>{children}</Box>
           </AppPageLoadingProvider>

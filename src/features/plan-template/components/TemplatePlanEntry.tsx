@@ -12,6 +12,7 @@ interface TemplatePlanEntryProps {
   dayId?: string;
   ai: boolean;
   publish: boolean;
+  checklist?: boolean;
 }
 
 const TemplatePlanEntry = ({
@@ -19,6 +20,7 @@ const TemplatePlanEntry = ({
   dayId,
   ai,
   publish,
+  checklist = false,
 }: TemplatePlanEntryProps) => {
   const { activeTrip, selectTrip, error, refetchTrips } = useTripContext();
   useEffect(() => {
@@ -36,10 +38,11 @@ const TemplatePlanEntry = ({
     );
   return (
     <PlanOverview
-      key={`${tripId ?? activeTrip?.id ?? ''}:${dayId ?? ''}:${ai}:${publish}`}
+      key={`${tripId ?? activeTrip?.id ?? ''}:${dayId ?? ''}:${ai}:${publish}:${checklist}`}
       initialDayId={dayId}
       initialAiOpen={ai}
       initialPublishOpen={publish}
+      initialChecklistOpen={checklist}
     />
   );
 };

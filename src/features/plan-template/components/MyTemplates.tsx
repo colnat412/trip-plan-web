@@ -5,7 +5,7 @@ import AppErrorState from '@/base/components/ui/AppErrorState';
 
 import { AppPagination, AppLoadingState, AppEmptyState, AppBackHeader, AppButton } from '@/base/components/ui';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/base/components/ui/AppLink';
 import { Box, Stack } from '@mui/material';
 import Alert from '@/base/components/ui/AppAlert';
 import PublishRoundedIcon from '@mui/icons-material/PublishRounded';
@@ -58,7 +58,7 @@ const MyTemplates = ({ embedded = false }: MyTemplatesProps) => {
         {query.error && (
           <AppErrorState status={query.error.status} onRetry={() => query.refetch()} compact />
         )}
-        {(query.isLoading || (query.isStale && !query.error)) && <AppLoadingState />}
+        {(query.isLoading || (query.isStale && !query.error)) && <AppLoadingState local={embedded} />}
         {currentData?.content.length === 0 && (
           <AppEmptyState title={t('emptyMine')} />
         )}

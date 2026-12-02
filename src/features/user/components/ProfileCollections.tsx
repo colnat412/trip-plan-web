@@ -28,7 +28,7 @@ export default function ProfileCollections() {
           ]}
         />
         <Stack role="region" aria-label={templates(collection === 'saved' ? 'savedLibrary' : 'mine')} sx={contentColumn}>
-          <AppPageLoadingProvider scope="section">
+          <AppPageLoadingProvider scope="section" variant="component">
             {collection === 'saved' ? <TemplateLibrary savedOnly embedded /> : <MyTemplates embedded />}
           </AppPageLoadingProvider>
         </Stack>

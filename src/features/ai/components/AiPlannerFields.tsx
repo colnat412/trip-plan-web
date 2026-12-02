@@ -1,0 +1,78 @@
+'use client';
+import { Box, Stack, Typography, InputAdornment } from '@mui/material';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import { useTranslations } from 'next-intl';
+import { AppButton, AppFilterChip, AppNumberInput, AppTextArea, AppTextField } from '@/base/components/ui';
+import AppLink from '@/base/components/ui/AppLink';
+import type useAiPlannerForm from '../hooks/useAiPlannerForm';
+import { AI_PLANNER_STYLES } from '../utils/planner-form';
+import AiPlannerStatus from './AiPlannerStatus';
+interface AiPlannerFieldsProps {
+  form: ReturnType<typeof useAiPlannerForm>;
+  tripId: string | number;
+  destination: string;
+  days: number;
+  currency: string;
+  disabled?: boolean;
+}
+const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled = false }: AiPlannerFieldsProps) => {
+  const t = useTranslations('aiPlanner');
+  if (form.pending) return <AiPlannerStatus destination={destination} days={days} />;
+  return <Stack spacing={2.5}>
+    <Stack spacing={1}>
+      <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: 'flex-start' }}>
+        <AppTextField
+          label={t('lockedDestinationLabel')}
+          value={destination}
+          disabled
+          fullWidth
+          size="small"
+          sx={{ flex: 1, minWidth: 0 }}
+          slotProps={{ input: { startAdornment: <InputAdornment position="start"><PlaceOutlinedIcon sx={{ fontSize: 18 }} /></InputAdornment> } }}
+        />
+        <AppTextField
+          label={t('daysLabel')}
+          value={days}
+          disabled
+          size="small"
+          sx={{ flex: '0 0 96px', width: 96 }}
+          slotProps={{ input: { startAdornment: <InputAdornment position="start"><CalendarMonthOutlinedIcon sx={{ fontSize: 18 }} /></InputAdornment> } }}
+        />
+      </Stack>
+      {form.errors.destination && <Typography role="alert" sx={{ fontSize: 12, color: 'error.main' }}>{t('missingDestination')}</Typography>}
+      {form.errors.days && <Typography role="alert" sx={{ fontSize: 12, color: 'error.main' }}>{t('invalidDays')}</Typography>}
+    </Stack>
+    <AppTextField
+      label={t('peopleLabel')}
+      type="number"
+      value={form.values.people ?? ''}
+      fullWidth
+      size="small"
+      disabled={disabled}
+      onChange={event => form.update({ people: event.target.value === '' ? undefined : Number(event.target.value) })}
+      error={form.errors.people && form.attempted}
+      helperText={form.errors.people && form.attempted ? t('invalidPeople') : undefined}
+      slotProps={{ htmlInput: { min: 1, max: 2147483647, step: 1, inputMode: 'numeric' } }}
+    />
+    <AppNumberInput emphasis="primary" placeholder="0" label={t('budgetLabel')} value={form.values.budget} currencySuffix={currency} disabled={disabled}
+      onValueChange={budget => form.update({ budget })} error={form.errors.budget && form.attempted}
+      helperText={form.errors.budget && form.attempted ? t('invalidBudget') : t('budgetHelp')} fullWidth />
+    <Stack spacing={1}>
+      <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{t('styleLabel')}</Typography>
+      <Box role="group" aria-label={t('styleLabel')} sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+        {AI_PLANNER_STYLES.map(style => <AppFilterChip key={style} label={t(`styles.${style}`)} selected={form.values.styles.includes(style)}
+          disabled={disabled} onClick={() => form.toggleStyle(style)} />)}
+      </Box>
+    </Stack>
+    <AppTextArea label={t('notesLabel')} placeholder={t('notesPlaceholder')} value={form.values.preferences} disabled={disabled}
+      onChange={event => form.update({ preferences: event.target.value })} minRows={2} maxRows={4} size="small"
+      error={form.errors.preferences} helperText={form.errors.preferences ? t('invalidPreferences') : undefined}
+      slotProps={{ htmlInput: { maxLength: 1000 } }} />
+    {form.failed && <Stack role="alert" spacing={0.5}>
+      <Typography sx={{ fontSize: 13, color: 'error.main' }}>{t('generationError')}</Typography>
+      <AppButton component={AppLink} href={`/plan?tripId=${encodeURIComponent(String(tripId))}`} intent="text" size="small" sx={{ alignSelf: 'flex-start' }}>{t('viewPlanBtn')}</AppButton>
+    </Stack>}
+  </Stack>;
+};
+export default AiPlannerFields;

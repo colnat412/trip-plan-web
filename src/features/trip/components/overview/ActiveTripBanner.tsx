@@ -80,15 +80,17 @@ const ActiveTripBanner = ({
           <Stack
             direction="row"
             useFlexGap
-            sx={{ alignItems: 'flex-start', gap: '6px', minWidth: 0 }}
+            sx={{ alignItems: 'center', gap: '6px', minWidth: 0, maxWidth: '100%' }}
           >
             <LocationOnRoundedIcon
-              sx={{ fontSize: '16px', flexShrink: 0, mt: '2.5px' }}
+              sx={{ fontSize: '16px', flexShrink: 0 }}
             />
             <Typography
+              noWrap
+              title={trip.destination}
               sx={{
                 fontSize: '14px',
-                overflowWrap: 'anywhere',
+                minWidth: 0,
                 color: 'inherit',
                 lineHeight: 1.5,
               }}

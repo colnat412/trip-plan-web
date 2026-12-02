@@ -19,12 +19,12 @@ const useActivityDiscovery = (
   const language = locale === 'en' ? 'en' : 'vi';
   const canSearch =
     !disabled &&
-    context.length >= 2 &&
+    (term.length >= 2 || context.length >= 2) &&
     term.length !== 1 &&
     (category !== 'OTHER' || term.length >= 2);
   const enabled = canSearch && term === debouncedTerm && context === settledContext;
   const query = useQueryGet<{ predictions: MapPlacePrediction[] }>({
-    queryKey: ['maps', 'discovery', context, category, debouncedTerm, language],
+    queryKey: ['maps', 'discovery', 'text-global-v2', context, category, debouncedTerm, language],
     endPoint: '/maps/discovery',
     config: {
       params: {
@@ -38,7 +38,7 @@ const useActivityDiscovery = (
   });
   return {
     refetch: query.refetch,
-    options: !enabled || query.isStale ? [] : (query.data?.predictions ?? []),
+    options: !enabled || query.isStale || query.error ? [] : (query.data?.predictions ?? []),
     error: enabled ? query.error : null,
     loading:
       canSearch &&

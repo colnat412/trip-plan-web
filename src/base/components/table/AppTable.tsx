@@ -38,7 +38,7 @@ const AppTable = <T,>({
   renderMobileRow,
   isLoading = false,
   isFetching = false,
-  loadingScope = 'page',
+  loadingScope = 'local',
   pagination,
   emptyState,
   emptyContent,

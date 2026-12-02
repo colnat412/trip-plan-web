@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/base/components/ui/AppLink';
 import { Tooltip } from '@mui/material';
 import CollectionsBookmarkOutlinedIcon from '@mui/icons-material/CollectionsBookmarkOutlined';
 import { useTranslations } from 'next-intl';
@@ -12,7 +12,7 @@ export default function UseTemplateButton() {
     <Tooltip title={t('chooseTemplateHint')}>
       <AppButton
         component={Link}
-        href="/templates"
+        href="/explore"
         intent="secondary"
         size="medium"
         startIcon={<CollectionsBookmarkOutlinedIcon />}

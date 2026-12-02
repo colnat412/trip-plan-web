@@ -2,21 +2,23 @@
 
 import { Backdrop, Box } from '@mui/material';
 import AppMascotLoading from './AppMascotLoading';
+import AppLoadingIndicator from './AppLoadingIndicator';
 import { glassSurface } from '@/base/theme/surfaces';
 
 export interface AppLoadingOverlayProps {
   open: boolean;
   message?: string;
   scope?: 'screen' | 'content';
+  variant?: 'page' | 'component';
 }
 
-const AppLoadingOverlay = ({ open, message, scope = 'screen' }: AppLoadingOverlayProps) => scope === 'content' ? (
+const AppLoadingOverlay = ({ open, message, scope = 'screen', variant = 'page' }: AppLoadingOverlayProps) => scope === 'content' ? (
   open ? (
     <Box sx={{
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       gap: 1.5, flex: 1, minHeight: 0, minWidth: 0, py: 3,
     }}>
-      <AppMascotLoading message={message} />
+      {variant === 'component' ? <AppLoadingIndicator /> : <AppMascotLoading message={message} />}
     </Box>
   ) : null
 ) : (
@@ -32,7 +34,7 @@ const AppLoadingOverlay = ({ open, message, scope = 'screen' }: AppLoadingOverla
       '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
     })}
   >
-    <AppMascotLoading message={message} />
+    {variant === 'component' ? <AppLoadingIndicator /> : <AppMascotLoading message={message} />}
   </Backdrop>
 );
 

@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/base/components/ui/AppLink';
 import { Box, IconButton } from '@mui/material';
 import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
 import { useTranslations } from 'next-intl';

@@ -22,7 +22,7 @@ const AppTripWorkspace = ({ children }: AppTripWorkspaceProps) => {
   const tripId = requestedTrip ?? (activeTrip ? String(activeTrip.id) : null);
   const workspaceError = error ?? (requestedTrip === String(selectedTripId) ? selectedTripError : null);
   const waiting = requestedTrip && String(activeTrip?.id) !== requestedTrip;
-  return <AppTabSection contained={pathname === '/notes'} navigation={<>
+  return <AppTabSection contained={pathname === '/notes' || pathname === '/plan'} navigation={<>
     <Box sx={{ display: { xs: 'flex', sm: 'none' }, flexDirection: 'column', pb: 1.5 }}>
       <AppTripWorkspaceHeader selectable />
     </Box>
