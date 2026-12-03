@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
-import GroupRoundedIcon from '@mui/icons-material/GroupRounded';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import HandshakeRoundedIcon from '@mui/icons-material/HandshakeRounded';
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
@@ -15,18 +15,18 @@ import NotificationInvitationActions from './NotificationInvitationActions';
 import { interactionTransition } from '@/base/theme/interactions';
 
 // Static references reuse icons already used by the matching feature screens.
-const NOTIFICATION_ICONS: Record<NotificationType, typeof GroupRoundedIcon> = {
-  MEMBER_INVITED: GroupRoundedIcon,
-  MEMBER_INVITATION_ACCEPTED: GroupRoundedIcon,
-  MEMBER_INVITATION_DECLINED: GroupRoundedIcon,
-  MEMBER_INVITATION_CANCELLED: GroupRoundedIcon,
-  MEMBER_ADDED: GroupRoundedIcon,
-  MEMBER_APPROVAL_REQUIRED: GroupRoundedIcon,
-  MEMBER_PENDING: GroupRoundedIcon,
-  MEMBER_APPROVED: GroupRoundedIcon,
-  MEMBER_ROLE_CHANGED: GroupRoundedIcon,
-  MEMBER_REMOVED: GroupRoundedIcon,
-  MEMBER_LEFT: GroupRoundedIcon,
+const NOTIFICATION_ICONS: Record<NotificationType, typeof PeopleOutlineRoundedIcon> = {
+  MEMBER_INVITED: PeopleOutlineRoundedIcon,
+  MEMBER_INVITATION_ACCEPTED: PeopleOutlineRoundedIcon,
+  MEMBER_INVITATION_DECLINED: PeopleOutlineRoundedIcon,
+  MEMBER_INVITATION_CANCELLED: PeopleOutlineRoundedIcon,
+  MEMBER_ADDED: PeopleOutlineRoundedIcon,
+  MEMBER_APPROVAL_REQUIRED: PeopleOutlineRoundedIcon,
+  MEMBER_PENDING: PeopleOutlineRoundedIcon,
+  MEMBER_APPROVED: PeopleOutlineRoundedIcon,
+  MEMBER_ROLE_CHANGED: PeopleOutlineRoundedIcon,
+  MEMBER_REMOVED: PeopleOutlineRoundedIcon,
+  MEMBER_LEFT: PeopleOutlineRoundedIcon,
   EXPENSE_CREATED: ReceiptLongRoundedIcon,
   EXPENSE_UPDATED: ReceiptLongRoundedIcon,
   EXPENSE_DELETED: ReceiptLongRoundedIcon,
@@ -75,7 +75,7 @@ const NotificationListItem = ({ item, disabled, now = null, onOpen, onDelete, on
       ...(swipe.isDragging && { transition: 'none' }),
     })}>
       <ButtonBase {...swipe.handlers} disabled={disabled} onClick={() => onOpen(item.id)} sx={{
-        flex: 1, minWidth: 0, minHeight: 56, px: 1.25, py: 1, gap: 1,
+        flex: 1, minWidth: 0, minHeight: 56, pl: 0.5, pr: 1.25, py: 1, gap: 1,
         touchAction: 'pan-y pinch-zoom', userSelect: 'none',
         textAlign: 'left', justifyContent: 'flex-start', alignItems: 'center',
         '&:hover': { bgcolor: 'action.hover' },
@@ -103,7 +103,7 @@ const NotificationListItem = ({ item, disabled, now = null, onOpen, onDelete, on
             sx={{ fontSize: 11, color: 'text.secondary' }}>{time}</Typography>}
         </Stack>
       </ButtonBase>
-      {item.invitationStatus === 'PENDING' && <Box sx={{ px: 1.25 }}>
+      {item.invitationStatus === 'PENDING' && <Box sx={{ pl: 0.5, pr: 1.25 }}>
         <NotificationInvitationActions item={item} disabled={disabled} onRespond={onInvitationResponse} />
       </Box>}
     </Stack>

@@ -42,7 +42,7 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false, embe
     <Stack component={compact ? 'section' : 'div'} useFlexGap spacing={2} sx={{ ...(!compact ? contentColumn : {}), width: '100%', minWidth: 0 }}>
       {!embedded && (compact ? (
         <AppSectionHeader title={t('homeLibrary')} actions={
-          <AppSectionLink href="/templates">
+          <AppSectionLink href="/explore">
             {t('all')}
           </AppSectionLink>
         } />

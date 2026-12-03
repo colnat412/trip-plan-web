@@ -4,7 +4,7 @@ import { Box, List, ListItem, Stack, Typography } from '@mui/material';
 import RouteOutlinedIcon from '@mui/icons-material/RouteOutlined';
 import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
-import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import CollectionsBookmarkOutlinedIcon from '@mui/icons-material/CollectionsBookmarkOutlined';
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
 import { useTranslations } from 'next-intl';
@@ -21,7 +21,7 @@ export default function AboutDialog({ open, onClose }: AboutDialogProps) {
     { key: 'itinerary', icon: <RouteOutlinedIcon /> },
     { key: 'budget', icon: <AccountBalanceWalletOutlinedIcon /> },
     { key: 'settlement', icon: <PaymentsOutlinedIcon /> },
-    { key: 'collaboration', icon: <GroupsOutlinedIcon /> },
+    { key: 'collaboration', icon: <PeopleOutlineRoundedIcon /> },
     { key: 'templates', icon: <CollectionsBookmarkOutlinedIcon /> },
     { key: 'sharing', icon: <ShareOutlinedIcon /> },
   ] as const;

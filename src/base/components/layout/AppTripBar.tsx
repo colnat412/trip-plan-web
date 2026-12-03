@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
-import GroupRoundedIcon from '@mui/icons-material/GroupRounded';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import ShareRoundedIcon from '@mui/icons-material/ShareRounded';
 import { useTranslations } from 'next-intl';
 import { useTripContext } from '@/features/trip/context/TripContext';
@@ -27,7 +27,7 @@ const AppTripBar = () => {
         </Typography>
       ) : <AppTripSwitcher actions={activeTrip ? <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
         {TRIP_SHARING_ENABLED && isOwner && <Tooltip title={t('shareTrip')}><IconButton aria-label={t('shareTrip')} onClick={() => setShareOpen(true)} sx={{ width: 44, height: 44 }}><ShareRoundedIcon /></IconButton></Tooltip>}
-        <Tooltip title={t('members')}><IconButton color="primary" aria-label={t('members')} onClick={() => openMembers(false)} sx={{ width: 44, height: 44 }}><GroupRoundedIcon /></IconButton></Tooltip>
+        <Tooltip title={t('members')}><IconButton color="primary" aria-label={t('members')} onClick={() => openMembers(false)} sx={{ width: 44, height: 44 }}><PeopleOutlineRoundedIcon /></IconButton></Tooltip>
       </Stack> : undefined} />}
     </Box>
     {TRIP_SHARING_ENABLED && activeTrip && isOwner && <ShareTripDialog key={activeTrip.id} open={shareOpen} onClose={() => setShareOpen(false)} tripId={activeTrip.id} tripName={activeTrip.name} />}

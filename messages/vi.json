@@ -199,7 +199,9 @@
   },
   "loading": {
     "label": "Đang tải",
-    "startup": "Đang mở Vi Vu…"
+    "startup": "Đang mở Vi Vu…",
+    "updateAvailable": "Vi Vu có bản cập nhật mới",
+    "updateNow": "Cập nhật"
   },
   "logoutConfirmation": {
     "title": "Đăng xuất?",

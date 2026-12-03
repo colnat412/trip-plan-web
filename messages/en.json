@@ -199,7 +199,9 @@
   },
   "loading": {
     "label": "Loading",
-    "startup": "Opening Vi Vu…"
+    "startup": "Opening Vi Vu…",
+    "updateAvailable": "A new Vi Vu update is available",
+    "updateNow": "Update"
   },
   "logoutConfirmation": {
     "title": "Sign out?",

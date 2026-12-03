@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { APP_NAME } from '@/base/constants/brand';
-import { MASCOT_ANIMATIONS } from '@/base/constants/mascot';
 import { cookies } from 'next/headers';
 import { Manrope } from 'next/font/google';
 import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
@@ -15,6 +14,7 @@ import {
 } from '@/base/constants';
 import AppThemeProvider from '@/base/providers/AppThemProvider';
 import AppInstallListener from '@/base/components/pwa/AppInstallListener';
+import AppUpdateListener from '@/base/components/pwa/AppUpdateListener';
 import AppStartupHost from '@/base/components/layout/AppStartupHost';
 import AppNavigationProvider from '@/base/providers/AppNavigationProvider';
 
@@ -64,23 +64,22 @@ const RootLayout = async ({ children }: RootLayoutProps) => {
 
   return (
     <html lang={locale} suppressHydrationWarning className={manrope.variable}>
-      <head>
-        <link rel="preload" as="image" href={`/mascot/animated/${MASCOT_ANIMATIONS.loading.action}.webp`} />
-      </head>
       <body>
         <InitColorSchemeScript attribute="data" defaultMode="light" />
         <AppInstallListener />
         <NextIntlClientProvider>
           <AppThemeProvider>
-            <AppStartupHost />
-            <AppNavigationProvider>
-              <AppShell
-                sidebarDisabledPaths={sidebarDisabledPaths}
-                hasSession={hasSession}
-              >
-                {children}
-              </AppShell>
-            </AppNavigationProvider>
+            <AppUpdateListener />
+            <AppStartupHost>
+              <AppNavigationProvider>
+                <AppShell
+                  sidebarDisabledPaths={sidebarDisabledPaths}
+                  hasSession={hasSession}
+                >
+                  {children}
+                </AppShell>
+              </AppNavigationProvider>
+            </AppStartupHost>
           </AppThemeProvider>
         </NextIntlClientProvider>
       </body>

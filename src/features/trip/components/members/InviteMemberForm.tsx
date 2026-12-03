@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Box, Stack, Typography, type SelectChangeEvent } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import PersonAddRoundedIcon from '@mui/icons-material/PersonAddRounded';
-import GroupRoundedIcon from '@mui/icons-material/GroupRounded';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import SecurityRoundedIcon from '@mui/icons-material/SecurityRounded';
 
 import AppTextField from '@/base/components/ui/AppTextField';
@@ -54,7 +54,7 @@ const InviteMemberForm = ({
       value: 'MEMBER',
       label: t('roles.MEMBER'),
       icon: (
-        <GroupRoundedIcon sx={{ fontSize: '18px', color: 'success.main' }} />
+        <PeopleOutlineRoundedIcon sx={{ fontSize: '18px', color: 'success.main' }} />
       ),
     },
   ];

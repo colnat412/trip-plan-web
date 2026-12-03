@@ -8,7 +8,7 @@ import {
   ButtonBase,
   useMediaQuery,
 } from '@mui/material';
-import GroupRoundedIcon from '@mui/icons-material/GroupRounded';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import { getUserInitials } from '@/base/utils/user';
 
 export interface AppAvatarStackItem {
@@ -97,7 +97,7 @@ const AppAvatarStack = ({
             color: 'text.primary',
           }}
         >
-          <GroupRoundedIcon sx={{ fontSize: '20px' }} />
+          <PeopleOutlineRoundedIcon sx={{ fontSize: '20px' }} />
         </Avatar>
       )}
     </ButtonBase>

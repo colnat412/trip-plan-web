@@ -4,6 +4,7 @@ import { Box, type BoxProps } from '@mui/material';
 import { useContext, useLayoutEffect } from 'react';
 import { AppPageLoadingContext } from '@/base/providers/AppPageLoadingProvider';
 import AppMascotLoading from './AppMascotLoading';
+import useStartupLoading from '@/base/hooks/use-startup-loading';
 import AppLoadingIndicator from './AppLoadingIndicator';
 
 interface AppLoadingStateProps extends BoxProps {
@@ -12,11 +13,12 @@ interface AppLoadingStateProps extends BoxProps {
 }
 
 const AppLoadingState = ({ sx, pageOnly = false, local = false, ...props }: AppLoadingStateProps) => {
+  const starting = useStartupLoading(!local);
   const context = useContext(AppPageLoadingContext);
   const registerLoading = context?.registerLoading;
   useLayoutEffect(() => local ? undefined : registerLoading?.(), [registerLoading, local]);
 
-  if ((!local && context) || pageOnly) return null;
+  if ((!local && (context || starting)) || pageOnly) return null;
   return (
     <Box
       {...props}

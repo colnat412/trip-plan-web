@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Stack, Typography, type SelectChangeEvent } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import GroupRoundedIcon from '@mui/icons-material/GroupRounded';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import SecurityRoundedIcon from '@mui/icons-material/SecurityRounded';
 
 import AppDialog from '@/base/components/ui/AppDialog';
@@ -57,7 +57,7 @@ const EditMemberRoleDialog = ({
       value: 'MEMBER',
       label: t('roles.MEMBER'),
       icon: (
-        <GroupRoundedIcon sx={{ fontSize: '18px', color: 'success.main' }} />
+        <PeopleOutlineRoundedIcon sx={{ fontSize: '18px', color: 'success.main' }} />
       ),
     },
   ];

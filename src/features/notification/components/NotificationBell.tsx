@@ -56,7 +56,11 @@ const NotificationBell = ({ buttonContainer }: NotificationBellProps) => {
             ...(buttonContainer && { color: notifications.inboxOpen ? 'primary.main' : 'text.secondary',
               bgcolor: notifications.inboxOpen ? 'action.selected' : 'transparent' }) }}
         >
-          <Badge badgeContent={notifications.count} max={99} color="primary">
+          <Badge badgeContent={notifications.count} max={99} color="primary"
+            sx={{ '& .MuiBadge-badge': {
+              minWidth: 14, height: 14, px: '3px', fontSize: '9px', lineHeight: '14px', fontWeight: 600,
+              top: 2, right: 2,
+            } }}>
             <NotificationsNoneRoundedIcon sx={{ fontSize: 20 }} />
           </Badge>
         </IconButton>

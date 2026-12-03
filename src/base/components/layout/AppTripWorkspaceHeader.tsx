@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, IconButton, Tooltip } from '@mui/material';
-import GroupRoundedIcon from '@mui/icons-material/GroupRounded';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import { useTranslations } from 'next-intl';
 import { useTripContext } from '@/features/trip/context/TripContext';
 import { formatDateRange } from '@/base/utils';
@@ -21,11 +21,11 @@ const AppTripWorkspaceHeader = ({ selectable = false }: AppTripWorkspaceHeaderPr
     <Box sx={{ flex: 1, minWidth: 0 }}><AppTripSwitcher navigateOnSelect={false} /></Box>
     {activeTrip && <Tooltip title={t('members')}><IconButton color="primary" aria-label={t('members')}
       onClick={() => openMembers(false)} sx={{ width: 44, height: 44, flexShrink: 0 }}>
-      <GroupRoundedIcon sx={{ fontSize: 20 }} />
+      <PeopleOutlineRoundedIcon sx={{ fontSize: 20 }} />
     </IconButton></Tooltip>}
   </Box>;
   return <AppBackHeader title={activeTrip?.name ?? t('chooseTrip')} titleAlign="left" backHref="/trips"
     description={activeTrip ? formatDateRange(activeTrip.startDate, activeTrip.endDate) : undefined}
-    actions={activeTrip ? <Tooltip title={t('members')}><IconButton color="primary" aria-label={t('members')} onClick={() => openMembers(false)} sx={{ width: 44, height: 44 }}><GroupRoundedIcon sx={{ fontSize: 20 }} /></IconButton></Tooltip> : undefined} />;
+    actions={activeTrip ? <Tooltip title={t('members')}><IconButton color="primary" aria-label={t('members')} onClick={() => openMembers(false)} sx={{ width: 44, height: 44 }}><PeopleOutlineRoundedIcon sx={{ fontSize: 20 }} /></IconButton></Tooltip> : undefined} />;
 };
 export default AppTripWorkspaceHeader;
