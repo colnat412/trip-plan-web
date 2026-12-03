@@ -180,7 +180,7 @@ const AppDialog = ({
                 cornerShape: 'round',
                 '& .MuiDialogTitle-root': {
                   border: 0, py: fullScreen ? 0 : 2, minHeight: 80,
-                  '& .MuiIconButton-root': { bgcolor: 'background.paper', borderRadius: '50%' },
+                  '& .MuiIconButton-root': { borderRadius: '50%' },
                 },
                 '& .MuiDialogContent-root': { backgroundColor: 'var(--app-finance-background)' },
                 '& .MuiDialogActions-root': {

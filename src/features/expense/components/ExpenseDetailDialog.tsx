@@ -66,7 +66,7 @@ const ExpenseDetailDialog = ({ open, expense, onClose, onEdit, onDelete, isDelet
           };
         }}
         headerActions={!readOnly && (onEdit || onDelete) ? (
-          <Stack direction="row" sx={{ alignItems: 'center' }}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexShrink: 0 }}>
             {onEdit && (
               <Tooltip title={t('row.edit')}>
                 <IconButton disabled={isDeleting} aria-label={t('row.edit')} onClick={() => { onClose(); onEdit(expense); }}
