@@ -6,9 +6,9 @@
     "prepare": "Chuẩn bị hành lý",
     "emptyDays": "{count} ngày chưa có hoạt động",
     "planDays": "Lên lịch trình",
-    "aiTitle": "Gợi ý hành lý AI",
-    "aiContext": "Gợi ý theo điểm đến {destination} và dự báo khi có dữ liệu.",
-    "generate": "Gợi ý mang theo",
+    "aiTitle": "Gợi ý soạn đồ",
+    "aiContext": "Theo điểm đến và thời tiết.",
+    "generate": "Gợi ý",
     "hide": "Ẩn gợi ý",
     "showAi": "Xem gợi ý AI",
     "forecast": "Dự báo {dates}: khoảng {temperature}°C",
@@ -16,7 +16,7 @@
     "alreadyAdded": "{title} · Đã có",
     "noNewItems": "Các món gợi ý đã có trong danh sách.",
     "addSelected": "Thêm mục đã chọn",
-    "addError": "Một số mục chưa thêm được. Các mục đã thêm được giữ lại; hãy thử lại các mục còn chọn."
+    "addError": "Chưa thêm hết. Bấm Gợi ý để tiếp tục."
   },
   "tripNotes": {
     "messageFrom": "Ghi chú của {name}",

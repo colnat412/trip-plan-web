@@ -596,10 +596,12 @@ const PlanOverview = ({
       />
 
       <ChecklistDialog
+        key={`checklist:${tripId}`}
         trip={activeTrip}
         open={checklistOpen}
         onClose={() => setChecklistOpen(false)}
         checklists={overview?.checklists ?? []}
+        onSuggestionsSaved={refreshPlan}
         onAdd={(payload: CreateChecklistPayload) =>
           createChecklistAsync(payload)
         }

@@ -65,8 +65,6 @@ export default function TemplateDetail({
         useFlexGap
         sx={{
           width: "100%",
-          maxWidth: 1040,
-          alignSelf: "center",
           minWidth: 0,
           overflowWrap: "anywhere",
         }}
@@ -110,89 +108,91 @@ export default function TemplateDetail({
                 />
               }
             />
-            <TemplateBanner
-              src={detail.template.coverUrl}
-              title={detail.template.title}
-            />
-            <Stack spacing={1} useFlexGap sx={{ minWidth: 0 }}>
-              <Typography
-                component="h1"
-                sx={{
-                  fontSize: { xs: 24, sm: 30 },
-                  fontWeight: 800,
-                  lineHeight: 1.3,
-                }}
-              >
-                {detail.template.title}
-              </Typography>
-              <Stack direction="row" spacing={0.75} useFlexGap sx={{ alignItems: "flex-start", minWidth: 0 }}>
-                <PlaceOutlinedIcon fontSize="small" sx={{ color: "text.secondary", flexShrink: 0 }} />
-                <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 0 }}>
-                  {detail.template.destination}
-                </Typography>
-              </Stack>
-              <Typography variant="body2" color="text.secondary">
-                {t("durationNightsLabel", {
-                  days: detail.template.durationDays,
-                  nights: Math.max(0, detail.template.durationDays - 1),
-                })}{" "}
-                ·{" "}
-                {t("activityLabel", {
-                  count: detail.snapshot.days.reduce(
-                    (total, day) => total + day.activities.length,
-                    0,
-                  ),
-                })}
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
-                {detail.template.sourceType === "ADMIN" ? t("recommended") : null}{detail.template.sourceType === "ADMIN" ? " · " : null}
-                {t("author", {
-                  name: detail.template.authorName,
-                  count: detail.template.usageCount,
-                })}
-              </Typography>
-              {detail.template.description?.trim() && (
-                <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
-                  {detail.template.description}
-                </Typography>
-              )}
-              <Stack
-                direction="row"
-                sx={{ flexWrap: "wrap", alignItems: "baseline", gap: 1 }}
-              >
-                <Typography variant="body2" color="text.secondary">
-                  {t("cost")}:
-                </Typography>
+            <Stack spacing={2.5} useFlexGap sx={{ width: "100%", maxWidth: 1040, alignSelf: "center", minWidth: 0 }}>
+              <TemplateBanner
+                src={detail.template.coverUrl}
+                title={detail.template.title}
+              />
+              <Stack spacing={1} useFlexGap sx={{ minWidth: 0 }}>
                 <Typography
+                  component="h1"
                   sx={{
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: "primary.main",
-                    fontVariantNumeric: "tabular-nums",
+                    fontSize: { xs: 24, sm: 30 },
+                    fontWeight: 800,
+                    lineHeight: 1.3,
                   }}
                 >
-                  {formatCurrency(
-                    detail.template.estimatedCost,
-                    detail.template.currency,
-                    locale,
-                  )}
+                  {detail.template.title}
                 </Typography>
+                <Stack direction="row" spacing={0.75} useFlexGap sx={{ alignItems: "flex-start", minWidth: 0 }}>
+                  <PlaceOutlinedIcon fontSize="small" sx={{ color: "text.secondary", flexShrink: 0 }} />
+                  <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 0 }}>
+                    {detail.template.destination}
+                  </Typography>
+                </Stack>
+                <Typography variant="body2" color="text.secondary">
+                  {t("durationNightsLabel", {
+                    days: detail.template.durationDays,
+                    nights: Math.max(0, detail.template.durationDays - 1),
+                  })}{" "}
+                  ·{" "}
+                  {t("activityLabel", {
+                    count: detail.snapshot.days.reduce(
+                      (total, day) => total + day.activities.length,
+                      0,
+                    ),
+                  })}
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  {detail.template.sourceType === "ADMIN" ? t("recommended") : null}{detail.template.sourceType === "ADMIN" ? " · " : null}
+                  {t("author", {
+                    name: detail.template.authorName,
+                    count: detail.template.usageCount,
+                  })}
+                </Typography>
+                {detail.template.description?.trim() && (
+                  <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
+                    {detail.template.description}
+                  </Typography>
+                )}
+                <Stack
+                  direction="row"
+                  sx={{ flexWrap: "wrap", alignItems: "baseline", gap: 1 }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    {t("cost")}:
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: 18,
+                      fontWeight: 700,
+                      color: "primary.main",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {formatCurrency(
+                      detail.template.estimatedCost,
+                      detail.template.currency,
+                      locale,
+                    )}
+                  </Typography>
+                </Stack>
               </Stack>
+              <TemplateItinerary
+                snapshot={detail.snapshot}
+                currency={detail.template.currency}
+                templateId={detail.template.id}
+                templateVersion={detail.template.contentVersion}
+                onRefreshTemplate={() => router.refresh()}
+                onChoosePlace={(activity) =>
+                  setPlaceToAdd({
+                    title: activity.title,
+                    location: activity.location ?? undefined,
+                    category: normalizeActivityCategory(activity.category),
+                  })
+                }
+              />
             </Stack>
-            <TemplateItinerary
-              snapshot={detail.snapshot}
-              currency={detail.template.currency}
-              templateId={detail.template.id}
-              templateVersion={detail.template.contentVersion}
-              onRefreshTemplate={() => router.refresh()}
-              onChoosePlace={(activity) =>
-                setPlaceToAdd({
-                  title: activity.title,
-                  location: activity.location ?? undefined,
-                  category: normalizeActivityCategory(activity.category),
-                })
-              }
-            />
             <CopyTemplateDialog
               key={`${detail.template.id}:${detail.template.contentVersion}`}
               template={detail.template}

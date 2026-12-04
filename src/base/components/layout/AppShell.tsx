@@ -12,6 +12,7 @@ import NotificationTargetContent from '@/features/notification/components/Notifi
 import AppDeviceHint from './AppDeviceHint';
 import AppTripWorkspace from './AppTripWorkspace';
 import AppBottomNavigation from './AppBottomNavigation';
+import AppCreateTripButton from './AppCreateTripButton';
 import CreateTripHost from './CreateTripHost';
 import TripMembersHost from './TripMembersHost';
 import GlobalLoadingHost from './GlobalLoadingHost';
@@ -43,6 +44,7 @@ const AppShell = ({
   const tabSection = getTabSection(pathname);
   const containedContent = ['/plan', '/notes', '/explore'].includes(pathname);
   const tripWorkspace = ['/plan', '/expenses', '/settlement', '/notes'].includes(pathname);
+  const showDesktopCreateTrip = pathname === '/overview' || pathname === '/trips';
   const mainRef = useRef<HTMLElement | null>(null);
   const [mainElement, setMainElement] = useState<HTMLElement | null>(null);
   const attachMain = useCallback((element: HTMLElement | null) => {
@@ -80,6 +82,11 @@ const AppShell = ({
         overflow: 'hidden',
         minWidth: 0,
         '--app-page-surface': pageBackground(theme).backgroundColor,
+        ...(withAccount && showDesktopCreateTrip && {
+          [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: {
+            '--app-floating-action-space': '72px',
+          },
+        }),
         [theme.breakpoints.down(DESKTOP_NAV_BREAKPOINT)]: {
           '--app-bottom-navigation-height': '56px',
           '--app-bottom-navigation-space': 'calc(var(--app-bottom-navigation-height) + 12px + env(safe-area-inset-bottom, 0px))',
@@ -119,6 +126,14 @@ const AppShell = ({
         </AppNavigationContent>
       </Box>
       <AppBottomNavigation guest={!withAccount} />
+      {withAccount && showDesktopCreateTrip && <Box sx={(theme) => ({
+        display: 'none',
+        [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'flex' },
+        position: 'fixed',
+        right: 'max(16px, env(safe-area-inset-right, 0px))',
+        bottom: 'max(16px, env(safe-area-inset-bottom, 0px))',
+        zIndex: theme.zIndex.appBar + 1,
+      })}><AppCreateTripButton /></Box>}
       {withAccount && <CreateTripHost />}
       {withAccount && <TripMembersHost />}
     </Box>

@@ -6,7 +6,7 @@ import { Box } from '@mui/material';
 // Reserve the fading edge when fitting stops so markers remain easy to see.
 const MAP_FADE_INSET = 24;
 
-/** Keep the compact map and day picker above the independently scrolling itinerary. */
+/** Desktop splits the map and itinerary; mobile keeps the compact map above it. */
 interface PlanMapWorkspaceProps {
   map: (bottomInset: number) => ReactNode;
   navigation: ReactNode;
@@ -15,10 +15,11 @@ interface PlanMapWorkspaceProps {
 
 export default function PlanMapWorkspace({ map, navigation, children }: PlanMapWorkspaceProps) {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
+    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: { xs: 0, md: 3 }, flex: '1 1 0', minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
       <Box sx={(theme) => ({
         position: 'relative', isolation: 'isolate', zIndex: 0, overflow: 'hidden',
-        height: { xs: 'clamp(120px, 22dvh, 190px)', md: 'clamp(160px, 24dvh, 260px)' }, flexShrink: 0,
+        height: { xs: 'clamp(120px, 22dvh, 190px)', md: 'auto' },
+        flex: { xs: '0 0 auto', md: '1 1 0' }, minWidth: 0, minHeight: 0,
         '&::after': {
           content: '""', position: 'absolute', insetInline: 0, bottom: 0, height: 24,
           zIndex: 2, pointerEvents: 'none',

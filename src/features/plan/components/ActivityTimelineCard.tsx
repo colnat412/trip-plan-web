@@ -163,7 +163,8 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
     !compact &&
     (activity.estimatedCost > 0 || Number(activity.actualSpent) > 0);
   // Thẻ hiển thị tóm tắt; hộp chi tiết hiển thị đầy đủ địa chỉ và ghi chú.
-  const details = [tCategory(activity.category), activity.location, !compact ? activity.note : null].filter(Boolean).join(' · ');
+  const details = [tCategory(activity.category), activity.location].filter(Boolean).join(' · ');
+  const note = !compact ? activity.note?.trim() : undefined;
   const oneLineSx = {
     minWidth: 0,
     overflow: 'hidden',
@@ -190,6 +191,11 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
       spacingAfter={spacingAfter}
       selected={selected}
       onSelect={onSelect}
+      footer={note ? (
+        <Typography title={note} sx={{ fontSize: 12, lineHeight: 1.5, color: selected ? 'inherit' : 'text.secondary', ...oneLineSx }}>
+          {note}
+        </Typography>
+      ) : undefined}
       mediaUrl={imageUrl ?? activity.imageUrl}
       media={canChangeImage ? (
         <>

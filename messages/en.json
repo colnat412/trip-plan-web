@@ -6,9 +6,9 @@
     "prepare": "Prepare packing list",
     "emptyDays": "{count} days have no activities",
     "planDays": "Plan your days",
-    "aiTitle": "AI packing suggestions",
-    "aiContext": "Suggestions for {destination}, using the forecast when available.",
-    "generate": "Suggest packing items",
+    "aiTitle": "Packing suggestions",
+    "aiContext": "Based on your destination and weather.",
+    "generate": "Suggest",
     "hide": "Hide suggestions",
     "showAi": "Show AI suggestions",
     "forecast": "Forecast for {dates}: around {temperature}°C",
@@ -16,7 +16,7 @@
     "alreadyAdded": "{title} · Already added",
     "noNewItems": "The suggested items are already on your list.",
     "addSelected": "Add selected items",
-    "addError": "Some items could not be added. Successful items were kept; retry the remaining selected items."
+    "addError": "Some items were not added. Tap Suggest to continue."
   },
   "tripNotes": {
     "messageFrom": "Note by {name}",

@@ -28,9 +28,9 @@ const AppPageContainer = ({
         bgcolor: 'transparent',
         p: { xs: 2, md: 3, xl: 4 },
         pb: (theme) => ({
-          xs: `calc(${theme.spacing(2)} + var(--app-bottom-navigation-space, 0px)${floatingAction ? ' + 72px' : ''})`,
-          md: `calc(${theme.spacing(3)} + var(--app-bottom-navigation-space, 0px)${floatingAction ? ' + 72px' : ''})`,
-          xl: `calc(${theme.spacing(4)} + var(--app-bottom-navigation-space, 0px)${floatingAction ? ' + 72px' : ''})`,
+          xs: `calc(${theme.spacing(2)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
+          md: `calc(${theme.spacing(3)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
+          xl: `calc(${theme.spacing(4)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
         }),
         display: 'flex',
         flexDirection: 'column',

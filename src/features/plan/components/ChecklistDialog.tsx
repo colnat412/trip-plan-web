@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import ChecklistRoundedIcon from '@mui/icons-material/ChecklistRounded';
 import { useTranslations } from 'next-intl';
@@ -21,6 +21,7 @@ export interface ChecklistDialogProps {
   onClose: () => void;
   checklists: PlanChecklist[];
   onAdd: (payload: CreateChecklistPayload) => void | Promise<unknown>;
+  onSuggestionsSaved: () => void | Promise<unknown>;
   trip?: Trip;
   onToggle: (item: PlanChecklist) => void;
   onDelete: (item: PlanChecklist) => void;
@@ -33,6 +34,7 @@ const ChecklistDialog = ({
   onClose,
   checklists,
   onAdd,
+  onSuggestionsSaved,
   onToggle,
   onDelete,
   isLoading = false,
@@ -41,6 +43,8 @@ const ChecklistDialog = ({
 }: ChecklistDialogProps) => {
   const t = useTranslations('plan');
   const preparation = useTranslations('preparation');
+  const [addingSuggestions, setAddingSuggestions] = useState(false);
+  const busy = isLoading || addingSuggestions;
 
   const total = checklists.length;
   const completed = checklists.filter((c) => c.isCompleted).length;
@@ -50,12 +54,13 @@ const ChecklistDialog = ({
     <AppDialog
       open={open}
       onClose={onClose}
+      closeDisabled={addingSuggestions}
       title={t('checklist.title')}
       icon={<ChecklistRoundedIcon />}
       maxWidth="sm"
       showSheetHandle
     >
-      <Stack spacing={2.5}>
+      <Stack spacing={1.5}>
         {total > 0 && (
           <Stack spacing={1}>
             <Box
@@ -93,7 +98,7 @@ const ChecklistDialog = ({
         {total > completed && <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{preparation('remaining', { count: total - completed })}</Typography>}
 
         {!readOnly && (
-          <AddChecklistForm onSubmit={onAdd} isLoading={isLoading} />
+          <AddChecklistForm onSubmit={onAdd} isLoading={busy} />
         )}
 
         {total === 0 ? (
@@ -116,13 +121,14 @@ const ChecklistDialog = ({
                 item={item}
                 onToggle={onToggle}
                 onDelete={onDelete}
-                disabled={isLoading}
+                disabled={busy}
                 readOnly={readOnly}
               />
             ))}
           </Stack>
         )}
-        {trip && !readOnly && <PackingSuggestionCard trip={trip} checklists={checklists} onAdd={onAdd} disabled={isLoading} />}
+        {trip && !readOnly && <PackingSuggestionCard trip={trip} checklists={checklists}
+          onSaved={onSuggestionsSaved} onBusyChange={setAddingSuggestions} disabled={isLoading} />}
       </Stack>
     </AppDialog>
   );
