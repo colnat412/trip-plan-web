@@ -17,6 +17,7 @@ import type { TripNote } from '../types';
 import TripNoteForm from './TripNoteForm';
 import TripNoteImage from './TripNoteImage';
 import TripNoteHistoryDialog from './TripNoteHistoryDialog';
+import { DETAIL_CONTENT_WIDTH } from '@/base/theme/layout';
 
 interface TripNotesPanelProps { tripId: string }
 
@@ -80,6 +81,8 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
   return <AppPageContainer embedded sx={{ flex: '1 1 0', overflow: 'hidden', gap: 1.5 }}>
     <Box sx={{ flexShrink: 0 }}><AppPageHeader title={t('title')} /></Box>
     {query.error && <AppErrorState status={query.error.status} onRetry={() => query.refetch()} compact />}
+    <Box sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, minWidth: 0,
+      bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderRadius: 'var(--app-radius-card)', overflow: 'hidden' }}>
     <Box ref={listRef} role="log" aria-label={t('listLabel')} aria-live="polite" aria-relevant="additions"
       onScroll={() => {
         const list = listRef.current;
@@ -89,8 +92,9 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
         setAtBottom(near);
         if (near || atBottom) setLastSeenId(newestId);
       }}
-      sx={{ flex: '1 1 0', minHeight: 0, overflowY: 'auto', overscrollBehaviorY: 'contain', scrollbarGutter: 'stable', py: 1 }}>
-      <Stack spacing={1.5}>
+      sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: '1 1 0', minHeight: 0,
+        overflowY: 'auto', overscrollBehaviorY: 'contain', scrollbarGutter: 'stable', p: { xs: 1.5, md: 2 } }}>
+      <Stack spacing={1.5} sx={{ width: '100%', maxWidth: DETAIL_CONTENT_WIDTH, flex: query.items.length === 0 ? '1 0 auto' : '0 0 auto' }}>
         {query.hasNextPage && <AppButton intent="text" disabled={query.busy} loading={query.isFetchingNextPage}
           onClick={() => {
             const list = listRef.current;
@@ -114,7 +118,7 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
                 {!own && avatar}
                 <Box {...press} data-note-id={note.id} role="group" tabIndex={0}
                   aria-label={`${t('messageFrom', { name: author })}. ${t('pressHint')}`}
-                  sx={{ px: 1.25, py: 1, boxSizing: 'border-box', minWidth: 0, maxWidth: { xs: 'calc(100% - 36px)', sm: '75%' },
+                  sx={{ px: 1.25, py: 1, boxSizing: 'border-box', minWidth: 0, maxWidth: { xs: 'calc(100% - 36px)', sm: '75%', lg: 640 },
                     borderRadius: 'var(--app-radius-card)',
                     borderBottomRightRadius: own ? 'var(--app-radius-detail)' : 'var(--app-radius-card)',
                     borderBottomLeftRadius: own ? 'var(--app-radius-card)' : 'var(--app-radius-detail)',
@@ -141,7 +145,8 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
       </Stack>
     </Box>
     {!atBottom && newestId !== lastSeenId && <AppButton intent="secondary" size="small" onClick={scrollToLatest} sx={{ alignSelf: 'center', flexShrink: 0 }}>{t('newMessages')}</AppButton>}
-    <Box sx={{ flexShrink: 0, borderTop: 1, borderColor: 'divider', pt: 1 }}>
+    <Box sx={{ display: 'flex', justifyContent: 'center', flexShrink: 0, borderTop: 1, borderColor: 'divider', p: { xs: 1, md: 1.5 } }}>
+    <Box sx={{ width: '100%', maxWidth: DETAIL_CONTENT_WIDTH, minWidth: 0 }}>
       <TripNoteForm busy={query.busy} onSubmit={async draft => {
         try { await query.create.mutateAsync(draft); }
         catch (error) { setFailure(true); throw error; }
@@ -149,6 +154,8 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
         setAtBottom(true);
         await query.refetch();
       }} />
+    </Box>
+    </Box>
     </Box>
     <AppActionMenu hideTrigger ariaLabel={t('actions')}
       anchorEl={selectedNote ? actionTarget?.element ?? null : null}

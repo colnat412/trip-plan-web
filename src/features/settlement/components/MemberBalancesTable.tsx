@@ -39,7 +39,7 @@ const MemberBalancesTable = ({
   const visibleMembers = memberBalances;
 
   return (
-    <AppCard component="section" sx={{ p: { xs: 2.5, sm: 3 }, minWidth: 0 }}>
+    <AppCard component="section" sx={{ p: 2, minWidth: 0, flex: 1 }}>
     <Stack spacing={2} sx={{ width: '100%', minWidth: 0 }}>
       <AppSectionHeader title={t('memberBalancesTitle')} count={pagination.totalElements} />
       <Box role="group" aria-label={t('balanceFilters.label')} sx={{ minWidth: 0 }}>

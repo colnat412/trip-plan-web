@@ -51,6 +51,7 @@ const TripFilterBar = ({
   onViewModeChange,
 }: TripFilterBarProps) => {
   const t = useTranslations('myTrips');
+  const navigation = useTranslations('navigation');
 
   const { search, destination, currency } = filters;
 
@@ -91,13 +92,14 @@ const TripFilterBar = ({
   };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, flexWrap: 'wrap', gap: 1 }}>
       <Box
         sx={{
           display: 'flex',
           flexDirection: 'row',
           gap: 1,
           alignItems: 'center',
+          flex: { md: '1 1 360px' }, minWidth: 0,
         }}
       >
         <AppTextField
@@ -121,8 +123,8 @@ const TripFilterBar = ({
                     size="small"
                     onClick={() => onFilterChange({ search: '' })}
                     edge="end"
-                    aria-label="clear search"
-                    sx={{ p: 0.5 }}
+                    aria-label={navigation('clearSearch')}
+                    sx={{ p: 0.5, width: 44, height: 44 }}
                   >
                     <ClearRoundedIcon sx={{ fontSize: 15 }} />
                   </IconButton>
@@ -154,6 +156,7 @@ const TripFilterBar = ({
         showAll
         sx={{
           minWidth: 0,
+          width: '100%', order: { xs: 0, md: 2 },
           '& .MuiChip-root': { maxWidth: 160 },
           '& .MuiChip-label': { minWidth: 0 },
         }}
@@ -166,9 +169,7 @@ const TripFilterBar = ({
           alignItems: 'center',
           justifyContent: 'flex-end',
           gap: 1,
-          pt: 1,
-          borderTop: 1,
-          borderColor: 'divider',
+          flexShrink: 0,
         }}
       >
         <Stack

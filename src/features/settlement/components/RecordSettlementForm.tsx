@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import { hasPendingPayment } from '../utils/pending-payments';
 
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
@@ -135,7 +136,7 @@ const RecordSettlementForm = ({
 
   return (
     <Box component="form" onSubmit={handleSubmit} noValidate>
-      <Stack spacing={2.5}>
+      <Stack spacing={FORM_SPACING}>
         {error && (
           <Box
             sx={{

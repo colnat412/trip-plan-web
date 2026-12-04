@@ -15,6 +15,8 @@ interface AppNavigationLinkProps {
   active: boolean;
   expanded?: boolean;
   onNavigate?: () => void;
+  href?: string;
+  label?: string;
 }
 
 const AppNavigationLink = ({
@@ -22,15 +24,17 @@ const AppNavigationLink = ({
   active,
   expanded = false,
   onNavigate,
+  href = item.href,
+  label,
 }: AppNavigationLinkProps) => {
   const t = useTranslations('navigation');
   const { navigate } = useAppNavigation();
   return (
     <ButtonBase
       component={Link}
-      href={item.href}
+      href={href}
       onClick={onNavigate}
-      onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
+      onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(href); } }}
       aria-current={active ? 'page' : undefined}
       sx={(theme) => ({
         ...interactionTransition(theme, ['background-color', 'color']),
@@ -66,10 +70,13 @@ const AppNavigationLink = ({
         sx={{
           fontSize: '14px',
           fontWeight: active ? 700 : 500,
+          minWidth: 0,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
         }}
       >
-        {t(`items.${item.id}`)}
+        {label ?? t(`items.${item.id}`)}
       </Typography>
     </ButtonBase>
   );

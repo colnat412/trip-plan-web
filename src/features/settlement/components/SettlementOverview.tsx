@@ -1,5 +1,6 @@
 'use client';
 
+import { PAGE_SPACING } from '@/base/theme/layout';
 import { ApiError } from '@/base/api';
 import { hasPendingPayment } from '../utils/pending-payments';
 
@@ -217,14 +218,14 @@ const SettlementOverview = () => {
       <AppPageHeader title={t('pageTitle')} actions={viewBusy ? <AppLoadingIndicator /> : undefined} />
       {summaryError && <AppErrorState compact status={summaryError.status} onRetry={() => refetch()} />}
 
-      <MyBalanceCard
-        myBalance={summary?.myBalance ?? 0}
-        myStatus={summary?.myStatus ?? 'SETTLED'}
-        currency={currency}
-      />
-
-      <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, sm: 3 }, opacity: viewBusy ? 0.65 : 1 }}>
-      <AppCard component="section" sx={{ p: { xs: 2.5, sm: 2.5 } }}>
+      <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: PAGE_SPACING, opacity: viewBusy ? 0.65 : 1 }}>
+      <Stack sx={{ minWidth: 0, gap: PAGE_SPACING, flex: { xs: '1 1 100%', xl: '1 1 calc(50% - 10px)' } }}>
+        <MyBalanceCard
+          myBalance={summary?.myBalance ?? 0}
+          myStatus={summary?.myStatus ?? 'SETTLED'}
+          currency={currency}
+        />
+      <AppCard component="section" sx={{ p: 2, minWidth: 0, flex: 1 }}>
       <Stack spacing={1}>
         <AppSectionHeader title={t('suggestedTitle')} count={workspace?.suggestedSettlements.pagination.totalElements ?? 0} />
 
@@ -242,7 +243,9 @@ const SettlementOverview = () => {
       </Stack>
 
       </AppCard>
+      </Stack>
 
+      <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: { xs: '1 1 100%', xl: '1 1 calc(50% - 10px)' } }}>
       <MemberBalancesTable
         key={tripId}
         memberBalances={workspace?.memberBalances.items ?? []}
@@ -252,8 +255,9 @@ const SettlementOverview = () => {
         onPageChange={setMemberPage}
         currency={currency}
       />
+      </Box>
 
-      <AppCard component="section" sx={{ p: { xs: 2.5, sm: 3 }, minWidth: 0, flexShrink: 0 }}>
+      <AppCard component="section" sx={{ p: 2, minWidth: 0, flex: '1 1 100%' }}>
       <Stack spacing={2} sx={{ width: '100%', minWidth: 0 }}>
         <AppSectionHeader
           title={t('historyTitle')}

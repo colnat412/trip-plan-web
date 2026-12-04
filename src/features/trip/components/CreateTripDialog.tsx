@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import { Box, MenuItem, Stack, Typography, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
@@ -216,7 +217,7 @@ const CreateTripDialog = ({
           id="create-trip-form"
           noValidate
           onSubmit={handleSubmit}
-          sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}
+          sx={{ display: 'flex', flexDirection: 'column', gap: FORM_SPACING }}
         >
           <AppJourneySteps labels={[t('destination'), t('dateRangeLabel'), j('review')]} active={step} />
           <Stack direction="row" spacing={2} sx={{ alignItems: 'center', minWidth: 0 }}>
@@ -225,7 +226,7 @@ const CreateTripDialog = ({
               {step === 0 ? j('destination') : destination}
             </Typography>
           </Stack>
-          {step === 0 && <Stack spacing={2.5}>
+          {step === 0 && <Stack spacing={FORM_SPACING}>
             <DestinationAutocomplete
               required
               value={destination}
@@ -243,7 +244,7 @@ const CreateTripDialog = ({
             <PopularDestinations value={destination} disabled={createMutation.isPending}
               onChange={(place) => { setDestination(place); setFormErrors({}); createMutation.clearError(); }} />
           </Stack>}
-          {step === 1 && <Stack spacing={2.5}>
+          {step === 1 && <Stack spacing={FORM_SPACING}>
             <AppDatePicker
               inline
               mode="range"
@@ -262,7 +263,7 @@ const CreateTripDialog = ({
             />
 
           </Stack>}
-          {step === 2 && <Stack spacing={2.5}>
+          {step === 2 && <Stack spacing={FORM_SPACING}>
             <Typography variant="body2" color="text.secondary">{formatDate(startDate)} – {formatDate(endDate)}</Typography>
             <AppTextField
               label={t('name')}
@@ -298,7 +299,7 @@ const CreateTripDialog = ({
 
             <Accordion disableGutters elevation={0} sx={{ bgcolor: 'transparent', '&:before': { display: 'none' } }}>
               <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>{j('details')}</AccordionSummary>
-              <AccordionDetails sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+              <AccordionDetails sx={{ display: 'flex', flexDirection: 'column', gap: FORM_SPACING }}>
                 <AppImageUploader
                   file={coverFile}
                   alt={t('coverImage')}

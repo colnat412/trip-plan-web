@@ -27,6 +27,7 @@ import AppDialogSlide from './AppDialogSlide';
 import AppBackHeader from './AppBackHeader';
 import { useFinanceStyle } from '@/base/providers/FinanceStyleProvider';
 import { financeStyles } from '@/base/theme/finance';
+import { FORM_SPACING } from '@/base/theme/layout';
 
 export interface AppDialogProps {
   open: boolean;
@@ -179,7 +180,7 @@ const AppDialog = ({
                 WebkitBackdropFilter: 'none',
                 cornerShape: 'round',
                 '& .MuiDialogTitle-root': {
-                  border: 0, py: fullScreen ? 0 : 2, minHeight: 80,
+                  border: 0, py: 0, minHeight: 'var(--app-dialog-header-height)',
                   '& .MuiIconButton-root': { borderRadius: '50%' },
                 },
                 '& .MuiDialogContent-root': { backgroundColor: 'var(--app-finance-background)' },
@@ -280,7 +281,7 @@ const AppDialog = ({
               <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0, flex: 1 }}>
                 {icon && !isSheet && (
                   <Box sx={{
-                    width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center',
                     borderRadius: 'var(--app-radius-control)', bgcolor: 'primary.main',
                     color: 'primary.contrastText', flexShrink: 0,
                   }}>{icon}</Box>
@@ -321,16 +322,17 @@ const AppDialog = ({
             '.MuiDialogTitle-root + &': { pt: 2 },
             display: 'flex',
             flexDirection: 'column',
-            gap: 2.5,
+            gap: FORM_SPACING,
             minHeight: 0,
-            ...(isSheet && { flex: '0 1 auto' }),
+            flex: fullScreen ? '1 1 auto' : '0 1 auto',
             ...(contentScroll === 'children' && { flex: '1 1 0' }),
             overflowY: contentScroll === 'children' ? 'hidden' : 'auto',
             overscrollBehaviorY: 'contain',
           }}
         >
-          <AppPageLoadingProvider scope="section" variant="component" contained={contentScroll === 'children'}>
-            <Box sx={{ ...contentColumn, gap: 2.5,
+          <AppPageLoadingProvider scope="section" variant="component" fitContent={!fullScreen && contentScroll !== 'children'} contained={contentScroll === 'children'}>
+            <Box sx={{ ...contentColumn, gap: FORM_SPACING,
+              ...(!fullScreen && contentScroll !== 'children' && { flex: '0 0 auto' }),
               ...(contentScroll === 'children' && { flex: '1 1 0', overflow: 'hidden' }) }}>{children}</Box>
           </AppPageLoadingProvider>
         </DialogContent>

@@ -18,6 +18,7 @@ import AddTemplatePlaceDialog, {
 } from "./AddTemplatePlaceDialog";
 import type { TemplateDetailData } from "../types";
 import TemplateBanner from "./TemplateBanner";
+import { DETAIL_CONTENT_WIDTH, PAGE_SPACING } from '@/base/theme/layout';
 import TemplateItinerary from "./TemplateItinerary";
 import CopyTemplateDialog from "./CopyTemplateDialog";
 import {
@@ -61,10 +62,10 @@ export default function TemplateDetail({
       }
     >
       <Stack
-        spacing={2.5}
         useFlexGap
         sx={{
           width: "100%",
+          gap: PAGE_SPACING,
           minWidth: 0,
           overflowWrap: "anywhere",
         }}
@@ -108,7 +109,7 @@ export default function TemplateDetail({
                 />
               }
             />
-            <Stack spacing={2.5} useFlexGap sx={{ width: "100%", maxWidth: 1040, alignSelf: "center", minWidth: 0 }}>
+            <Stack useFlexGap sx={{ width: "100%", maxWidth: DETAIL_CONTENT_WIDTH, minWidth: 0, gap: PAGE_SPACING }}>
               <TemplateBanner
                 src={detail.template.coverUrl}
                 title={detail.template.title}

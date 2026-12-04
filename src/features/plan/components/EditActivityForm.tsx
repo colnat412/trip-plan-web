@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
 import React, { useMemo, useRef, useState } from 'react';
@@ -151,7 +152,7 @@ const EditActivityForm = ({
 
   return (
     <Box id={formId} component="form" onSubmit={handleSubmit} sx={{ width: '100%' }}>
-      <Stack spacing={2.5}>
+      <Stack spacing={FORM_SPACING}>
         <AppImageUploader
           src={activity.imageUrl}
           file={imageFile}

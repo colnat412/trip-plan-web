@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ButtonBase, Stack, Typography } from '@mui/material';
+import { Box, ButtonBase, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
@@ -20,8 +20,13 @@ import PasswordDialog from './PasswordDialog';
 import DeleteAccountDialog from './DeleteAccountDialog';
 import NotificationSettings from '@/features/notification/components/NotificationSettings';
 import AboutDialog from './AboutDialog';
+import { PAGE_SPACING } from '@/base/theme/layout';
 
-export default function SettingsView() {
+interface SettingsViewProps {
+  account?: ReactNode;
+}
+
+export default function SettingsView({ account }: SettingsViewProps) {
   const t = useTranslations('preferences');
   const u = useTranslations('userMenu');
   const p = useTranslations('passwordSettings');
@@ -36,40 +41,49 @@ export default function SettingsView() {
     logoutMutation.mutate({}, { onSuccess: () => { router.push('/login'); router.refresh(); } });
   }, { busy: logoutMutation.isPending });
   return <>
-    <Stack spacing={2} sx={{ width: '100%', minWidth: 0 }}>
-      <AppPreferenceGroup title={t('applicationGroup')}>
-        <AppPreferences menuLayout compact />
-        <ButtonBase onClick={() => setAboutOpen(true)} aria-haspopup="dialog"
-          sx={{ width: '100%', textAlign: 'left', borderRadius: 'var(--app-radius-small)',
-            '&:hover': { bgcolor: 'action.hover' },
-            '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
-          <AppPreferenceRow compact icon={<InfoOutlinedIcon />} label={about('title')}>
-            <Typography component="span" color="text.secondary" sx={{ fontSize: 12 }}>{APP_VERSION}</Typography>
-          </AppPreferenceRow>
-        </ButtonBase>
-      </AppPreferenceGroup>
-      <NotificationSettings compact />
-      <AppPreferenceGroup title={t('securityGroup')}>
-        <ButtonBase disabled={!user} onClick={() => setPasswordOpen(true)}
-          sx={{ width: '100%', textAlign: 'left', borderRadius: 'var(--app-radius-small)',
-            '&:hover': { bgcolor: 'action.hover' },
-            '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
-          <AppPreferenceRow compact icon={<LockOutlinedIcon />} label={p(user?.hasPassword === false ? 'setTitle' : 'changeTitle')}>
-            <ChevronRightRoundedIcon sx={{ fontSize: 20, color: 'text.secondary', flexShrink: 0 }} />
-          </AppPreferenceRow>
-        </ButtonBase>
-        <ButtonBase disabled={!user} onClick={() => setDeleteOpen(true)}
-          sx={{ width: '100%', textAlign: 'left', borderRadius: 'var(--app-radius-small)',
-            '&:hover': { bgcolor: 'action.hover' },
-            '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
-          <AppPreferenceRow compact icon={<DeleteOutlineRoundedIcon />} label={t('deleteAccount')} color="error.main">
-            <ChevronRightRoundedIcon sx={{ fontSize: 20, flexShrink: 0 }} />
-          </AppPreferenceRow>
-        </ButtonBase>
-      </AppPreferenceGroup>
-      <AppExitButton fullWidth label={u('logout')} loading={logoutMutation.isPending}
-        onClick={requestLogout} />
-    </Stack>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: PAGE_SPACING, width: '100%', minWidth: 0 }}>
+      {account && <Box sx={{ width: '100%', minWidth: 0 }}>{account}</Box>}
+      <Box sx={{ width: '100%', minWidth: 0 }}>
+        <AppPreferenceGroup title={t('applicationGroup')}>
+          <AppPreferences menuLayout compact />
+          <ButtonBase onClick={() => setAboutOpen(true)} aria-haspopup="dialog"
+            sx={{ width: '100%', textAlign: 'left', borderRadius: 'var(--app-radius-small)',
+              '&:hover': { bgcolor: 'action.hover' },
+              '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
+            <AppPreferenceRow compact icon={<InfoOutlinedIcon />} label={about('title')}>
+              <Typography component="span" color="text.secondary" sx={{ fontSize: 12 }}>{APP_VERSION}</Typography>
+            </AppPreferenceRow>
+          </ButtonBase>
+        </AppPreferenceGroup>
+      </Box>
+      <Box sx={{ width: '100%', minWidth: 0 }}>
+        <NotificationSettings compact />
+      </Box>
+      <Box sx={{ width: '100%', minWidth: 0 }}>
+        <AppPreferenceGroup title={t('securityGroup')}>
+          <ButtonBase disabled={!user} onClick={() => setPasswordOpen(true)}
+            sx={{ width: '100%', textAlign: 'left', borderRadius: 'var(--app-radius-small)',
+              '&:hover': { bgcolor: 'action.hover' },
+              '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
+            <AppPreferenceRow compact icon={<LockOutlinedIcon />} label={p(user?.hasPassword === false ? 'setTitle' : 'changeTitle')}>
+              <ChevronRightRoundedIcon sx={{ fontSize: 20, color: 'text.secondary', flexShrink: 0 }} />
+            </AppPreferenceRow>
+          </ButtonBase>
+          <ButtonBase disabled={!user} onClick={() => setDeleteOpen(true)}
+            sx={{ width: '100%', textAlign: 'left', borderRadius: 'var(--app-radius-small)',
+              '&:hover': { bgcolor: 'action.hover' },
+              '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
+            <AppPreferenceRow compact icon={<DeleteOutlineRoundedIcon />} label={t('deleteAccount')} color="error.main">
+              <ChevronRightRoundedIcon sx={{ fontSize: 20, flexShrink: 0 }} />
+            </AppPreferenceRow>
+          </ButtonBase>
+        </AppPreferenceGroup>
+      </Box>
+      <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', minWidth: 0 }}>
+        <AppExitButton fullWidth label={u('logout')} loading={logoutMutation.isPending}
+          onClick={requestLogout} />
+      </Box>
+    </Box>
     <PasswordDialog open={passwordOpen} onClose={() => setPasswordOpen(false)} />
     <DeleteAccountDialog open={deleteOpen} onClose={() => setDeleteOpen(false)} />
     <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />

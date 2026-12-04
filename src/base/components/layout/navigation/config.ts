@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { isProfilePath } from '@/base/utils/navigation';
 import { DEFAULT_SIDEBAR_MENU } from '../sidebar/config';
 
-export const DESKTOP_NAV_BREAKPOINT = 1440;
+// Laptop-sized screens use the desktop sidebar; tablets retain the mobile dock.
+export const DESKTOP_NAV_BREAKPOINT = 1200;
 
 const NAVIGATION_IDS = [
   'overview',
@@ -10,6 +11,8 @@ const NAVIGATION_IDS = [
   'templates',
   'plan',
   'expenses',
+  'settlement',
+  'notes',
   'ai',
   'profile',
 ] as const;
@@ -55,7 +58,6 @@ export interface AppNavigationItem {
 
 export const isAppNavigationActive = (pathname: string, item: AppNavigationItem): boolean =>
   pathname === item.href || pathname.startsWith(`${item.href}/`) ||
-  (item.id === 'expenses' && (pathname === '/settlement' || pathname.startsWith('/settlement/'))) ||
   (item.id === 'overview' && pathname === '/') ||
   (item.id === 'templates' && (pathname === '/templates' || pathname.startsWith('/templates/'))) ||
   (item.id === 'profile' && isProfilePath(pathname));

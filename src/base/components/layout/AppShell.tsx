@@ -9,7 +9,7 @@ import AppPullToRefreshIndicator from './AppPullToRefreshIndicator';
 import usePullToRefresh from '@/base/hooks/use-pull-to-refresh';
 import NotificationProvider from '@/features/notification/context/NotificationProvider';
 import NotificationTargetContent from '@/features/notification/components/NotificationTargetContent';
-import AppDeviceHint from './AppDeviceHint';
+import AppDesktopSidebar from './AppDesktopSidebar';
 import AppTripWorkspace from './AppTripWorkspace';
 import AppBottomNavigation from './AppBottomNavigation';
 import AppCreateTripButton from './AppCreateTripButton';
@@ -77,24 +77,24 @@ const AppShell = ({
       sx={(theme) => ({
         display: 'flex',
         flexDirection: 'column',
+        [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: {
+          flexDirection: 'row',
+          ...(withAccount && showDesktopCreateTrip && { '--app-floating-action-space': '72px' }),
+        },
         bgcolor: 'background.paper',
         height: '100dvh',
         overflow: 'hidden',
         minWidth: 0,
         '--app-page-surface': pageBackground(theme).backgroundColor,
-        ...(withAccount && showDesktopCreateTrip && {
-          [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: {
-            '--app-floating-action-space': '72px',
-          },
-        }),
         [theme.breakpoints.down(DESKTOP_NAV_BREAKPOINT)]: {
           '--app-bottom-navigation-height': '56px',
           '--app-bottom-navigation-space': 'calc(var(--app-bottom-navigation-height) + 12px + env(safe-area-inset-bottom, 0px))',
         },
       })}
     >
+      {withAccount && <AppDesktopSidebar />}
+      <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, height: '100%' }}>
       <AppTopBar guest={!withAccount} />
-      {withAccount && pathname !== '/explore' && <AppDeviceHint />}
       <AppPullToRefreshIndicator {...pullToRefresh} />
       <Box
         component="main"
@@ -136,6 +136,7 @@ const AppShell = ({
       })}><AppCreateTripButton /></Box>}
       {withAccount && <CreateTripHost />}
       {withAccount && <TripMembersHost />}
+      </Box>
     </Box>
     </AppMobileHeaderProvider>
   );

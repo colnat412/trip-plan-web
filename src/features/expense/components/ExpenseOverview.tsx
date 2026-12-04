@@ -293,17 +293,13 @@ const ExpenseOverview = () => {
       />
 
       <AppCard component="section"
-        sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 2, sm: 2.5 } }}
-        contentSx={{ display: 'flex', flexDirection: { xs: 'column', xl: 'row' }, gap: { xs: 2, xl: 3 }, alignItems: { xl: 'center' } }}
+        sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: 2 }}
+        contentSx={{ display: 'flex', flexDirection: { xs: 'column', xl: 'row' }, gap: { xs: 2, xl: 3 }, alignItems: 'stretch' }}
       >
         <Box
           sx={{
-            display: 'grid',
-            gridTemplateColumns: {
-              xs: '1fr',
-              sm: 'repeat(3, minmax(0, 1fr))',
-            },
-            gap: 2,
+            display: 'flex',
+            flexDirection: 'column',
             minWidth: 0,
             flex: { xl: '1.2 1 0' },
             alignItems: 'stretch',
@@ -320,7 +316,7 @@ const ExpenseOverview = () => {
 
         {summary?.categoryBreakdown && (
           <Stack spacing={1.5} sx={{ minWidth: 0, flex: { xl: '1 1 0' },
-            borderLeft: { xl: 1 }, borderColor: 'divider', pl: { xl: 3 } }}>
+            py: { xl: 1 }, justifyContent: 'center' }}>
             <CategorySpendingChart
               compact
               key={String(tripId)}
@@ -357,7 +353,7 @@ const ExpenseOverview = () => {
         )}
       </AppCard>
 
-      <AppCard component="section" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 2, sm: 2.5 } }}>
+      <AppCard component="section" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: 2 }}>
         <ExpenseTable
           expenses={expenses}
           dailyTotals={summary?.dailyTotals}

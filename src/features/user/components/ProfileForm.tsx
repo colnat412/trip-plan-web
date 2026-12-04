@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import { type FormEvent, useRef, useState } from 'react';
 import { Box, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -134,7 +135,7 @@ const ProfileForm = ({
   />;
   return (
     <Box component="form" onSubmit={handleSubmit} aria-busy={isSaving} noValidate>
-      <Stack spacing={inline ? 2 : 2.5} useFlexGap>
+      <Stack spacing={FORM_SPACING} useFlexGap>
         {inline ? <Stack spacing={2} useFlexGap sx={{ minWidth: 0 }}>
           <Box sx={{ alignSelf: 'center' }}>{avatarField}</Box>
           <Stack spacing={1.5} useFlexGap sx={{ minWidth: 0 }}>

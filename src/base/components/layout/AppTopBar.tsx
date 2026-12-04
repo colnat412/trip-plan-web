@@ -13,6 +13,8 @@ import AppDesktopNavigation from './AppDesktopNavigation';
 import { isProfilePath } from '@/base/utils/navigation';
 import { glassSurface } from '@/base/theme/surfaces';
 import { useMobileHeader } from '@/base/providers/AppMobileHeaderProvider';
+import { PAGE_GUTTERS } from '@/base/theme/layout';
+import { DESKTOP_NAV_BREAKPOINT } from './navigation/config';
 
 interface AppTopBarProps { guest?: boolean }
 
@@ -43,8 +45,8 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
         sx={{
           width: '100%',
           minWidth: 0,
-          minHeight: workspace ? 64 : 72,
-          px: { xs: 1.5, sm: 2, md: 3, xl: 4 },
+          minHeight: 64,
+          px: PAGE_GUTTERS,
           py: 0.5,
           display: 'flex',
           alignItems: 'center',
@@ -65,8 +67,9 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
             component={Link}
             href={pathname === '/explore' ? '/' : '/overview'}
             aria-label={t('homeLink')}
-            sx={{
+            sx={(theme) => ({
               display: 'inline-flex',
+              ...(!guest && { [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'none' } }),
               minHeight: 44,
               alignItems: 'center',
               flexShrink: 0,
@@ -75,13 +78,13 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
                 outline: '2px solid',
                 outlineColor: 'primary.main',
               },
-            }}
+            })}
           >
             <AppBrand compactOnMobile showTag={false} />
           </Box>
           {!guest && !discovery && !isProfilePath(pathname) && <AppTripBar />}</>}
         </Box>
-        {!workspace && <AppDesktopNavigation />}
+        {guest && <AppDesktopNavigation />}
         {!guest && <NotificationBell buttonContainer={mobileHeader?.actionContainer} />}
         {guest ? (
           <AppButton component={Link} href="/login" intent="secondary" size="small">

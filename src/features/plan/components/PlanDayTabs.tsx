@@ -62,7 +62,7 @@ const PlanDayTabs = ({
               bgcolor: 'background.paper',
               color: 'text.primary',
               minWidth: 104,
-              flex: '1 0 104px',
+              flex: { xs: '1 0 104px', md: '0 0 auto' },
               minHeight: 44,
               scrollSnapAlign: 'start',
               '&:hover': {

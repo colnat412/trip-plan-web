@@ -43,7 +43,7 @@ const AppFloatingActionButton = ({
           px: { xs: 0, sm: docked || finance ? 0 : 2 },
           width: docked || finance ? 56 : undefined,
           gap: docked || finance ? 0 : 1,
-          boxShadow: docked ? 'none' : 3,
+          boxShadow: docked ? 'none' : 1,
           '& .MuiSvgIcon-root': { fontSize: 26, flexShrink: 0 },
         }}
       >

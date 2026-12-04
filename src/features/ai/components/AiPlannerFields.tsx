@@ -1,4 +1,6 @@
 'use client';
+import type { ReactNode } from 'react';
+import { FORM_SPACING } from '@/base/theme/layout';
 import { Box, Stack, Typography, InputAdornment } from '@mui/material';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
@@ -15,11 +17,15 @@ interface AiPlannerFieldsProps {
   days: number;
   currency: string;
   disabled?: boolean;
+  layout?: 'stacked' | 'columns';
+  tripSelector?: ReactNode;
 }
-const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled = false }: AiPlannerFieldsProps) => {
+const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled = false, layout = 'stacked', tripSelector }: AiPlannerFieldsProps) => {
   const t = useTranslations('aiPlanner');
   if (form.pending) return <AiPlannerStatus destination={destination} days={days} />;
-  return <Stack spacing={2.5}>
+  return <Stack direction={{ xs: 'column', lg: layout === 'columns' ? 'row' : 'column' }} spacing={FORM_SPACING} useFlexGap sx={{ minWidth: 0, alignItems: 'stretch' }}>
+    <Stack spacing={FORM_SPACING} sx={{ flex: '1 1 0', minWidth: 0 }}>
+    {tripSelector}
     <Stack spacing={1}>
       <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: 'flex-start' }}>
         <AppTextField
@@ -58,6 +64,8 @@ const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled =
     <AppNumberInput emphasis="primary" placeholder="0" label={t('budgetLabel')} value={form.values.budget} currencySuffix={currency} disabled={disabled}
       onValueChange={budget => form.update({ budget })} error={form.errors.budget && form.attempted}
       helperText={form.errors.budget && form.attempted ? t('invalidBudget') : t('budgetHelp')} fullWidth />
+    </Stack>
+    <Stack spacing={FORM_SPACING} sx={{ flex: '1 1 0', minWidth: 0 }}>
     <Stack spacing={1}>
       <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{t('styleLabel')}</Typography>
       <Box role="group" aria-label={t('styleLabel')} sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -73,6 +81,7 @@ const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled =
       <Typography sx={{ fontSize: 13, color: 'error.main' }}>{t('generationError')}</Typography>
       <AppButton component={AppLink} href={`/plan?tripId=${encodeURIComponent(String(tripId))}`} intent="text" size="small" sx={{ alignSelf: 'flex-start' }}>{t('viewPlanBtn')}</AppButton>
     </Stack>}
+    </Stack>
   </Stack>;
 };
 export default AiPlannerFields;

@@ -14,9 +14,6 @@ import type { Trip } from '../../types';
 import TripWeatherText from './TripWeatherText';
 import TripCover from './TripCover';
 
-// Only the decorative seam is masked; text and member controls remain untouched.
-const TICKET_EDGE_MASK = 'radial-gradient(circle 10px at left center, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at right center, transparent 98%, #000) right / 51% 100% no-repeat';
-
 interface ActiveTripBannerProps {
   trip: Trip;
   compact?: boolean;
@@ -54,12 +51,6 @@ const ActiveTripBanner = ({
           onClick={() => openMembers(false)}
         />
       } />
-      <Box aria-hidden="true" sx={{
-        height: 24, display: 'flex', alignItems: 'center', px: compact ? 2 : 3,
-        bgcolor: 'background.paper', mask: TICKET_EDGE_MASK, WebkitMask: TICKET_EDGE_MASK,
-        '&::before': { content: '""', width: '100%', borderTop: '1px dashed', borderColor: 'divider' },
-        '@media (forced-colors: active)': { mask: 'none', WebkitMask: 'none' },
-      }} />
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         useFlexGap
@@ -69,7 +60,7 @@ const ActiveTripBanner = ({
           flexWrap: 'wrap',
           px: compact ? { xs: 2, sm: 2.5 } : { xs: 2.5, sm: 3 },
           pb: compact ? { xs: 2, sm: 2.5 } : { xs: 2.5, sm: 3 },
-          pt: 0.5,
+          pt: compact ? 1.5 : 2,
           bgcolor: 'background.paper', color: 'text.primary',
           rowGap: '8px',
           columnGap: '16px',

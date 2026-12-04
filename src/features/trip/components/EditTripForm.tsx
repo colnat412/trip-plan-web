@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
 import { type FormEvent, useEffect, useState } from 'react';
@@ -143,7 +144,7 @@ const EditTripForm = ({
         component="form"
         noValidate
         onSubmit={handleSubmit}
-        sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}
+        sx={{ display: 'flex', flexDirection: 'column', gap: FORM_SPACING }}
       >
         <Box
           component="fieldset"
@@ -155,7 +156,7 @@ const EditTripForm = ({
             minWidth: 0,
             display: 'flex',
             flexDirection: 'column',
-            gap: 2.5,
+            gap: FORM_SPACING,
           }}
         >
           <AppImageUploader

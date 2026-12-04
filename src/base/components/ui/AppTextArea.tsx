@@ -8,7 +8,7 @@ export interface AppTextAreaProps extends AppTextFieldProps {
 }
 
 const AppTextArea = ({
-  minRows = 4,
+  minRows = 3,
   maxRows = 8,
   ...textAreaProps
 }: AppTextAreaProps) => {

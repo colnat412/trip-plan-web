@@ -8,7 +8,7 @@ interface GlassSurfaceOptions {
   blur?: number;
 }
 
-/** Liquid glass with denser content cards and an opaque accessibility fallback. */
+/** Solid content cards; light glass is reserved for navigation and overlays. */
 export const glassSurface = (theme: Theme, kind: SurfaceKind = 'card', options: GlassSurfaceOptions = {}): CSSObject => {
   const palette = theme.vars?.palette ?? theme.palette;
   const floating = kind !== 'card';
@@ -16,6 +16,14 @@ export const glassSurface = (theme: Theme, kind: SurfaceKind = 'card', options: 
   const blur = options.blur ?? (floating ? 24 : 16);
   const backgroundColor = options.backgroundColor ?? palette.background.paper;
   const highlight = `color-mix(in srgb, ${palette.common.white} 20%, transparent)`;
+
+  if (!floating) return {
+    backgroundColor,
+    backgroundImage: 'none',
+    border: `1px solid ${palette.divider}`,
+    boxShadow: 'none',
+    '@media (forced-colors: active)': { borderColor: 'CanvasText' },
+  };
 
   return {
     backgroundColor,

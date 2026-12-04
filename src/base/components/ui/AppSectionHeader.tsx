@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
+import { SECTION_TITLE_SIZE } from '@/base/theme/layout';
 
 export interface AppSectionHeaderProps {
   title: ReactNode;
@@ -25,7 +26,7 @@ const AppSectionHeader = ({
       {
         display: 'flex',
         flexDirection: 'column',
-        gap: 1,
+        gap: 0.5,
         minWidth: 0,
         width: '100%',
       },
@@ -45,7 +46,7 @@ const AppSectionHeader = ({
         },
         justifyContent: 'space-between',
         flexWrap: 'wrap',
-        gap: 1.5,
+        gap: 1,
         minWidth: 0,
       }}
     >
@@ -65,7 +66,7 @@ const AppSectionHeader = ({
           component="h2"
           sx={{
             fontFamily: 'var(--font-display)',
-            fontSize: { xs: '16px', sm: '17px' },
+            fontSize: SECTION_TITLE_SIZE,
             fontWeight: 600,
             minWidth: 0,
             overflowWrap: 'anywhere',

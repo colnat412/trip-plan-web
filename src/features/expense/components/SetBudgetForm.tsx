@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
 import React, { useMemo, useState } from 'react';
@@ -150,7 +151,7 @@ const SetBudgetForm = ({
       id={formId}
       onSubmit={handleSubmit}
       noValidate
-      sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, flexShrink: 0 }}
+      sx={{ display: 'flex', flexDirection: 'column', gap: FORM_SPACING, flexShrink: 0 }}
     >
       <Stack spacing={1} sx={{ minWidth: 0 }}>
         <AppNumberInput

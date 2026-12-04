@@ -65,14 +65,14 @@ const MyBalanceCard = ({
   return (
     <AppCard
       sx={{
-        p: 3,
+        p: 2,
         borderRadius: 'var(--app-radius-card)',
         border: '1px solid',
         borderColor: 'divider',
         bgcolor: 'background.paper',
       }}
     >
-      <Stack spacing={2.5}>
+      <Stack spacing={1.5}>
         <Box
           sx={{
             display: 'flex',
@@ -91,8 +91,6 @@ const MyBalanceCard = ({
                 sx={{
                   fontSize: '13px',
                   fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.5px',
                   color: 'text.secondary',
                 }}
               >
@@ -111,7 +109,7 @@ const MyBalanceCard = ({
             >
               <AppMetricValue
                 tone={isOwed ? 'success' : isOwes ? 'error' : 'primary'}
-                sx={{ fontSize: { xs: '28px', sm: '36px' } }}
+                sx={{ fontSize: { xs: '26px', sm: '30px' } }}
               >
                 {formatCurrency(Math.abs(myBalance), currency)}
               </AppMetricValue>

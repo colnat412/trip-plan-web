@@ -185,8 +185,8 @@ const AppSelectControl = ({
           },
         }}
         sx={[(theme) => ({
-          height: 38,
-          minHeight: '38px !important',
+          height: 44,
+          minHeight: 44,
           borderRadius: 'var(--app-radius-control)',
           bgcolor: isFiltered ? 'action.selected' : 'background.paper',
           border: '1px solid',

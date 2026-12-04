@@ -85,9 +85,9 @@ const TripBudgetCard = ({
       <Stack
         component="section"
         aria-label={t('tripBudget')}
-        spacing={2}
+        spacing={1.5}
         useFlexGap
-        sx={{ width: '100%', minWidth: 0 }}
+        sx={{ width: '100%', minWidth: 0, flex: 1, p: { xs: 1.5, sm: 2 }, bgcolor: 'background.paper', borderRadius: 'var(--app-radius-panel)', justifyContent: 'space-between' }}
       >
         {header}
         {isLoading || (isStale && !error) ? (
@@ -151,7 +151,6 @@ const TripBudgetCard = ({
                       fontSize: '12px',
                       color: 'text.secondary',
                       overflowWrap: 'anywhere',
-                      flex: 1,
                     }}
                   >
                     {label}
@@ -179,6 +178,15 @@ const TripBudgetCard = ({
               );
             })}
           </Box>
+        )}
+        {hasBudget && summary && !isLoading && !isStale && !error && (
+          <Stack spacing={1}>
+            <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
+              {tMetrics('percentOfBudget', { percent: summary.percentageUsed.toFixed(1) })}
+            </Typography>
+            <AppLinearProgress aria-label={t('spent')} value={summary.percentageUsed}
+              height={6} barColor={isOver ? 'error.main' : 'primary.main'} />
+          </Stack>
         )}
       </Stack>
     );
@@ -235,7 +243,7 @@ const TripBudgetCard = ({
             />
             <Stack
               direction="row"
-              spacing={2}
+              spacing={1.5}
               sx={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}
             >
               <Typography sx={{ fontSize: '13px', color: 'text.secondary' }}>

@@ -21,8 +21,8 @@ const AppTextField = ({
           '& .MuiOutlinedInput-root.MuiInputBase-root': {
             borderRadius: 'var(--app-radius-control)',
             bgcolor: 'background.paper',
-            height: 38,
-            minHeight: '38px !important',
+            height: 44,
+            minHeight: 44,
             fontSize: { xs: '16px', sm: '13px' },
             '&.MuiInputBase-adornedStart': {
               paddingLeft: '14px',
@@ -44,7 +44,7 @@ const AppTextField = ({
                 '& legend': { display: 'none' },
               }),
             },
-            '&:hover fieldset': {
+            '&:not(.Mui-error):not(.Mui-disabled):hover fieldset': {
               borderColor: 'primary.main',
             },
             '&.Mui-focused fieldset': {
@@ -66,10 +66,7 @@ const AppTextField = ({
       fullWidth={fullWidth}
       size={size}
       variant={variant}
-      sx={{
-        ...searchSx,
-        ...sx,
-      }}
+      sx={[searchSx ?? {}, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
     />
   );
 };

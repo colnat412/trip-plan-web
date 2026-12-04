@@ -180,10 +180,7 @@ const NotificationInbox = ({
         title={t('title')}
         titleAlign="left"
         mobilePresentation="screen"
-        contentScroll="children"
         paperSx={{
-          // Child-owned scrolling needs a definite desktop height; mobile uses the full screen.
-          height: { sm: 'min(640px, var(--app-dialog-max-height))' },
           '& .MuiDialogTitle-root h2': { fontSize: 15 },
         }}
         headerActions={
@@ -229,7 +226,6 @@ const NotificationInbox = ({
               flexDirection: 'column',
               flex: 1,
               minHeight: 0,
-              overflowY: 'auto',
               gap: 1.5,
             }}
           >

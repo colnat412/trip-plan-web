@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { contentColumn } from '@/base/theme/content-layout';
+import { PAGE_GUTTERS, PAGE_SPACING } from '@/base/theme/layout';
 import { Box, type SxProps, type Theme } from '@mui/material';
 
 export interface AppPageContainerProps {
@@ -15,7 +16,7 @@ export interface AppPageContainerProps {
 const AppPageContainer = ({
   children,
   sx,
-  spacing = 3,
+  spacing,
   floatingAction,
   embedded = false,
 }: AppPageContainerProps) => {
@@ -26,15 +27,15 @@ const AppPageContainer = ({
         width: '100%',
         // The shell/section owns the canvas; nested containers stay transparent.
         bgcolor: 'transparent',
-        p: { xs: 2, md: 3, xl: 4 },
+        p: PAGE_GUTTERS,
         pb: (theme) => ({
-          xs: `calc(${theme.spacing(2)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
-          md: `calc(${theme.spacing(3)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
-          xl: `calc(${theme.spacing(4)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
+          xs: `calc(${theme.spacing(PAGE_GUTTERS.xs)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
+          sm: `calc(${theme.spacing(PAGE_GUTTERS.sm)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
+          lg: `calc(${theme.spacing(PAGE_GUTTERS.lg)} + var(--app-bottom-navigation-space, 0px) + var(--app-floating-action-space, 0px)${floatingAction ? ' + 72px' : ''})`,
         }),
         display: 'flex',
         flexDirection: 'column',
-        gap: { xs: 2.5, sm: spacing },
+        gap: spacing === undefined ? PAGE_SPACING : { xs: Math.min(spacing, PAGE_SPACING.xs), sm: spacing },
         '&:has(> [data-page-error]:only-child)': {
           justifyContent: 'center',
           alignItems: 'center',

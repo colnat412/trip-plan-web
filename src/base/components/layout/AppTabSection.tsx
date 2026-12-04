@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { contentColumn } from '@/base/theme/content-layout';
 import { keyframes } from '@mui/material/styles';
-import { Box } from '@mui/material';
+import { Box, type SxProps, type Theme } from '@mui/material';
 import AppPageContainer from './AppPageContainer';
 import AppPageLoadingProvider from '@/base/providers/AppPageLoadingProvider';
 import { getTabIndex, isSameTabSection } from '@/base/utils/tab-section';
@@ -18,9 +18,10 @@ interface AppTabSectionProps {
   navigation: ReactNode;
   children: ReactNode;
   contained?: boolean;
+  navigationSx?: SxProps<Theme>;
 }
 
-export default function AppTabSection({ navigation, children, contained = false }: AppTabSectionProps) {
+export default function AppTabSection({ navigation, children, contained = false, navigationSx }: AppTabSectionProps) {
   const pathname = usePathname();
   const [visit, setVisit] = useState({ pathname, direction: 0 });
   if (visit.pathname !== pathname) {
@@ -30,10 +31,10 @@ export default function AppTabSection({ navigation, children, contained = false 
   }
   return (
     <AppPageContainer sx={{ flex: contained ? '1 1 0' : 1, minHeight: 0, ...(contained && { overflow: 'hidden' }) }}>
-      <Box data-tab-navigation sx={{
+      <Box data-tab-navigation sx={[{
         position: 'sticky', top: 0, zIndex: 2, flexShrink: 0,
         bgcolor: 'transparent',
-      }}>
+      }, ...(Array.isArray(navigationSx) ? navigationSx : navigationSx ? [navigationSx] : [])]}>
         {navigation}
       </Box>
       <AppNavigationContent contained={contained} scope="section">

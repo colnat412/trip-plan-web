@@ -109,7 +109,7 @@ const TemplateLibrary = ({ initialData, compact = false, savedOnly = false, embe
               flex: compact ? { xs: '0 0 152px', sm: '0 0 192px' } : {
                 xs: '0 0 calc((100% - 12px) / 2)', sm: '0 0 calc((100% - 16px) / 2)',
                 lg: embedded ? '0 0 calc((100% - 16px) / 2)' : '0 0 calc((100% - 32px) / 3)',
-                xl: embedded ? '0 0 calc((100% - 16px) / 2)' : '0 0 calc((100% - 48px) / 4)',
+                xl: '0 0 calc((100% - 48px) / 4)',
               },
               scrollSnapAlign: compact ? 'start' : undefined,
               minWidth: 0,

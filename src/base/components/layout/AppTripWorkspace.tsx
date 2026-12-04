@@ -9,6 +9,8 @@ import AppRouteTabs from '../ui/AppRouteTabs';
 import AppTabSection from './AppTabSection';
 import { Box } from '@mui/material';
 import AppTripWorkspaceHeader from './AppTripWorkspaceHeader';
+import { DESKTOP_NAV_BREAKPOINT } from './navigation/config';
+import { TRIP_WORKSPACE_ITEMS } from './navigation/trip-workspace';
 
 interface AppTripWorkspaceProps { children: ReactNode }
 
@@ -22,12 +24,13 @@ const AppTripWorkspace = ({ children }: AppTripWorkspaceProps) => {
   const tripId = requestedTrip ?? (activeTrip ? String(activeTrip.id) : null);
   const workspaceError = error ?? (requestedTrip === String(selectedTripId) ? selectedTripError : null);
   const waiting = requestedTrip && String(activeTrip?.id) !== requestedTrip;
-  return <AppTabSection contained={pathname === '/notes' || pathname === '/plan'} navigation={<>
+  return <AppTabSection contained={pathname === '/notes' || pathname === '/plan'}
+    navigationSx={theme => ({ [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'none' } })} navigation={<>
     <Box sx={{ display: { xs: 'flex', sm: 'none' }, flexDirection: 'column', pb: 1.5 }}>
       <AppTripWorkspaceHeader selectable />
     </Box>
     <AppRouteTabs pill active={pathname} label={t('navigation')}
-      items={([['/plan', 'plan'], ['/expenses', 'expenses'], ['/settlement', 'settlement'], ['/notes', 'notes']] as const).map(([href, label]) => ({ id: href, href: tripId ? `${href}?tripId=${encodeURIComponent(tripId)}` : href, label: t(label) }))} />
+      items={TRIP_WORKSPACE_ITEMS.map(({ href, labelKey }) => ({ id: href, href: tripId ? `${href}?tripId=${encodeURIComponent(tripId)}` : href, label: t(labelKey) }))} />
   </>}>
     {waiting ? workspaceError ? <AppErrorState status={workspaceError.status} onRetry={() => refetchTrips()} /> : <AppLoadingState /> : children}
   </AppTabSection>;

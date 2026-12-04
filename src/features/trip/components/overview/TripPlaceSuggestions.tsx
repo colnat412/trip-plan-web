@@ -108,8 +108,9 @@ const TripPlaceSuggestions = ({
               tabIndex={0}
               sx={{
                 display: 'flex',
+                flexWrap: { xs: 'nowrap', lg: 'wrap' },
                 gap: { xs: 1.5, sm: 2 },
-                overflowX: 'auto',
+                overflowX: { xs: 'auto', lg: 'hidden' },
                 scrollSnapType: 'x proximity',
                 p: 0.5,
                 scrollPaddingInline: '4px',
@@ -132,8 +133,8 @@ const TripPlaceSuggestions = ({
                     component="article"
                     spacing={0.75}
                     sx={{
-                      flex: { xs: '0 0 152px', sm: '0 0 192px' },
-                      maxWidth: '75%',
+                      flex: { xs: '0 0 152px', sm: '0 0 192px', lg: '0 0 calc((100% - 48px) / 4)', xl: '0 0 calc((100% - 80px) / 6)' },
+                      maxWidth: { xs: '75%', lg: 'none' },
                       minWidth: 0,
                       scrollSnapAlign: 'start',
                     }}
@@ -143,7 +144,7 @@ const TripPlaceSuggestions = ({
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'flex-end',
-                        aspectRatio: '4 / 3',
+                        aspectRatio: { xs: '4 / 3', lg: '8 / 5' },
                         p: 0.5,
                         boxSizing: 'border-box',
                         overflow: 'hidden',

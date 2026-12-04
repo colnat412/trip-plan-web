@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
 import React, { useMemo, useRef, useState } from 'react';
@@ -158,7 +159,7 @@ const AddActivityForm = ({
   return (
     <Box id={formId} component="form" onSubmit={handleSubmit} sx={{ width: '100%',
       ...(discovering && { display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0 }) }}>
-      <Stack spacing={2.5} sx={discovering ? { flex: '1 1 0', minHeight: 0 } : undefined}>
+      <Stack spacing={FORM_SPACING} sx={discovering ? { flex: '1 1 0', minHeight: 0 } : undefined}>
         {discovering ? <ActivityDiscovery destination={destination} category={discoveryCategory} disabled={busy}
           onCategoryChange={setCategory}
           onChoose={(place) => { setTitle(place.mainText); setLocation(place.description || place.mainText); setCategory(discoveryCategory); setTitleError(''); setDiscovering(false); }} /> : <>
@@ -194,7 +195,7 @@ const AddActivityForm = ({
 
         <Accordion expanded={detailsExpanded} onChange={(_, expanded) => setDetailsExpanded(expanded)} disableGutters elevation={0} sx={{ bgcolor: 'transparent', '&:before': { display: 'none' } }}>
           <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>{j('optional')}</AccordionSummary>
-          <AccordionDetails sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+          <AccordionDetails sx={{ display: 'flex', flexDirection: 'column', gap: FORM_SPACING }}>
             <Box
               sx={{
                 display: 'flex',

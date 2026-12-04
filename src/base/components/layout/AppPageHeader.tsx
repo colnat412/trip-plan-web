@@ -9,6 +9,7 @@ import {
   type Theme,
 } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
 
 export interface AppPageHeaderProps {
   title: React.ReactNode;
@@ -39,7 +40,7 @@ const AppPageHeader = ({
         flexDirection: { xs: 'column', md: 'row' },
         justifyContent: 'space-between',
         alignItems: { xs: 'flex-start', md: 'center' },
-        gap: 2,
+        gap: 1.5,
         flexWrap: 'wrap',
         minWidth: 0,
         ...sx,
@@ -83,7 +84,8 @@ const AppPageHeader = ({
                   display: 'inline-flex',
                   alignItems: 'center',
                   color: 'primary.main',
-                  fontSize: '24px',
+                  fontSize: '22px',
+                  '& .MuiSvgIcon-root': { fontSize: 'inherit' },
                 }}
               >
                 {icon}
@@ -95,10 +97,11 @@ const AppPageHeader = ({
                 component="h1"
                 sx={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: { xs: '22px', sm: '24px' },
+                  fontSize: PAGE_TITLE_SIZE,
                   fontWeight: 600,
                   color: 'text.primary',
-                  letterSpacing: '-0.5px',
+                  lineHeight: 1.4,
+                  letterSpacing: '-0.25px',
                   minWidth: 0,
                   overflowWrap: 'anywhere',
                 }}
@@ -156,7 +159,7 @@ const AppPageHeader = ({
             <Typography
               sx={{
                 color: 'text.secondary',
-                fontSize: '14px',
+                fontSize: '13px',
                 overflowWrap: 'anywhere',
               }}
             >

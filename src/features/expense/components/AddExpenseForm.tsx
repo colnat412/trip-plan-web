@@ -1,5 +1,6 @@
 'use client';
 
+import { FORM_SPACING } from '@/base/theme/layout';
 import { useUserContext } from '@/features/user/context/UserContext';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
@@ -164,9 +165,9 @@ const AddExpenseForm = ({
     >
 
 
-      <Stack component="fieldset" disabled={isLoading} spacing={3}
+      <Stack component="fieldset" disabled={isLoading} spacing={FORM_SPACING}
         sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}>
-        <Stack component="section" aria-label={tForm('detailsSection')} spacing={2.5}>
+        <Stack component="section" aria-label={tForm('detailsSection')} spacing={FORM_SPACING}>
           <Box data-expense-amount sx={{ minWidth: 0 }}>
             <AppNumberInput
               emphasis="primary"
@@ -199,7 +200,7 @@ const AddExpenseForm = ({
             helperText={errors.title}
           />
 
-          <Stack spacing={2.5}>
+          <Stack spacing={FORM_SPACING}>
             <ExpenseCategoryPicker value={category} onChange={setCategory} disabled={isLoading} />
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <AppDatePicker
@@ -277,7 +278,7 @@ const AddExpenseForm = ({
           )}
         </Stack>
 
-        <Stack component="section" aria-label={tForm('extrasSection')} spacing={2.5}
+        <Stack component="section" aria-label={tForm('extrasSection')} spacing={FORM_SPACING}
           sx={{ minWidth: 0 }}>
           <AppTextField
             disabled={isLoading}

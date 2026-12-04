@@ -16,6 +16,7 @@ export function dialogPaperLayout({ fullScreen, fullWidth, maxWidth = 'sm' }: Pi
   }
   return {
     margin: 'var(--app-dialog-inset)',
+    height: 'auto',
     ...(fullWidth && { width: 'calc(100% - 2 * var(--app-dialog-inset))' }),
     maxWidth: maxWidth === false ? 'calc(100% - 2 * var(--app-dialog-inset))' : dialogWidths[maxWidth],
     maxHeight: 'var(--app-dialog-max-height)',

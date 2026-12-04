@@ -44,7 +44,7 @@ const AppEmptyState = ({
           minHeight: 0,
           ...(!compact && { flex: '1 0 auto' }),
           width: '100%',
-          py: compact ? 0 : 4,
+          py: compact ? 0 : 3,
           px: compact ? 0 : 2,
           overflowWrap: 'anywhere',
         },
@@ -61,7 +61,7 @@ const AppEmptyState = ({
             '& .MuiSvgIcon-root': { fontSize: compact ? 24 : 32 } }}>
             {icon}
           </Box>
-        ) : <AppMascot mood="empty_data" size={compact ? 64 : 104} />)}
+        ) : <AppMascot mood="empty_data" size={compact ? 48 : 88} />)}
         <Stack
           spacing={0.5}
           sx={{

@@ -151,8 +151,6 @@ const ActivityLogDialog = ({
       ) : (
         <Box
           sx={{
-            maxHeight: '60vh',
-            overflowY: 'auto',
             display: 'flex',
             flexDirection: 'column',
             gap: 1.5,
