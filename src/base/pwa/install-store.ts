@@ -55,10 +55,12 @@ export const listenForInstall = () => {
     const installed = installedInSession || displayMode.matches ||
       fullscreenMode.matches || iosNavigator.standalone === true;
     if (installed) deferredPrompt = null;
+    // iOS opens manual Safari instructions, which do not require a secure context.
+    // Native browser installation prompts still require HTTPS below.
     const status: InstallStatus = installed ? 'installed'
+      : isIOS ? 'ios'
       : !window.isSecureContext ? 'unavailable'
       : deferredPrompt ? 'prompt'
-      : isIOS ? 'ios'
       : 'unavailable';
     publish({ ...state, status });
   };

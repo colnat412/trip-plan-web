@@ -162,6 +162,9 @@
   },
   "pwa": {
     "guide": {
+      "step": "Step {current} / {total}",
+      "back": "Back",
+      "next": "Next",
       "safari": {
         "copy": "Copy",
         "bookmark": "Add Bookmark",
@@ -172,22 +175,22 @@
       },
       "share": {
         "title": "Open Safari and tap Share",
-        "alt": "Illustrated Safari toolbar highlighting the square with an upward arrow.",
+        "alt": "Safari screenshot showing Vi Vu and the Share button, a square with an upward arrow, at the center of the bottom toolbar.",
         "hint": "If browsing inside another app, open this page in Safari. If Share is hidden, tap More (…)."
       },
       "home": {
         "title": "Choose Add to Home Screen",
         "action": "Add to Home Screen",
-        "alt": "Illustrated Share menu highlighting Add to Home Screen and its plus icon.",
+        "alt": "Safari Share menu screenshot showing Add to Home Screen with its plus icon.",
         "hint": "Scroll down the list. If the option is missing, look under Edit Actions."
       },
       "confirm": {
         "title": "Confirm adding Vi Vu",
         "action": "Add",
-        "alt": "Illustrated confirmation screen with the Vi Vu icon and Add highlighted at the top right.",
+        "alt": "Screenshot of the Vi Vu confirmation screen with Add at the top right.",
         "hint": "Keep the name Vi Vu, enable Open as Web App if available, then tap Add. Launch the app from its Home Screen icon."
       },
-      "note": "Recreated Safari iOS 18 light-mode interface, not screenshots. Button positions and labels may differ on your device."
+      "note": "Safari screenshots use Vietnamese. Button positions and labels may differ depending on your iOS version and device language."
     },
     "install": "Install app",
     "iosTitle": "Install Vi Vu",

@@ -162,6 +162,9 @@
   },
   "pwa": {
     "guide": {
+      "step": "Bước {current} / {total}",
+      "back": "Trước",
+      "next": "Tiếp",
       "safari": {
         "copy": "Sao chép",
         "bookmark": "Thêm dấu trang",
@@ -172,22 +175,22 @@
       },
       "share": {
         "title": "Mở Safari và bấm Chia sẻ",
-        "alt": "Minh họa thanh Safari, khoanh nút hình vuông có mũi tên hướng lên.",
+        "alt": "Ảnh Safari mở Vi Vu, nút Chia sẻ hình vuông có mũi tên hướng lên ở giữa thanh công cụ phía dưới.",
         "hint": "Nếu đang mở từ Zalo/Facebook, hãy mở trang bằng Safari. Nếu chưa thấy Chia sẻ, bấm nút ba chấm (…)."
       },
       "home": {
         "title": "Chọn Thêm vào Màn hình chính",
         "action": "Thêm vào Màn hình chính",
-        "alt": "Minh họa menu Chia sẻ, khoanh dòng Thêm vào Màn hình chính có biểu tượng dấu cộng.",
+        "alt": "Ảnh menu Chia sẻ của Safari với dòng Thêm vào Màn hình chính có biểu tượng dấu cộng.",
         "hint": "Cuộn xuống danh sách. Nếu thiếu mục này, tìm trong Sửa tác vụ."
       },
       "confirm": {
         "title": "Xác nhận thêm Vi Vu",
         "action": "Thêm",
-        "alt": "Minh họa màn hình xác nhận với logo Vi Vu và nút Thêm được khoanh ở góc trên phải.",
+        "alt": "Ảnh màn hình xác nhận thêm Vi Vu với nút Thêm ở góc trên bên phải.",
         "hint": "Giữ tên Vi Vu, bật Mở dưới dạng ứng dụng web nếu có, rồi bấm Thêm. Mở app từ biểu tượng trên màn hình chính."
       },
-      "note": "Hình dựng theo Safari iOS 18 (giao diện sáng), không phải ảnh chụp màn hình. Vị trí và tên nút có thể khác trên máy của bạn."
+      "note": "Ảnh chụp Safari với giao diện tiếng Việt. Vị trí và tên nút có thể khác tùy phiên bản iOS và ngôn ngữ trên máy của bạn."
     },
     "install": "Cài ứng dụng",
     "iosTitle": "Cài Vi Vu",

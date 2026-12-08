@@ -26,7 +26,6 @@ import useLogin from '@/features/auth/hooks/useLogin';
 
 import GoogleAuthButton from './GoogleAuthButton';
 import AuthLayout from './AuthLayout';
-import LoginBrandPanel from './LoginBrandPanel';
 import { useTranslations } from 'next-intl';
 
 interface LoginFormErrors {
@@ -107,7 +106,7 @@ const Login = () => {
   };
 
   return (
-    <AuthLayout desktopBrandPanel={<LoginBrandPanel />}>
+    <AuthLayout desktopFormWidth={440} desktopCard>
       <AppToast
         open={Boolean(loginMutation.error)}
         severity="error"

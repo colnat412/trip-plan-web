@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
-import { Box, ButtonBase, IconButton, Tooltip } from '@mui/material';
+import { Box, ButtonBase, IconButton, Stack, Tooltip } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
 import { AppButton, AppDialog, AppToast, AppLoadingIndicator } from '@/base/components/ui';
@@ -15,17 +15,23 @@ import {
 } from '@/base/pwa/install-store';
 
 import AppPreferenceRow from '../preferences/AppPreferenceRow';
-import IOSInstallGuide from './IOSInstallGuide';
+import IOSInstallGuide, { IOS_INSTALL_STEPS } from './IOSInstallGuide';
 
 interface AppInstallButtonProps {
   menuItem?: boolean;
   divider?: boolean;
   compact?: boolean;
+  showLabel?: boolean;
 }
 
-const AppInstallButton = ({ menuItem = false, divider = false, compact = false }: AppInstallButtonProps) => {
+const AppInstallButton = ({ menuItem = false, divider = false, compact = false, showLabel = false }: AppInstallButtonProps) => {
   const t = useTranslations('pwa');
   const [guideOpen, setGuideOpen] = useState(false);
+  const [guideStep, setGuideStep] = useState(0);
+  const openGuide = () => {
+    setGuideStep(0);
+    setGuideOpen(true);
+  };
   const { status, isInstalling, hasError } = useSyncExternalStore(
     subscribeToInstall,
     getInstallState,
@@ -48,7 +54,7 @@ const AppInstallButton = ({ menuItem = false, divider = false, compact = false }
               aria-haspopup={opensGuide ? 'dialog' : undefined}
               aria-expanded={opensGuide ? guideOpen : undefined}
               onClick={() => {
-                if (opensGuide) setGuideOpen(true);
+                if (opensGuide) openGuide();
                 else void requestInstallation();
               }}
               sx={{
@@ -68,6 +74,27 @@ const AppInstallButton = ({ menuItem = false, divider = false, compact = false }
               </AppPreferenceRow>
             </ButtonBase>
           </Box>
+        ) : showLabel ? (
+          <AppButton
+            intent="secondary"
+            startIcon={<DownloadRoundedIcon />}
+            loading={isInstalling}
+            disabled={isInstalling}
+            aria-label={t('install')}
+            aria-busy={isInstalling || undefined}
+            aria-haspopup={opensGuide ? 'dialog' : undefined}
+            aria-expanded={opensGuide ? guideOpen : undefined}
+            onClick={() => {
+              if (opensGuide) openGuide();
+              else void requestInstallation();
+            }}
+            sx={{
+              minHeight: 44, minWidth: 44, px: { xs: 1, sm: 2 }, whiteSpace: 'nowrap',
+              '& .MuiButton-startIcon': { m: { xs: 0, sm: '0 8px 0 0' } },
+            }}
+          >
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t('install')}</Box>
+          </AppButton>
         ) : (
           <Tooltip title={isInstalling ? '' : t('install')}>
             <IconButton
@@ -79,7 +106,7 @@ const AppInstallButton = ({ menuItem = false, divider = false, compact = false }
               aria-haspopup={opensGuide ? 'dialog' : undefined}
               aria-expanded={opensGuide ? guideOpen : undefined}
               onClick={() => {
-                if (opensGuide) setGuideOpen(true);
+                if (opensGuide) openGuide();
                 else void requestInstallation();
               }}
               sx={{
@@ -107,12 +134,20 @@ const AppInstallButton = ({ menuItem = false, divider = false, compact = false }
         icon={<DownloadRoundedIcon />}
         maxWidth="xs"
         actions={
-          <AppButton onClick={() => setGuideOpen(false)}>
-            {t('understood')}
-          </AppButton>
+          <Stack direction="row" spacing={1} sx={{ width: '100%' }}>
+            <AppButton intent="secondary" disabled={guideStep === 0} onClick={() => setGuideStep((step) => Math.max(0, step - 1))}>
+              {t('guide.back')}
+            </AppButton>
+            <AppButton sx={{ flex: 1 }} onClick={() => {
+              if (guideStep === IOS_INSTALL_STEPS.length - 1) setGuideOpen(false);
+              else setGuideStep((step) => Math.min(IOS_INSTALL_STEPS.length - 1, step + 1));
+            }}>
+              {guideStep === IOS_INSTALL_STEPS.length - 1 ? t('understood') : t('guide.next')}
+            </AppButton>
+          </Stack>
         }
       >
-        <IOSInstallGuide />
+        <IOSInstallGuide activeStep={guideStep} />
       </AppDialog>
       <AppToast
         open={hasError}
