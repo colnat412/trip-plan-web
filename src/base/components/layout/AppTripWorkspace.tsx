@@ -30,7 +30,7 @@ const AppTripWorkspace = ({ children }: AppTripWorkspaceProps) => {
       <AppTripWorkspaceHeader selectable />
     </Box>
     <AppRouteTabs pill active={pathname} label={t('navigation')}
-      items={TRIP_WORKSPACE_ITEMS.map(({ href, labelKey }) => ({ id: href, href: tripId ? `${href}?tripId=${encodeURIComponent(tripId)}` : href, label: t(labelKey) }))} />
+      items={TRIP_WORKSPACE_ITEMS.map(({ id, href, labelKey }) => ({ id: href, href: tripId ? `${href}?tripId=${encodeURIComponent(tripId)}` : href, label: t(labelKey), guideTarget: `nav-${id}` }))} />
   </>}>
     {waiting ? workspaceError ? <AppErrorState status={workspaceError.status} onRetry={() => refetchTrips()} /> : <AppLoadingState /> : children}
   </AppTabSection>;

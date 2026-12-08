@@ -20,6 +20,7 @@ import { TripProvider } from '@/features/trip/context/TripContext';
 import { UserProvider } from '@/features/user/context/UserContext';
 import { PUBLIC_AUTH_PATHS, PUBLIC_PATHS } from '@/base/constants';
 import PolicyAcceptanceGate from '@/features/legal/components/PolicyAcceptanceGate';
+import FirstVisitGuide from '@/features/onboarding/components/FirstVisitGuide';
 import { getTabSection, isSameTabSection } from '@/base/utils/tab-section';
 import { DESKTOP_NAV_BREAKPOINT } from './navigation/config';
 import AppPageLoadingProvider from '@/base/providers/AppPageLoadingProvider';
@@ -150,7 +151,10 @@ const AppShell = ({
   return (
     <UserProvider>
       <PolicyAcceptanceGate bypass={isLibrary}>
-        {isLibrary || showNavigation ? <TripProvider><NotificationProvider>{renderFrame(true)}</NotificationProvider></TripProvider> : children}
+        {isLibrary || showNavigation ? <TripProvider><NotificationProvider>
+          {renderFrame(true)}
+          {showNavigation && <FirstVisitGuide />}
+        </NotificationProvider></TripProvider> : children}
       </PolicyAcceptanceGate>
     </UserProvider>
   );

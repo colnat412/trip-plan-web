@@ -12,6 +12,7 @@ export interface AppSegmentOption<T extends string | number> {
   ariaLabel?: string;
   href?: string;
   disabled?: boolean;
+  guideTarget?: string;
 }
 
 export interface AppSegmentedControlProps<T extends string | number> {
@@ -59,6 +60,7 @@ export default function AppSegmentedControl<T extends string | number>({
         : option.label;
       const props = {
         'data-segment': true,
+        'data-guide': option.guideTarget,
         'aria-label': option.ariaLabel,
         disabled: unavailable,
         disableRipple: true,

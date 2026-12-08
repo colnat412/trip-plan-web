@@ -1,3 +1,5 @@
+import { isPolicyConsent } from '@/features/legal/types';
+import { saveLoginPolicyConsent } from '@/base/api/server/login-policy-consent';
 import { logServerError } from '@/base/api/server/log-server-error';
 import { CORE_SERVICE_URL } from '@/base/api/server/backend';
 import { NextResponse, type NextRequest } from 'next/server';
@@ -5,6 +7,7 @@ import axios from 'axios';
 import { sessionClientHeaders } from '@/base/api/server/session-client';
 
 interface LoginRequestBody {
+  policies?: unknown;
   email?: string;
   password?: string;
   rememberMe?: boolean;
@@ -15,6 +18,9 @@ export async function POST(request: NextRequest) {
   try {
     const body = ((await request.json().catch(() => ({}))) ?? {}) as LoginRequestBody;
     const { email, password, rememberMe = false } = body;
+    if (!isPolicyConsent(body.policies)) {
+      return NextResponse.json({ status: 400, message: 'Please accept all current policies before signing in.', data: null }, { status: 400 });
+    }
 
     if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
       return NextResponse.json(
@@ -69,11 +75,14 @@ export async function POST(request: NextRequest) {
     const identityData = identityResponse.data;
     const accessToken =
       identityData?.data?.accessToken || identityData?.accessToken;
-    const user = identityData?.data?.user || identityData?.user || null;
 
     if (typeof accessToken !== 'string' || !accessToken) {
       return NextResponse.json({ status: 502, message: 'Invalid login response', data: null }, { status: 502 });
     }
+
+    const consent = await saveLoginPolicyConsent(accessToken, body.policies);
+    if (consent.error) return consent.error;
+    const user = consent.user;
 
     const response = NextResponse.json(
       {

@@ -26,6 +26,8 @@ import useLogin from '@/features/auth/hooks/useLogin';
 
 import GoogleAuthButton from './GoogleAuthButton';
 import AuthLayout from './AuthLayout';
+import AuthPolicyConsent from '@/features/legal/components/AuthPolicyConsent';
+import type { PolicyConsent } from '@/features/legal/types';
 import { useTranslations } from 'next-intl';
 
 interface LoginFormErrors {
@@ -34,6 +36,7 @@ interface LoginFormErrors {
 }
 
 const Login = () => {
+  const [policies, setPolicies] = useState<PolicyConsent | null>(null);
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
@@ -51,7 +54,7 @@ const Login = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (busy || submitting.current) return;
+    if (busy || submitting.current || !policies) return;
 
     const normalizedEmail = email.trim().toLowerCase();
     const nextErrors: LoginFormErrors = {};
@@ -85,6 +88,7 @@ const Login = () => {
         email: normalizedEmail,
         password,
         rememberMe,
+        policies,
       },
       {
         onSuccess: () => {
@@ -106,7 +110,7 @@ const Login = () => {
   };
 
   return (
-    <AuthLayout desktopFormWidth={440} desktopCard>
+    <AuthLayout desktopFormWidth={600} desktopCard showMascot={false} inlinePreferences>
       <AppToast
         open={Boolean(loginMutation.error)}
         severity="error"
@@ -263,7 +267,7 @@ const Login = () => {
           type="submit"
           fullWidth
           loading={loginMutation.isPending}
-          disabled={busy}
+          disabled={busy || !policies}
           sx={{ minHeight: 48 }}
         >
           {t('login.submit')}
@@ -276,7 +280,7 @@ const Login = () => {
         </Typography>
       </Divider>
 
-      <GoogleAuthButton text="signin_with" disabled={busy} onPendingChange={setGooglePending} />
+      <GoogleAuthButton text="signin_with" policies={policies} disabled={busy || !policies} onPendingChange={setGooglePending} />
 
       <Stack
         spacing={'4px'}
@@ -301,6 +305,7 @@ const Login = () => {
           {t('login.createAccount')}
         </Box>
       </Stack>
+      <AuthPolicyConsent value={policies} onChange={setPolicies} disabled={busy} />
     </AuthLayout>
   );
 };

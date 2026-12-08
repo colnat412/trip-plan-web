@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { IconButton, Tooltip } from '@mui/material';
-import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import { useTranslations } from 'next-intl';
 import { AppPopover } from '@/base/components/ui';
 import AppPreferences from './AppPreferences';
@@ -22,7 +22,7 @@ const AppPreferencesMenu = () => {
           onClick={(event) => setAnchorEl(event.currentTarget)}
           sx={{ width: 44, height: 44, color: 'text.primary', bgcolor: 'background.paper', border: 1, borderColor: 'divider' }}
         >
-          <TuneRoundedIcon fontSize="small" />
+          <SettingsOutlinedIcon fontSize="small" />
         </IconButton>
       </Tooltip>
       <AppPopover

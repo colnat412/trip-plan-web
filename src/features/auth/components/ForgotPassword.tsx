@@ -96,8 +96,8 @@ export default function ForgotPassword({ stage = 'EMAIL' }: ForgotPasswordProps)
     } finally { pending.current = false; setSubmitting(false); }
   };
 
-  if (!ready) return <AuthLayout showMascot={false}><AppLoadingState local /></AuthLayout>;
-  return <AuthLayout>
+  if (!ready) return <AuthLayout desktopFormWidth={600} desktopCard showMascot={false} inlinePreferences mobileShowMascot={false}><AppLoadingState local /></AuthLayout>;
+  return <AuthLayout desktopFormWidth={600} desktopCard showMascot={false} inlinePreferences>
     <Typography component="h1" sx={{ fontSize: { xs: 24, sm: 28 }, fontWeight: 600, textAlign: 'center' }}>
       {t(done ? 'successTitle' : stage === 'EMAIL' ? 'title' : stage === 'OTP' ? 'otpTitle' : 'resetTitle')}
     </Typography>

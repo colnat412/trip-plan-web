@@ -6,6 +6,7 @@ import { Box, Typography } from '@mui/material';
 import { getAuthReturnPath } from '@/base/utils/auth-return-path';
 import useGoogleLogin from '../hooks/useGoogleLogin';
 import { AppButton, AppToast } from '@/base/components/ui';
+import type { PolicyConsent } from '@/features/legal/types';
 import { GoogleIcon } from '@/base/components/icons';
 import { useTranslations } from 'next-intl';
 
@@ -47,12 +48,13 @@ declare global {
 }
 
 interface GoogleAuthButtonProps {
+  policies: PolicyConsent | null;
   text?: 'signin_with' | 'signup_with' | 'continue_with';
   disabled?: boolean;
   onPendingChange?: (pending: boolean) => void;
 }
 
-const GoogleAuthButton = ({ text = 'signin_with', disabled = false, onPendingChange }: GoogleAuthButtonProps) => {
+const GoogleAuthButton = ({ text = 'signin_with', policies, disabled = false, onPendingChange }: GoogleAuthButtonProps) => {
   const router = useRouter();
   const t = useTranslations();
   const { googleLoginMutation } = useGoogleLogin();
@@ -62,6 +64,7 @@ const GoogleAuthButton = ({ text = 'signin_with', disabled = false, onPendingCha
   );
   const tokenClientRef = useRef<TokenClient | null>(null);
   const pendingRef = useRef(false);
+  const policiesRef = useRef<PolicyConsent | null>(null);
   const [authorizing, setAuthorizing] = useState(false);
   const [oauthError, setOauthError] = useState(false);
   const releasePending = useCallback(() => {
@@ -95,9 +98,9 @@ const GoogleAuthButton = ({ text = 'signin_with', disabled = false, onPendingCha
           return;
         }
 
-        if (response.access_token) {
+        if (response.access_token && policiesRef.current) {
           googleLoginMutation.mutate(
-            { credential: response.access_token },
+            { credential: response.access_token, policies: policiesRef.current },
             {
               onSuccess: () => {
                 const returnTo = new URLSearchParams(
@@ -158,9 +161,10 @@ const GoogleAuthButton = ({ text = 'signin_with', disabled = false, onPendingCha
   }, [clientId, getOrCreateTokenClient]);
 
   const handleClick = () => {
-    if (disabled || pendingRef.current || googleLoginMutation.isPending || !scriptLoaded) return;
+    if (!policies || disabled || pendingRef.current || googleLoginMutation.isPending || !scriptLoaded) return;
     const client = getOrCreateTokenClient();
     if (client) {
+      policiesRef.current = policies;
       pendingRef.current = true;
       setAuthorizing(true);
       setOauthError(false);

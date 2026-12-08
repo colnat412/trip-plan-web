@@ -2,9 +2,9 @@ import { Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import type { PolicyId } from '../constants';
 
-interface PolicyDocumentProps { policy: PolicyId }
+interface PolicyDocumentProps { policy: PolicyId; headingComponent?: 'h2' | 'h4' }
 
-const PolicyDocument = ({ policy }: PolicyDocumentProps) => {
+const PolicyDocument = ({ policy, headingComponent = 'h2' }: PolicyDocumentProps) => {
   const t = useTranslations('legal');
   return (
     <Stack spacing={2}>
@@ -15,7 +15,7 @@ const PolicyDocument = ({ policy }: PolicyDocumentProps) => {
         (section) => (
           <Stack key={section} spacing={0.75}>
             <Typography
-              component="h2"
+              component={headingComponent}
               sx={{ fontSize: '16px', fontWeight: 700 }}
             >
               {t(`documents.${policy}.${section}.title`)}

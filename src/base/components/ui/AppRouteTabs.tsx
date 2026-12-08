@@ -7,6 +7,7 @@ interface RouteTab {
   id: string;
   href: string;
   label: string;
+  guideTarget?: string;
 }
 
 export interface AppRouteTabsProps {
@@ -20,5 +21,5 @@ export interface AppRouteTabsProps {
 
 export default function AppRouteTabs({ items, active, label, buttonSx }: AppRouteTabsProps) {
   return <AppSegmentedControl value={active} label={label} buttonSx={buttonSx} sx={{ maxWidth: { md: 640 } }}
-    options={items.map(item => ({ value: item.id, href: item.href, label: item.label }))} />;
+    options={items.map(item => ({ value: item.id, href: item.href, label: item.label, guideTarget: item.guideTarget }))} />;
 }

@@ -11,6 +11,7 @@ export interface UserProfile {
 }
 
 export interface LoginPayload {
+  policies: import('@/features/legal/types').PolicyConsent;
   email: string;
   password: string;
   rememberMe: boolean;
@@ -33,6 +34,7 @@ export interface RegisterData {
 }
 
 export interface VerifyOtpPayload {
+  policies: import('@/features/legal/types').PolicyConsent;
   email: string;
   otp: string;
 }
@@ -42,5 +44,6 @@ export interface ResendOtpPayload {
 }
 
 export interface GoogleLoginPayload {
+  policies: import('@/features/legal/types').PolicyConsent;
   credential: string;
 }

@@ -44,7 +44,7 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
           const active = isAppNavigationActive(pathname, item);
           return <Tooltip key={item.id} title={t(`mobile.${item.id}`)}><ButtonBase component={Link} href={item.href}
             onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
-            aria-label={t(`mobile.${item.id}`)} aria-current={active ? 'page' : undefined}
+            data-guide={`nav-${item.id}`} aria-label={t(`mobile.${item.id}`)} aria-current={active ? 'page' : undefined}
             sx={(theme) => ({ flex: active ? '2.2 1 104px' : '1 0 44px', minWidth: active ? 0 : 44, minHeight: 44,
               flexDirection: 'row', gap: active ? 0.5 : 0, px: active ? 0.5 : 0,
               borderRadius: SEGMENTED_RADIUS, cornerShape: 'round',

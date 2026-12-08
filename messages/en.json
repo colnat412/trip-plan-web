@@ -1395,7 +1395,36 @@
     "confirm": "Confirm",
     "cancel": "Cancel"
   },
+  "onboarding": {
+    "spotlight": {
+      "create": "This button creates a trip. After the guide, tap + to enter a destination and dates and invite friends.",
+      "createFallback": "This is Trips. After the guide, open it to create a trip with your destination and dates.",
+      "tripsTitle": "Your trips",
+      "trips": "Find your trips here. Choose one to open its itinerary, track expenses and review settlement. When you first open a trip, Vi Vu will point out each tab.",
+      "templatesTitle": "Explore itineraries",
+      "templates": "Open this section to explore shared itineraries and suggested places. Preview them and choose an itinerary for your trip.",
+      "profileTitle": "Account and settings",
+      "profile": "This is your account page. Update your profile, change the language and appearance, and find the app installation option."
+    },
+    "title": "Get to know Vi Vu",
+    "skip": "Skip",
+    "continue": "Continue",
+    "start": "Get started",
+    "progress": "Step {current}/{total}",
+    "steps": {
+      "trip": { "title": "Create a trip", "body": "Go to Trips, create a trip and enter your destination and dates. You can invite friends to join." },
+      "plan": { "title": "Plan your itinerary", "body": "In Itinerary, add activities for each day. Use the map to check locations and arrange your stops." },
+      "expenses": { "title": "Track expenses", "body": "In Expenses, add a cost, choose who paid and who shares it. Review the details before saving." },
+      "settlement": { "title": "Review settlement", "body": "Open Settlement to see who owes whom and how much. Vi Vu records and calculates amounts; you make the transfers yourself." }
+    }
+  },
   "legal": {
+    "readerTitle": "Terms and policies",
+    "readerIntro": "Please read our terms and policies before continuing with Vi Vu.",
+    "readerUpdated": "Updated: {date}",
+    "readerAccept": "Accept",
+    "readerDecline": "Decline",
+    "consentLabel": "I agree to the <policies>Terms of Use, Content Policy and Privacy Policy</policies>.",
     "acceptAll": "I agree to the Terms of Use, Content Policy and Privacy Policy.",
     "scrollToAccept": "Scroll to the end to agree.",
     "title": "Before your journey begins",

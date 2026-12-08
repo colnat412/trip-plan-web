@@ -32,6 +32,7 @@ const AppNavigationLink = ({
   return (
     <ButtonBase
       component={Link}
+      data-guide={`nav-${item.id}`}
       href={href}
       onClick={onNavigate}
       onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(href); } }}

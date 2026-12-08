@@ -1395,7 +1395,36 @@
     "confirm": "Xác nhận",
     "cancel": "Hủy"
   },
+  "onboarding": {
+    "spotlight": {
+      "create": "Đây là nút tạo chuyến đi. Sau hướng dẫn, bấm dấu + để nhập điểm đến, ngày đi và mời bạn bè.",
+      "createFallback": "Đây là mục Chuyến đi. Sau hướng dẫn, mở mục này để tạo chuyến đi với điểm đến và ngày đi của bạn.",
+      "tripsTitle": "Chuyến đi của bạn",
+      "trips": "Các chuyến đi nằm ở đây. Chọn một chuyến để mở lịch trình, ghi chi tiêu và xem quyết toán. Khi mở chuyến đi lần đầu, Vi Vu sẽ chỉ tiếp từng tab cho bạn.",
+      "templatesTitle": "Khám phá lịch trình",
+      "templates": "Mở mục này để khám phá lịch trình được chia sẻ và địa điểm gợi ý. Bạn có thể xem trước rồi chọn lịch trình phù hợp cho chuyến đi.",
+      "profileTitle": "Tài khoản và cài đặt",
+      "profile": "Đây là trang tài khoản. Bạn có thể cập nhật thông tin cá nhân, đổi ngôn ngữ, giao diện và tìm tùy chọn cài ứng dụng."
+    },
+    "title": "Làm quen với Vi Vu",
+    "skip": "Bỏ qua",
+    "continue": "Tiếp tục",
+    "start": "Bắt đầu",
+    "progress": "Bước {current}/{total}",
+    "steps": {
+      "trip": { "title": "Tạo chuyến đi", "body": "Vào Chuyến đi, chọn tạo chuyến đi rồi nhập điểm đến và ngày đi. Bạn có thể mời bạn bè cùng tham gia." },
+      "plan": { "title": "Sắp xếp lịch trình", "body": "Trong Lịch trình, thêm hoạt động theo từng ngày. Dùng bản đồ để xem vị trí và sắp xếp thứ tự ghé thăm." },
+      "expenses": { "title": "Ghi lại chi tiêu", "body": "Trong Chi tiêu, thêm khoản chi, chọn người trả và những người cùng chia. Kiểm tra thông tin trước khi lưu." },
+      "settlement": { "title": "Xem quyết toán", "body": "Mở Quyết toán để xem ai cần trả cho ai và số tiền cần thanh toán. Vi Vu giúp ghi nhận và tính toán; bạn tự thực hiện chuyển tiền." }
+    }
+  },
   "legal": {
+    "readerTitle": "Điều khoản và chính sách",
+    "readerIntro": "Vui lòng đọc các điều khoản và chính sách trước khi tiếp tục sử dụng Vi Vu.",
+    "readerUpdated": "Cập nhật: {date}",
+    "readerAccept": "Đồng ý",
+    "readerDecline": "Không đồng ý",
+    "consentLabel": "Tôi đồng ý với <policies>Điều khoản sử dụng, Chính sách nội dung và Chính sách quyền riêng tư</policies>.",
     "acceptAll": "Tôi đồng ý với Điều khoản sử dụng, Chính sách nội dung và Chính sách quyền riêng tư.",
     "scrollToAccept": "Cuộn đến cuối để đồng ý.",
     "title": "Trước khi bắt đầu chuyến đi",

@@ -6,7 +6,7 @@ import { useState, type ReactNode } from 'react';
 import { Box, Stack } from '@mui/material';
 import { AppLoadingState } from '@/base/components/ui';
 import { useUserContext } from '@/features/user/context/UserContext';
-import PolicyAcceptanceDialog from './PolicyAcceptanceDialog';
+import PolicyLoginRequired from './PolicyLoginRequired';
 
 interface PolicyAcceptanceGateProps { children: ReactNode; bypass?: boolean }
 
@@ -58,7 +58,7 @@ const PolicyAcceptanceGate = ({ children, bypass = false }: PolicyAcceptanceGate
     );
   }
   if (!user.policiesAcceptedAt || !user.policiesVersion)
-    return <PolicyAcceptanceDialog key={user.id} />;
+    return <PolicyLoginRequired key={user.id} />;
   return <>{children}</>;
 };
 

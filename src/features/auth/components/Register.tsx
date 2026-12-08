@@ -29,6 +29,8 @@ import {
 } from '@/base/components/ui';
 import OtpCodeInput from './OtpCodeInput';
 import AuthLayout from './AuthLayout';
+import AuthPolicyConsent from '@/features/legal/components/AuthPolicyConsent';
+import type { PolicyConsent } from '@/features/legal/types';
 import useRegister from '@/features/auth/hooks/useRegister';
 import useVerifyOtp from '@/features/auth/hooks/useVerifyOtp';
 import useResendOtp from '@/features/auth/hooks/useResendOtp';
@@ -43,6 +45,8 @@ interface RegisterFormErrors {
 }
 
 const Register = () => {
+  const [googlePending, setGooglePending] = useState(false);
+  const [policies, setPolicies] = useState<PolicyConsent | null>(null);
   const router = useRouter();
   const t = useTranslations();
 
@@ -67,6 +71,7 @@ const Register = () => {
   const { resendOtpMutation } = useResendOtp();
 
   const busy =
+    googlePending ||
     registerMutation.isPending ||
     verifyOtpMutation.isPending ||
     resendOtpMutation.isPending;
@@ -96,7 +101,7 @@ const Register = () => {
 
   const handleRegisterSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !policies) return;
 
     const normalizedName = name.trim();
     const normalizedEmail = email.trim().toLowerCase();
@@ -155,7 +160,7 @@ const Register = () => {
 
   const handleVerifyOtpSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !policies) return;
 
     const cleanOtp = otp.trim();
     if (!/^\d{6}$/.test(cleanOtp)) {
@@ -168,6 +173,7 @@ const Register = () => {
       {
         email: email.trim().toLowerCase(),
         otp: cleanOtp,
+        policies,
       },
       {
         onSuccess: () => {
@@ -218,7 +224,7 @@ const Register = () => {
   };
 
   return (
-    <AuthLayout showMascot={step === 'REGISTER'}>
+    <AuthLayout desktopFormWidth={600} desktopCard showMascot={false} inlinePreferences mobileShowMascot={step === 'REGISTER'}>
       <AppConfirmDialog
         open={emailAlreadyRegistered}
         title={t('register.emailAlreadyRegisteredTitle')}
@@ -391,6 +397,7 @@ const Register = () => {
               type="submit"
               fullWidth
               loading={registerMutation.isPending}
+              disabled={busy || !policies}
               sx={{ minHeight: 48 }}
             >
               {t('register.submit')}
@@ -403,7 +410,7 @@ const Register = () => {
             </Typography>
           </Divider>
 
-          <GoogleAuthButton text="signup_with" />
+          <GoogleAuthButton text="signup_with" policies={policies} disabled={busy || !policies} onPendingChange={setGooglePending} />
 
           <Stack
             spacing="4px"
@@ -469,11 +476,12 @@ const Register = () => {
                 verifyOtpMutation.clearError();
               }}
             />
+
             <AppButton
               type="submit"
               fullWidth
               loading={verifyOtpMutation.isPending}
-              disabled={busy || !/^\d{6}$/.test(otp)}
+              disabled={busy || !policies || !/^\d{6}$/.test(otp)}
               sx={{ minHeight: 48 }}
             >
               {t('register.verifySubmit')}
@@ -501,6 +509,7 @@ const Register = () => {
           </Stack>
         </>
       )}
+      <AuthPolicyConsent value={policies} onChange={setPolicies} disabled={busy} />
     </AuthLayout>
   );
 };
