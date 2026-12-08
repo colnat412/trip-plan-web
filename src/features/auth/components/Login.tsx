@@ -26,6 +26,7 @@ import useLogin from '@/features/auth/hooks/useLogin';
 
 import GoogleAuthButton from './GoogleAuthButton';
 import AuthLayout from './AuthLayout';
+import LoginBrandPanel from './LoginBrandPanel';
 import { useTranslations } from 'next-intl';
 
 interface LoginFormErrors {
@@ -106,7 +107,7 @@ const Login = () => {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout desktopBrandPanel={<LoginBrandPanel />}>
       <AppToast
         open={Boolean(loginMutation.error)}
         severity="error"
@@ -121,12 +122,12 @@ const Login = () => {
           fontFamily: 'var(--font-display)',
           fontSize: { xs: '24px', sm: '28px' },
           fontWeight: 700,
-          textAlign: 'center',
+          textAlign: { xs: 'center', lg: 'left' },
         }}
       >
         {t('login.title')}
       </Typography>
-      <Typography color="text.secondary" sx={{ textAlign: 'center', fontSize: '14px' }}>
+      <Typography color="text.secondary" sx={{ textAlign: { xs: 'center', lg: 'left' }, fontSize: '14px' }}>
         {t('login.description')}
       </Typography>
 
