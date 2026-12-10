@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { APP_NAME } from '@/base/constants/brand';
+import { APP_NAME, APP_THEME_COLORS, APP_LOGO_SRC } from '@/base/constants/brand';
 import { cookies } from 'next/headers';
 import { Manrope } from 'next/font/google';
 import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
@@ -34,9 +34,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: APP_LOGO_SRC, type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=4', sizes: 'any' },
     ],
+    apple: [{ url: '/apple-icon.png?v=4', sizes: '180x180', type: 'image/png' }],
   },
 };
 
@@ -44,6 +45,11 @@ export const viewport: import('next').Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: APP_THEME_COLORS.light },
+    { media: '(prefers-color-scheme: dark)', color: APP_THEME_COLORS.dark },
+  ],
 };
 
 // add path name to hide sidebar here

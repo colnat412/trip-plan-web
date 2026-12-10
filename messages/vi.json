@@ -109,7 +109,7 @@
   "navigation": {
     "searchingTrips": "Đang tìm chuyến đi…",
     "clearSearch": "Xóa nội dung tìm kiếm",
-    "brandName": "Vi Vu",
+    "brandName": "ViVu",
     "brandTag": "Đi cùng nhau",
     "homeLink": "Vi Vu · Trang chủ",
     "main": "Điều hướng chính",
@@ -174,23 +174,23 @@
         "confirmHint": "Biểu tượng sẽ được thêm vào màn hình chính."
       },
       "share": {
-        "title": "Mở Safari và bấm Chia sẻ",
-        "alt": "Ảnh Safari mở Vi Vu, nút Chia sẻ hình vuông có mũi tên hướng lên ở giữa thanh công cụ phía dưới.",
-        "hint": "Nếu đang mở từ Zalo/Facebook, hãy mở trang bằng Safari. Nếu chưa thấy Chia sẻ, bấm nút ba chấm (…)."
+        "title": "Nhấn Chia sẻ",
+        "alt": "Thanh công cụ Safari, nút Chia sẻ ở giữa được khoanh nổi bật.",
+        "hint": "Nhấn biểu tượng ô vuông có mũi tên hướng lên ở thanh dưới."
       },
       "home": {
         "title": "Chọn Thêm vào Màn hình chính",
         "action": "Thêm vào Màn hình chính",
-        "alt": "Ảnh menu Chia sẻ của Safari với dòng Thêm vào Màn hình chính có biểu tượng dấu cộng.",
-        "hint": "Cuộn xuống danh sách. Nếu thiếu mục này, tìm trong Sửa tác vụ."
+        "alt": "Menu Safari với dòng Thêm vào Màn hình chính được khoanh nổi bật.",
+        "hint": "Cuộn menu rồi nhấn dòng được khoanh."
       },
       "confirm": {
-        "title": "Xác nhận thêm Vi Vu",
+        "title": "Nhấn Thêm",
         "action": "Thêm",
-        "alt": "Ảnh màn hình xác nhận thêm Vi Vu với nút Thêm ở góc trên bên phải.",
-        "hint": "Giữ tên Vi Vu, bật Mở dưới dạng ứng dụng web nếu có, rồi bấm Thêm. Mở app từ biểu tượng trên màn hình chính."
+        "alt": "Nút Thêm ở góc trên bên phải được khoanh nổi bật.",
+        "hint": "Biểu tượng ViVu sẽ xuất hiện trên màn hình chính."
       },
-      "note": "Ảnh chụp Safari với giao diện tiếng Việt. Vị trí và tên nút có thể khác tùy phiên bản iOS và ngôn ngữ trên máy của bạn."
+      "note": "Ảnh dùng giao diện iPhone tiếng Việt. Tên nút có thể khác tùy ngôn ngữ và phiên bản iOS."
     },
     "install": "Cài ứng dụng",
     "iosTitle": "Cài Vi Vu",

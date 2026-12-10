@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { APP_LOGO_SRC } from '@/base/constants/brand';
 
 export type InstallStep = 'share' | 'home' | 'confirm';
 
@@ -16,7 +17,7 @@ const SafariInstallIllustration = ({ step }: SafariInstallIllustrationProps) => 
       {step === 'share' ? (
         <>
           <rect width="360" height="155" fill="#fff" />
-          <image href="/icon.svg" x="20" y="20" width="40" height="40" />
+          <image href={APP_LOGO_SRC} x="20" y="20" width="40" height="40" />
           <text x="72" y="47" fontSize="20" fontWeight="600" fill="#17213b">Vi Vu</text>
           <rect x="20" y="78" width="320" height="57" rx="12" fill="#f2f5fa" />
           <path d="M36 96h130 M36 116h204" stroke="#d5dce7" strokeWidth="6" strokeLinecap="round" />
@@ -39,7 +40,7 @@ const SafariInstallIllustration = ({ step }: SafariInstallIllustrationProps) => 
           <rect width="360" height="260" fill="#d1d1d6" />
           <rect x="0" y="10" width="360" height="250" rx="15" fill="#f2f2f7" />
           <rect x="164" y="16" width="32" height="4" rx="2" fill="#c7c7cc" />
-          <image href="/icon.svg" x="16" y="31" width="36" height="36" />
+          <image href={APP_LOGO_SRC} x="16" y="31" width="36" height="36" />
           <text x="63" y="47" fontSize="14" fontWeight="600" fill="#1c1c1e">Vi Vu</text>
           <text x="63" y="63" fontSize="11" fill="#8e8e93">Safari</text>
           <circle cx="330" cy="47" r="13" fill="#e5e5ea" />
@@ -69,7 +70,7 @@ const SafariInstallIllustration = ({ step }: SafariInstallIllustrationProps) => 
           <text x="180" y="43" textAnchor="middle" fontSize="12" fontWeight="600" fill="#1c1c1e">{t('home.action')}</text>
           <text x="329" y="44" textAnchor="middle" fontSize="15" fontWeight="600" fill="#007aff">{t('confirm.action')}</text>
           <rect x="302" y="23" width="53" height="34" rx="9" fill="none" stroke="#ef4444" strokeWidth="2.5" />
-          <image href="/icon.svg" x="20" y="88" width="57" height="57" />
+          <image href={APP_LOGO_SRC} x="20" y="88" width="57" height="57" />
           <rect x="92" y="87" width="250" height="67" rx="10" fill="#fff" />
           <text x="105" y="111" fontSize="16" fill="#1c1c1e">Vi Vu</text>
           <path d="M104 121h238" stroke="#e5e5ea" />

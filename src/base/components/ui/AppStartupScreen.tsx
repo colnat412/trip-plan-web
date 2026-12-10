@@ -1,14 +1,13 @@
 'use client';
 
-import Image from 'next/image';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Stack } from '@mui/material';
+import AppWordmark from './AppWordmark';
 import FlightRoundedIcon from '@mui/icons-material/FlightRounded';
 import { useTranslations } from 'next-intl';
 import { LOADING_INDICATOR_SIZE } from '@/base/constants/loading';
 
 const AppStartupScreen = () => {
   const t = useTranslations('loading');
-  const tNavigation = useTranslations('navigation');
 
   return (
     <Box
@@ -28,32 +27,33 @@ const AppStartupScreen = () => {
         py: 'max(24px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px))',
       })}
     >
-      <Stack spacing={3} sx={{ alignItems: 'center', width: '100%', maxWidth: 280 }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0 }}>
-          <Image src="/icon.svg" alt="" width={48} height={48} priority />
-          <Typography component="span" sx={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.5px' }}>
-            {tNavigation('brandName')}
-          </Typography>
-        </Stack>
-        <Stack spacing={1.5} sx={{ alignItems: 'center', width: '100%' }}>
-          <Typography sx={{ fontSize: '14px', color: 'text.secondary', textAlign: 'center' }}>
-            {t('startup')}
-          </Typography>
-          <Box aria-hidden="true" sx={{
+      <Stack
+        spacing={3}
+        sx={{ alignItems: 'center', width: '100%', maxWidth: 280 }}
+      >
+        <AppWordmark sx={{ fontSize: '32px' }} />
+        <Box
+          aria-hidden="true"
+          sx={{
             width: 160,
             maxWidth: '100%',
             height: 32,
             position: 'relative',
             overflow: 'hidden',
-          }}>
-            <Box sx={{
+          }}
+        >
+          <Box
+            sx={{
               position: 'absolute',
               top: '50%',
               width: '100%',
               borderTop: '1px dashed',
               borderColor: 'divider',
-            }} />
-            <Box component="span" sx={{
+            }}
+          />
+          <Box
+            component="span"
+            sx={{
               position: 'absolute',
               inset: 0,
               display: 'flex',
@@ -69,15 +69,17 @@ const AppStartupScreen = () => {
                 animation: 'none',
                 transform: 'none',
               },
-            }}>
-              <FlightRoundedIcon sx={{
+            }}
+          >
+            <FlightRoundedIcon
+              sx={{
                 fontSize: LOADING_INDICATOR_SIZE,
                 transform: 'rotate(90deg)',
                 bgcolor: 'background.paper',
-              }} />
-            </Box>
+              }}
+            />
           </Box>
-        </Stack>
+        </Box>
       </Stack>
     </Box>
   );

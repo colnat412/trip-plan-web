@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 import AppTopBar from './AppTopBar';
+import AppTripBar from './AppTripBar';
+import AppTripWorkspaceHeader from './AppTripWorkspaceHeader';
 import AppPullToRefreshIndicator from './AppPullToRefreshIndicator';
 import usePullToRefresh from '@/base/hooks/use-pull-to-refresh';
 import NotificationProvider from '@/features/notification/context/NotificationProvider';
@@ -29,6 +31,7 @@ import { pageBackground } from '@/base/theme/page-background';
 import { isProfilePath } from '@/base/utils/navigation';
 import AppNavigationContent from './AppNavigationContent';
 import AppMobileHeaderProvider from '@/base/providers/AppMobileHeaderProvider';
+import { PAGE_GUTTERS } from '@/base/theme/layout';
 
 export interface AppShellProps {
   children: ReactNode;
@@ -117,6 +120,13 @@ const AppShell = ({
           }),
         })}
       >
+        {/* Keep the original inline mobile header outside body loading. */}
+        {withAccount && (pathname === '/overview' || tripWorkspace) && <Box
+          data-mobile-trip-header
+          sx={{ display: { xs: 'flex', sm: 'none' }, flexDirection: 'column', flexShrink: 0, minWidth: 0, p: PAGE_GUTTERS, pb: 0 }}
+        >
+          {tripWorkspace ? <AppTripWorkspaceHeader selectable /> : <AppTripBar />}
+        </Box>}
         <AppNavigationContent contained={containedContent} preserveTabs>
         <AppPageLoadingProvider contained={containedContent}>
           <NotificationTargetContent>

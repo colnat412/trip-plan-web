@@ -1,2 +1,4 @@
 export const APP_NAME = 'Vi Vu';
 export const APP_VERSION = '0.1B';
+export const APP_THEME_COLORS = { light: '#FFFFFF', dark: '#0F1D33' } as const;
+export const APP_LOGO_SRC = '/icon.svg?v=4';

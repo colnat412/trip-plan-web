@@ -4,6 +4,7 @@ import { createTheme } from '@mui/material/styles';
 import { dialogPaperLayout } from './dialog-layout';
 import { glassSurface, selectedSurface } from './surfaces';
 import { interactionTransition } from './interactions';
+import { APP_THEME_COLORS } from '@/base/constants/brand';
 
 const brandPalette = {
   primary: {
@@ -51,7 +52,7 @@ const appTheme = createTheme({
       palette: {
         ...brandPalette,
         mode: 'light',
-        background: { default: '#EFF6FF', paper: '#FFFFFF' },
+        background: { default: '#EFF6FF', paper: APP_THEME_COLORS.light },
         text: { primary: '#0F172A', secondary: '#475569' },
         divider: 'rgba(30, 58, 138, 0.12)',
       },
@@ -79,7 +80,7 @@ const appTheme = createTheme({
           dark: '#D97706',
           contrastText: '#1F2937',
         },
-        background: { default: '#071225', paper: '#0F1D33' },
+        background: { default: '#071225', paper: APP_THEME_COLORS.dark },
         text: { primary: '#F8FAFC', secondary: '#B6C2D2' },
         divider: 'rgba(148, 163, 184, 0.22)',
       },

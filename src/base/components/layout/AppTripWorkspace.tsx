@@ -7,8 +7,6 @@ import { useTripContext } from '@/features/trip/context/TripContext';
 import { AppLoadingState, AppErrorState } from '@/base/components/ui';
 import AppRouteTabs from '../ui/AppRouteTabs';
 import AppTabSection from './AppTabSection';
-import { Box } from '@mui/material';
-import AppTripWorkspaceHeader from './AppTripWorkspaceHeader';
 import { DESKTOP_NAV_BREAKPOINT } from './navigation/config';
 import { TRIP_WORKSPACE_ITEMS } from './navigation/trip-workspace';
 
@@ -26,9 +24,6 @@ const AppTripWorkspace = ({ children }: AppTripWorkspaceProps) => {
   const waiting = requestedTrip && String(activeTrip?.id) !== requestedTrip;
   return <AppTabSection contained={pathname === '/notes' || pathname === '/plan'}
     navigationSx={theme => ({ [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'none' } })} navigation={<>
-    <Box sx={{ display: { xs: 'flex', sm: 'none' }, flexDirection: 'column', pb: 1.5 }}>
-      <AppTripWorkspaceHeader selectable />
-    </Box>
     <AppRouteTabs pill active={pathname} label={t('navigation')}
       items={TRIP_WORKSPACE_ITEMS.map(({ id, href, labelKey }) => ({ id: href, href: tripId ? `${href}?tripId=${encodeURIComponent(tripId)}` : href, label: t(labelKey), guideTarget: `nav-${id}` }))} />
   </>}>

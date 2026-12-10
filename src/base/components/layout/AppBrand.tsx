@@ -1,6 +1,6 @@
-import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
 import { useTranslations } from 'next-intl';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import AppWordmark from '../ui/AppWordmark';
 
 interface AppBrandProps {
   compactOnMobile?: boolean;
@@ -13,56 +13,23 @@ const AppBrand = ({
 }: AppBrandProps) => {
   const t = useTranslations('navigation');
   return (
-    <Stack
-      direction="row"
-      spacing={1.25}
-      sx={{ alignItems: 'center', minWidth: 0 }}
-    >
-      <Box
+    <Box sx={{ minWidth: 0 }}>
+      <AppWordmark
         sx={{
-          // The logo keeps its brand colors independently of the UI color scheme.
-          bgcolor: 'color-mix(in srgb, #1E3A8A 72%, #0EA5E9)',
-          color: '#FFFFFF',
-          width: showTag ? 38 : 42,
-          height: showTag ? 38 : 42,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexShrink: 0,
-          borderRadius: 'var(--app-radius-control)',
+          fontSize: compactOnMobile
+            ? { xs: '20px', sm: showTag ? '20px' : '26px' }
+            : showTag ? '20px' : '26px',
         }}
-      >
-        <FlightTakeoffRoundedIcon
-          sx={{ fontSize: 20, transform: 'rotate(-18deg)' }}
-        />
-      </Box>
-
-      <Box
-        sx={{
-          minWidth: 0,
-          display: compactOnMobile ? { xs: 'none', sm: 'block' } : 'block',
-        }}
-      >
+      />
+      {showTag ? (
         <Typography
-          sx={{
-            color: 'text.primary',
-            fontSize: showTag ? '16px' : '21px',
-            fontWeight: 800,
-            lineHeight: 1.2,
-          }}
+          variant="caption"
+          sx={{ color: 'primary.main', lineHeight: 1 }}
         >
-          {t('brandName')}
+          {t('brandTag')}
         </Typography>
-        {showTag ? (
-          <Typography
-            variant="caption"
-            sx={{ color: 'primary.main', lineHeight: 1 }}
-          >
-            {t('brandTag')}
-          </Typography>
-        ) : null}
-      </Box>
-    </Stack>
+      ) : null}
+    </Box>
   );
 };
 
