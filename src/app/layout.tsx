@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: APP_LOGO_SRC, type: 'image/svg+xml' },
-      { url: '/favicon.ico?v=4', sizes: 'any' },
+      { url: '/favicon.ico?v=5', sizes: 'any' },
     ],
-    apple: [{ url: '/apple-icon.png?v=4', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-icon.png?v=5', sizes: '180x180', type: 'image/png' }],
   },
 };
 

@@ -1316,7 +1316,7 @@
     "managerRequired": "Only the trip Owner or Vice can use AI to generate an itinerary.",
     "badge": "Trip assistant",
     "provider": "Powered by Google Gemini",
-    "title": "Plan your trip with AI",
+    "title": "Itinerary design assistant",
     "subtitle": "Choose a destination, budget, and what you enjoy. AI will create a draft you can keep editing with your travel companions.",
     "activeTripLabel": "Current active trip:",
     "viewPlanBtn": "View itinerary",
@@ -1412,10 +1412,22 @@
     "start": "Get started",
     "progress": "Step {current}/{total}",
     "steps": {
-      "trip": { "title": "Create a trip", "body": "Go to Trips, create a trip and enter your destination and dates. You can invite friends to join." },
-      "plan": { "title": "Plan your itinerary", "body": "In Itinerary, add activities for each day. Use the map to check locations and arrange your stops." },
-      "expenses": { "title": "Track expenses", "body": "In Expenses, add a cost, choose who paid and who shares it. Review the details before saving." },
-      "settlement": { "title": "Review settlement", "body": "Open Settlement to see who owes whom and how much. Vi Vu records and calculates amounts; you make the transfers yourself." }
+      "trip": {
+        "title": "Create a trip",
+        "body": "Go to Trips, create a trip and enter your destination and dates. You can invite friends to join."
+      },
+      "plan": {
+        "title": "Plan your itinerary",
+        "body": "In Itinerary, add activities for each day. Use the map to check locations and arrange your stops."
+      },
+      "expenses": {
+        "title": "Track expenses",
+        "body": "In Expenses, add a cost, choose who paid and who shares it. Review the details before saving."
+      },
+      "settlement": {
+        "title": "Review settlement",
+        "body": "Open Settlement to see who owes whom and how much. Vi Vu records and calculates amounts; you make the transfers yourself."
+      }
     }
   },
   "legal": {

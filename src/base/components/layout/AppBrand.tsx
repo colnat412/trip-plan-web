@@ -16,9 +16,8 @@ const AppBrand = ({
     <Box sx={{ minWidth: 0 }}>
       <AppWordmark
         sx={{
-          fontSize: compactOnMobile
-            ? { xs: '20px', sm: showTag ? '20px' : '26px' }
-            : showTag ? '20px' : '26px',
+          width: compactOnMobile ? { xs: 36, sm: 44 } : 44,
+          height: compactOnMobile ? { xs: 36, sm: 44 } : 44,
         }}
       />
       {showTag ? (

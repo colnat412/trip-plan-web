@@ -1316,7 +1316,7 @@
     "managerRequired": "Chỉ Chủ hoặc Phó chuyến đi được dùng AI để tạo lịch trình.",
     "badge": "Trợ lý hành trình",
     "provider": "Powered by Google Gemini",
-    "title": "Thiết kế lịch trình với AI",
+    "title": "Trợ lý thiết kế lịch trình",
     "subtitle": "Chọn điểm đến, ngân sách và điều bạn thích. AI sẽ tạo một bản nháp để bạn tiếp tục chỉnh sửa cùng mọi người.",
     "activeTripLabel": "Chuyến đi đang chọn:",
     "viewPlanBtn": "Xem lịch trình",
@@ -1412,10 +1412,22 @@
     "start": "Bắt đầu",
     "progress": "Bước {current}/{total}",
     "steps": {
-      "trip": { "title": "Tạo chuyến đi", "body": "Vào Chuyến đi, chọn tạo chuyến đi rồi nhập điểm đến và ngày đi. Bạn có thể mời bạn bè cùng tham gia." },
-      "plan": { "title": "Sắp xếp lịch trình", "body": "Trong Lịch trình, thêm hoạt động theo từng ngày. Dùng bản đồ để xem vị trí và sắp xếp thứ tự ghé thăm." },
-      "expenses": { "title": "Ghi lại chi tiêu", "body": "Trong Chi tiêu, thêm khoản chi, chọn người trả và những người cùng chia. Kiểm tra thông tin trước khi lưu." },
-      "settlement": { "title": "Xem quyết toán", "body": "Mở Quyết toán để xem ai cần trả cho ai và số tiền cần thanh toán. Vi Vu giúp ghi nhận và tính toán; bạn tự thực hiện chuyển tiền." }
+      "trip": {
+        "title": "Tạo chuyến đi",
+        "body": "Vào Chuyến đi, chọn tạo chuyến đi rồi nhập điểm đến và ngày đi. Bạn có thể mời bạn bè cùng tham gia."
+      },
+      "plan": {
+        "title": "Sắp xếp lịch trình",
+        "body": "Trong Lịch trình, thêm hoạt động theo từng ngày. Dùng bản đồ để xem vị trí và sắp xếp thứ tự ghé thăm."
+      },
+      "expenses": {
+        "title": "Ghi lại chi tiêu",
+        "body": "Trong Chi tiêu, thêm khoản chi, chọn người trả và những người cùng chia. Kiểm tra thông tin trước khi lưu."
+      },
+      "settlement": {
+        "title": "Xem quyết toán",
+        "body": "Mở Quyết toán để xem ai cần trả cho ai và số tiền cần thanh toán. Vi Vu giúp ghi nhận và tính toán; bạn tự thực hiện chuyển tiền."
+      }
     }
   },
   "legal": {

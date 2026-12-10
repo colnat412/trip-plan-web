@@ -2,6 +2,7 @@
 
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useId } from 'react';
 
 export const IOS_INSTALL_STEPS = ['share', 'home', 'confirm'] as const;
 
@@ -25,6 +26,7 @@ interface IOSInstallGuideProps { activeStep: number }
 
 const IOSInstallGuide = ({ activeStep }: IOSInstallGuideProps) => {
   const t = useTranslations('pwa');
+  const blurId = useId();
   const step = IOS_INSTALL_STEPS[activeStep];
   const screenshot = SCREENSHOTS[step];
 
@@ -50,7 +52,18 @@ const IOSInstallGuide = ({ activeStep }: IOSInstallGuideProps) => {
           aria-label={t(`guide.${step}.alt`)}
           style={{ display: 'block', width: '100%', height: 'auto', maxHeight: '52svh' }}
         >
+          {step === 'home' && <defs>
+            <filter id={blurId}>
+              <feGaussianBlur stdDeviation="18" />
+            </filter>
+            <clipPath id={`${blurId}-section`}>
+              <rect x="0" y="1560" width="1242" height="1128" />
+            </clipPath>
+          </defs>}
           <image href={`/pwa/install/ios-${step}.png`} width="1242" height="2688" />
+          {step === 'home' && <g clipPath={`url(#${blurId}-section)`}>
+            <image href="/pwa/install/ios-home.png" width="1242" height="2688" filter={`url(#${blurId})`} />
+          </g>}
           <rect {...screenshot.address} rx="12" fill="#FFFFFF" />
           <rect
             {...screenshot.highlight}

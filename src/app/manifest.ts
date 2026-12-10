@@ -13,19 +13,19 @@ const manifest = (): MetadataRoute.Manifest => {
     theme_color: '#1E3A8A',
     icons: [
       {
-        src: '/pwa/icon-192.png?v=4',
+        src: '/pwa/icon-192.png?v=5',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/pwa/icon-512.png?v=4',
+        src: '/pwa/icon-512.png?v=5',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/pwa/icon-maskable-512.png?v=4',
+        src: '/pwa/icon-maskable-512.png?v=5',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable',

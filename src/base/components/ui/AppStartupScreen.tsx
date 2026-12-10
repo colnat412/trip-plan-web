@@ -31,7 +31,7 @@ const AppStartupScreen = () => {
         spacing={3}
         sx={{ alignItems: 'center', width: '100%', maxWidth: 280 }}
       >
-        <AppWordmark sx={{ fontSize: '32px' }} />
+        <AppWordmark sx={{ width: 64, height: 64 }} />
         <Box
           aria-hidden="true"
           sx={{
