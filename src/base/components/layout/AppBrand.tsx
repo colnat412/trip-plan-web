@@ -5,19 +5,22 @@ import AppWordmark from '../ui/AppWordmark';
 interface AppBrandProps {
   compactOnMobile?: boolean;
   showTag?: boolean;
+  wordmarkOnly?: boolean;
 }
 
 const AppBrand = ({
   compactOnMobile = false,
   showTag = true,
+  wordmarkOnly = false,
 }: AppBrandProps) => {
   const t = useTranslations('navigation');
   return (
     <Box sx={{ minWidth: 0 }}>
       <AppWordmark
+        variant={wordmarkOnly ? 'wordmark' : 'icon'}
         sx={{
-          width: compactOnMobile ? { xs: 36, sm: 44 } : 44,
-          height: compactOnMobile ? { xs: 36, sm: 44 } : 44,
+          width: wordmarkOnly ? 66 : compactOnMobile ? { xs: 36, sm: 44 } : 44,
+          height: wordmarkOnly ? 24 : compactOnMobile ? { xs: 36, sm: 44 } : 44,
         }}
       />
       {showTag ? (

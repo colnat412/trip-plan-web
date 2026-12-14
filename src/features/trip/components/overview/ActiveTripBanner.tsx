@@ -13,6 +13,7 @@ import { useActiveTripMembers } from '../../hooks/useTripMembers';
 import type { Trip } from '../../types';
 import TripWeatherText from './TripWeatherText';
 import TripCover from './TripCover';
+import TripTicketDivider from './TripTicketDivider';
 
 interface ActiveTripBannerProps {
   trip: Trip;
@@ -51,6 +52,7 @@ const ActiveTripBanner = ({
           onClick={() => openMembers(false)}
         />
       } />
+      <TripTicketDivider />
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         useFlexGap

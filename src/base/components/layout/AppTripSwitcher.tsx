@@ -19,6 +19,7 @@ import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import LuggageOutlinedIcon from '@mui/icons-material/LuggageOutlined';
 import { useTranslations } from 'next-intl';
 
 import TripSwitcherResults from '@/features/trip/components/TripSwitcherResults';
@@ -28,9 +29,11 @@ import { getTripCoverUrl } from '@/features/trip/utils/trip-cover';
 interface AppTripSwitcherProps {
   actions?: ReactNode;
   navigateOnSelect?: boolean;
+  compact?: boolean;
+  description?: string;
 }
 
-const AppTripSwitcher = ({ actions, navigateOnSelect = true }: AppTripSwitcherProps) => {
+const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, description }: AppTripSwitcherProps) => {
   const t = useTranslations('navigation');
   const pathname = usePathname();
   const router = useRouter();
@@ -110,14 +113,15 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true }: AppTripSwitcherPr
         aria-expanded={open}
         aria-controls={open ? popoverId : undefined}
         aria-label={t('switchTrip', { name: activeTrip.name })}
+        aria-describedby={description ? `${popoverId}-summary` : undefined}
         sx={{
           minWidth: 0,
           width: '100%',
           maxWidth: '100%',
-          minHeight: 48,
+          minHeight: description ? 52 : compact ? 44 : 48,
           px: 1.5,
           color: 'text.primary',
-          bgcolor: 'action.hover',
+          bgcolor: compact ? 'background.paper' : 'action.hover',
           border: 1,
           borderColor: open ? 'primary.main' : 'divider',
           '&.Mui-focusVisible': {
@@ -131,10 +135,10 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true }: AppTripSwitcherPr
       >
         <Stack
           direction="row"
-          spacing={1.25}
+          spacing={compact ? 1 : 1.25}
           sx={{ width: '100%', minWidth: 0, alignItems: 'center' }}
         >
-          <Avatar
+          {compact ? <LuggageOutlinedIcon sx={{ fontSize: 20, flexShrink: 0, color: 'text.secondary' }} /> : <Avatar
             src={getTripCoverUrl(activeTrip)}
             alt={activeTrip.name}
             variant="rounded"
@@ -148,15 +152,19 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true }: AppTripSwitcherPr
             }}
           >
             <FlightTakeoffRoundedIcon sx={{ fontSize: '20px' }} />
-          </Avatar>
+          </Avatar>}
           <Box sx={{ minWidth: 0, flex: 1, textAlign: 'left' }}>
             <Typography
+              component="span"
               noWrap
-              sx={{ fontWeight: 700, fontSize: '15px', color: 'text.primary' }}
+              sx={{ display: 'block', fontWeight: 700, fontSize: '15px', lineHeight: 1.4, color: 'text.primary' }}
             >
               {activeTrip.name}
             </Typography>
-
+            {description && <Typography component="span" id={`${popoverId}-summary`} noWrap title={description}
+              sx={{ display: 'block', fontSize: 12, lineHeight: 1.4, fontWeight: 500, color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
+              {description}
+            </Typography>}
           </Box>
           <ExpandMoreRoundedIcon
             sx={{ flexShrink: 0, color: 'text.secondary', fontSize: '20px' }}

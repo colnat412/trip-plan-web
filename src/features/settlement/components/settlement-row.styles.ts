@@ -1,16 +1,17 @@
-/** Shared geometry for member balances, suggested payments and mobile history. */
-export const settlementRowStyles = {
-  row: {
-    display: 'flex', alignItems: 'center', gap: 1, minWidth: 0,
-    minHeight: 84, py: 1.25, px: 0.5, boxSizing: 'border-box',
-  },
-  avatar: { width: 32, height: 32, fontSize: '12px', flexShrink: 0 },
-  identity: { display: 'flex', flexDirection: 'column', gap: 0.25, flex: 1, minWidth: 0 },
-  heading: { display: 'flex', alignItems: 'baseline', gap: 1, minWidth: 0 },
-  primary: { fontSize: '14px', fontWeight: 600, lineHeight: 1.5, minWidth: 0 },
-  secondary: { fontSize: '12px', fontWeight: 400, lineHeight: 1.5, color: 'text.secondary', minWidth: 0 },
+/** Compact grouped lists; status chips retain their shared appearance. */
+export const settlementListStyles = {
+  card: { p: 0, width: '100%', minWidth: 0, boxSizing: 'border-box', borderRadius: 'var(--app-radius-control)' },
+  item: { width: '100%', minWidth: 0, borderBottom: 1, borderColor: 'divider', textAlign: 'left', '&:last-child': { borderBottom: 0 } },
+  row: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, width: '100%', boxSizing: 'border-box', minWidth: 0, minHeight: 44, px: 0, py: 0.5 },
+  avatar: { width: 30, height: 30, fontSize: 13, fontWeight: 600, flexShrink: 0 },
+  identity: { flex: 1, minWidth: 0, textAlign: 'left' },
+  name: { minWidth: 0, fontSize: 14, fontWeight: 600, lineHeight: 1.4, overflowWrap: 'anywhere', textAlign: 'left' },
+  trailing: { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 0.75, minWidth: 0, maxWidth: '60%', '& > .MuiChip-root': { alignSelf: 'center' } },
   amount: {
-    fontSize: '14px', fontWeight: 600, lineHeight: 1.5,
-    fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', flexShrink: 0,
+    flex: '0 1 auto', minWidth: 0, maxWidth: '100%', textAlign: 'right',
+    fontSize: 14, fontWeight: 700, lineHeight: 1.4, fontVariantNumeric: 'tabular-nums',
+    overflowWrap: 'anywhere', color: 'text.primary',
   },
+  secondary: { fontSize: 12, color: 'text.secondary', overflowWrap: 'anywhere' },
+  details: { display: 'flex', flexDirection: 'column', gap: 0.25, px: 0, pb: 0.75, minWidth: 0, textAlign: 'left' },
 } as const;

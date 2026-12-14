@@ -1,6 +1,6 @@
 'use client';
 
-import { brandSurface, selectedSurface } from '@/base/theme/surfaces';
+import { selectedSurface } from '@/base/theme/surfaces';
 
 import { createContext, useContext } from 'react';
 import { PickerDay, type PickerDayProps } from '@mui/x-date-pickers/PickerDay';
@@ -26,7 +26,7 @@ const AppCalendarDay = (props: PickerDayProps) => {
         '--PickerDay-horizontalMargin': '0px',
         flex: 1,
         maxWidth: 44,
-        height: 40,
+        height: 'var(--app-calendar-day-height, 40px)',
         borderRadius: 'var(--app-radius-control)',
         ...(connected && {
           borderRadius: 0,
@@ -37,7 +37,7 @@ const AppCalendarDay = (props: PickerDayProps) => {
         }),
         ...(withinRange && !endpoint && {
           ...selectedSurface(theme),
-          '&:focus': brandSurface(theme),
+          '&:focus': selectedSurface(theme),
           '&.Mui-focusVisible': { outline: '2px solid currentColor', outlineOffset: -3 },
         }),
         ...(endpoint && {

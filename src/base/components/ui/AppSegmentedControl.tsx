@@ -9,6 +9,7 @@ import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 export interface AppSegmentOption<T extends string | number> {
   value: T;
   label: ReactNode;
+  icon?: ReactNode;
   ariaLabel?: string;
   href?: string;
   disabled?: boolean;
@@ -23,11 +24,12 @@ export interface AppSegmentedControlProps<T extends string | number> {
   disabled?: boolean;
   sx?: SxProps<Theme>;
   buttonSx?: SxProps<Theme>;
+  surface?: 'glass' | 'transparent';
 }
 
 /** One capsule geometry for route tabs and exclusive mode selectors. */
 export default function AppSegmentedControl<T extends string | number>({
-  options, value, label, onChange, disabled = false, sx, buttonSx,
+  options, value, label, onChange, disabled = false, sx, buttonSx, surface = 'glass',
 }: AppSegmentedControlProps<T>) {
   const { pathname, isNavigating, navigate } = useAppNavigation();
   const pendingOption = isNavigating ? options.find(option => option.href?.split(/[?#]/, 1)[0] === pathname) : undefined;
@@ -45,7 +47,7 @@ export default function AppSegmentedControl<T extends string | number>({
     buttons[next].focus();
   };
   return <Box component={navigation ? 'nav' : 'div'} role={navigation ? undefined : 'group'} aria-label={label} onKeyDown={moveFocus}
-    sx={[theme => ({ ...segmentedFrame(theme), gridTemplateColumns: `repeat(${Math.max(1, options.length)}, minmax(0, 1fr))` }), ...(Array.isArray(sx) ? sx : sx ? [sx] : []), { borderRadius: SEGMENTED_RADIUS, cornerShape: 'round' }]}>
+    sx={[theme => ({ ...segmentedFrame(theme, surface), gridTemplateColumns: `repeat(${Math.max(1, options.length)}, minmax(0, 1fr))` }), ...(Array.isArray(sx) ? sx : sx ? [sx] : []), { borderRadius: SEGMENTED_RADIUS, cornerShape: 'round' }]}>
     {activeIndex >= 0 && <Box aria-hidden="true" data-segment-indicator sx={theme => ({
       ...segmentedIndicator(theme),
       width: `calc((100% - ${SEGMENTED_PADDING * 2 + SEGMENTED_GAP * (options.length - 1)}px) / ${options.length})`,
@@ -69,6 +71,7 @@ export default function AppSegmentedControl<T extends string | number>({
             position: 'relative', minWidth: 44, minHeight: 40, px: 1, py: 0.5, gap: 0.5,
             color: selected ? (theme.vars?.palette ?? theme.palette).primary.contrastText : 'text.secondary',
             backgroundColor: 'transparent',
+            '& > .MuiSvgIcon-root': { fontSize: 18, flexShrink: 0 },
             '&::before': { content: '""', position: 'absolute', insetInline: 0, top: -2, bottom: -2 },
             '&:hover': { backgroundColor: 'transparent', color: selected ? (theme.vars?.palette ?? theme.palette).primary.contrastText : 'text.primary' },
             '&.Mui-focusVisible': { outline: '2px solid', outlineColor: selected ? 'currentColor' : 'primary.main', outlineOffset: -2 },
@@ -78,7 +81,7 @@ export default function AppSegmentedControl<T extends string | number>({
           ...(Array.isArray(buttonSx) ? buttonSx : buttonSx ? [buttonSx] : []),
           { borderRadius: SEGMENTED_RADIUS, cornerShape: 'round' },
         ] as SxProps<Theme>,
-        children: content,
+        children: <>{option.icon}{content}</>,
       };
       const button = option.href
         ? <ButtonBase {...props} component={Link} href={option.href} scroll={false} aria-current={selected ? 'page' : undefined}

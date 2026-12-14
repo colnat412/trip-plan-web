@@ -199,6 +199,7 @@ const SettlementOverview = () => {
   const memberOptions = (summary?.memberBalances || []).map((m) => ({
     userId: m.userId,
     name: m.name,
+    avatarUrl: m.avatarUrl,
   }));
 
   const viewBusy = isStale || isFetching;
@@ -225,8 +226,8 @@ const SettlementOverview = () => {
           myStatus={summary?.myStatus ?? 'SETTLED'}
           currency={currency}
         />
-      <AppCard component="section" sx={{ p: 2, minWidth: 0, flex: 1 }}>
-      <Stack spacing={1}>
+      <AppCard component="section" sx={{ px: 1, py: 1.5, minWidth: 0, flex: 1 }}>
+      <Stack spacing={0.5}>
         <AppSectionHeader title={t('suggestedTitle')} count={workspace?.suggestedSettlements.pagination.totalElements ?? 0} />
 
         <SuggestedSettlementsList
@@ -257,8 +258,8 @@ const SettlementOverview = () => {
       />
       </Box>
 
-      <AppCard component="section" sx={{ p: 2, minWidth: 0, flex: '1 1 100%' }}>
-      <Stack spacing={2} sx={{ width: '100%', minWidth: 0 }}>
+      <AppCard component="section" sx={{ px: 1, py: 1.5, minWidth: 0, flex: '1 1 100%' }}>
+      <Stack spacing={0.75} sx={{ width: '100%', minWidth: 0 }}>
         <AppSectionHeader
           title={t('historyTitle')}
           count={workspace?.settlementHistory.pagination.totalElements ?? 0}

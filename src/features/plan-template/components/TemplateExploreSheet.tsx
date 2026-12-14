@@ -8,7 +8,7 @@ import {
   IconButton,
 } from "@mui/material";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import { useTranslations } from "next-intl";
@@ -226,7 +226,7 @@ export default function TemplateExploreSheet({
           onClick={onClose}
           sx={{ width: 44, height: 44 }}
         >
-          <CloseRoundedIcon />
+          <KeyboardArrowDownRoundedIcon />
         </IconButton>
       </Stack>
       {selectedSeed && (

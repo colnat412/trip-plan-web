@@ -353,7 +353,7 @@ const ExpenseOverview = () => {
         )}
       </AppCard>
 
-      <AppCard component="section" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: 2 }}>
+      <AppCard component="section" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 1, sm: 2 } }}>
         <ExpenseTable
           expenses={expenses}
           dailyTotals={summary?.dailyTotals}

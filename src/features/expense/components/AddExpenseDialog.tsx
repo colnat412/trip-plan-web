@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useId, useState } from 'react';
-import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import { useTranslations } from 'next-intl';
 import { AppButton, AppDialog } from '@/base/components/ui';
 import { useActiveTripMembers } from '@/features/trip/hooks/useTripMembers';
@@ -35,7 +34,10 @@ const AddExpenseDialog = ({
 
   return (
     <AppDialog
-      mobilePresentation="screen"
+      mobilePresentation="sheet"
+      showSheetHandle
+      headerNavigation="close"
+      showCancelAction
       protectChanges
       open={open}
       onClose={onClose}
@@ -43,16 +45,15 @@ const AddExpenseDialog = ({
       title={t('dialog.addTitle')}
       titleAlign="left"
       paperSx={expenseFormPaperSx}
-      icon={<ReceiptLongRoundedIcon />}
       maxWidth="sm"
       actions={
         <>
-          <AppButton data-dialog-action="cancel" intent="secondary"
+          <AppButton data-dialog-action="cancel" intent="text"
             onClick={onClose} disabled={isLoading} sx={{ minHeight: 44 }}>
             {t('form.cancel')}
           </AppButton>
           <AppButton data-dialog-action="primary" intent="primary" type="submit"
-            form={formId} loading={isLoading} disabled={!isFormValid} sx={{ minHeight: 48 }}>
+            form={formId} loading={isLoading} disabled={!isFormValid} sx={{ minHeight: 40 }}>
             {t('form.submitAdd')}
           </AppButton>
         </>

@@ -2,7 +2,7 @@
 
 import { createTheme } from '@mui/material/styles';
 import { dialogPaperLayout } from './dialog-layout';
-import { glassSurface, selectedSurface } from './surfaces';
+import { dropdownSelectedSurface, glassSurface, selectedSurface } from './surfaces';
 import { interactionTransition } from './interactions';
 import { APP_THEME_COLORS } from '@/base/constants/brand';
 
@@ -139,7 +139,7 @@ const appTheme = createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           borderRadius: 'var(--app-radius-small)',
-          '&.Mui-selected, &.Mui-selected.Mui-focusVisible': selectedSurface(theme),
+          '&.Mui-selected, &.Mui-selected.Mui-focusVisible': dropdownSelectedSurface(theme),
         }),
       },
     },
@@ -309,7 +309,7 @@ const appTheme = createTheme({
     MuiAutocomplete: {
       styleOverrides: {
         listbox: ({ theme }) => ({
-          '& .MuiAutocomplete-option[aria-selected="true"], & .MuiAutocomplete-option[aria-selected="true"].Mui-focused, & .MuiAutocomplete-option[aria-selected="true"].Mui-focusVisible': selectedSurface(theme),
+          '& .MuiAutocomplete-option[aria-selected="true"], & .MuiAutocomplete-option[aria-selected="true"].Mui-focused, & .MuiAutocomplete-option[aria-selected="true"].Mui-focusVisible': dropdownSelectedSurface(theme),
         }),
         paper: ({ theme }) => ({
           ...glassSurface(theme, 'overlay'),

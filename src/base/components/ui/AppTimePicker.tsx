@@ -11,7 +11,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import 'dayjs/locale/vi';
 import AppSegmentedControl from './AppSegmentedControl';
 import AppButton from './AppButton';
-import AppDialog from './AppDialog';
+import AppPopover from './AppPopover';
+import useMobileOverlayBack from '@/base/hooks/use-mobile-overlay-back';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import AppPickerField from './AppPickerField';
 import { formatPickerTimeRange, isTimeRangeValid, parsePickerTime, type TimeRange } from '@/base/utils/time';
 
@@ -49,6 +52,10 @@ const AppTimePicker = (props: AppTimePickerProps) => {
   const locale = useLocale();
   const dialogId = useId();
   const [open, setOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  useMobileOverlayBack(open && isMobile, () => { setOpen(false); return true; });
   const [draft, setDraft] = useState<TimeRange>(['', '']);
   const [active, setActive] = useState<0 | 1>(0);
   const range = props.mode === 'range';
@@ -71,33 +78,39 @@ const AppTimePicker = (props: AppTimePickerProps) => {
 
   return (
     <>
-      {renderTrigger ? renderTrigger({
-        value: props.mode === 'range' ? formatPickerTimeRange(props.value) : props.value,
-        onOpen: openPicker,
-        open,
-        dialogId,
-        disabled,
-      }) : (
-        <AppPickerField
-          label={label}
-          value={props.mode === 'range' ? formatPickerTimeRange(props.value) : props.value}
-          placeholder={range ? t('rangePlaceholder') : t('placeholder')}
-          disabled={disabled}
-          required={required}
-          error={error}
-          helperText={helperText}
-          open={open}
-          dialogId={dialogId}
-          onOpen={openPicker}
-          icon={<AccessTimeRoundedIcon color="action" />}
-        />
-      )}
-      <AppDialog
+      <Box ref={setAnchorEl} sx={{ minWidth: 0 }}>
+        {renderTrigger ? renderTrigger({
+          value: props.mode === 'range' ? formatPickerTimeRange(props.value) : props.value,
+          onOpen: openPicker,
+          open,
+          dialogId,
+          disabled,
+        }) : (
+          <AppPickerField
+            label={label}
+            value={props.mode === 'range' ? formatPickerTimeRange(props.value) : props.value}
+            placeholder={range ? t('rangePlaceholder') : t('placeholder')}
+            disabled={disabled}
+            required={required}
+            error={error}
+            helperText={helperText}
+            open={open}
+            dialogId={dialogId}
+            onOpen={openPicker}
+            icon={<AccessTimeRoundedIcon color="action" />}
+          />
+        )}
+      </Box>
+      <AppPopover
+        onClick={(event) => event.stopPropagation()}
+        anchorEl={anchorEl}
+        width={320}
+        surface="solid"
+        label={label}
         open={open}
         onClose={() => setOpen(false)}
         title={label}
-        maxWidth="xs"
-        actions={<AppButton onClick={apply} disabled={!valid || disabled}>{t('apply')}</AppButton>}
+        actions={<AppButton fullWidth onClick={apply} disabled={!valid || disabled}>{t('apply')}</AppButton>}
       >
         {open && (
           <Stack id={dialogId} spacing={2} sx={{ minWidth: 0 }}>
@@ -164,7 +177,7 @@ const AppTimePicker = (props: AppTimePickerProps) => {
             )}
           </Stack>
         )}
-      </AppDialog>
+      </AppPopover>
     </>
   );
 };

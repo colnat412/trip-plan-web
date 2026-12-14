@@ -5,8 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 import AppTopBar from './AppTopBar';
-import AppTripBar from './AppTripBar';
-import AppTripWorkspaceHeader from './AppTripWorkspaceHeader';
 import AppPullToRefreshIndicator from './AppPullToRefreshIndicator';
 import usePullToRefresh from '@/base/hooks/use-pull-to-refresh';
 import NotificationProvider from '@/features/notification/context/NotificationProvider';
@@ -31,7 +29,6 @@ import { pageBackground } from '@/base/theme/page-background';
 import { isProfilePath } from '@/base/utils/navigation';
 import AppNavigationContent from './AppNavigationContent';
 import AppMobileHeaderProvider from '@/base/providers/AppMobileHeaderProvider';
-import { PAGE_GUTTERS } from '@/base/theme/layout';
 
 export interface AppShellProps {
   children: ReactNode;
@@ -97,16 +94,15 @@ const AppShell = ({
       })}
     >
       {withAccount && <AppDesktopSidebar />}
-      <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, height: '100%' }}>
-      <AppTopBar guest={!withAccount} />
+      <Box sx={theme => ({ ...pageBackground(theme), display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, height: '100%' })}>
+      {pathname !== '/explore' && <AppTopBar guest={!withAccount} />}
       <AppPullToRefreshIndicator {...pullToRefresh} />
       <Box
         component="main"
         ref={attachMain}
         id="main-content"
         tabIndex={-1}
-        sx={(theme) => ({
-          ...pageBackground(theme),
+        sx={{
           ...contentColumn,
           flex: 1,
           overflowY: pathname === '/plan' ? 'hidden' : 'auto',
@@ -115,18 +111,8 @@ const AppShell = ({
           scrollPaddingBottom: 'var(--app-bottom-navigation-space, 0px)',
           pl: 'env(safe-area-inset-left, 0px)',
           pr: 'env(safe-area-inset-right, 0px)',
-          ...(withAccount && pathname !== '/explore' && {
-            pt: { xs: 'env(safe-area-inset-top, 0px)', sm: 0 },
-          }),
-        })}
+        }}
       >
-        {/* Keep the original inline mobile header outside body loading. */}
-        {withAccount && (pathname === '/overview' || tripWorkspace) && <Box
-          data-mobile-trip-header
-          sx={{ display: { xs: 'flex', sm: 'none' }, flexDirection: 'column', flexShrink: 0, minWidth: 0, p: PAGE_GUTTERS, pb: 0 }}
-        >
-          {tripWorkspace ? <AppTripWorkspaceHeader selectable /> : <AppTripBar />}
-        </Box>}
         <AppNavigationContent contained={containedContent} preserveTabs>
         <AppPageLoadingProvider contained={containedContent}>
           <NotificationTargetContent>

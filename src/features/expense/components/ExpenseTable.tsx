@@ -7,8 +7,6 @@ import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import { useTranslations, useLocale } from 'next-intl';
 
 import {
-  AppCategoryIcon,
-  AppFinanceRow,
   AppButton,
   AppTable,
   AppSectionHeader,
@@ -20,6 +18,7 @@ import { TRIP_CATEGORIES } from '@/base/constants';
 import { formatCurrency, formatDate, formatDateTime } from '@/base/utils';
 import { useUserContext } from '@/features/user/context/UserContext';
 import type { Expense, Pagination, DailySpending } from '../types';
+import ExpenseMobileRow from './ExpenseMobileRow';
 
 export interface ExpenseTableProps {
   expenses: Expense[];
@@ -304,16 +303,14 @@ const ExpenseTable = ({
                 justifyContent: 'space-between',
                 alignItems: 'baseline',
                 gap: 1,
-                px: 1,
-                py: 0.75,
+                px: 0,
+                py: 1,
                 flexWrap: 'wrap',
-                bgcolor: 'action.hover',
-                borderRadius: 'var(--app-radius-small)',
               }}
             >
               <Typography
                 sx={{
-                  fontSize: '13px',
+                  fontSize: '12px',
                   color: 'text.secondary',
                   fontWeight: 600,
                 }}
@@ -327,7 +324,7 @@ const ExpenseTable = ({
                     key={day.currency}
                     aria-label={`${tTable('dayTotal')}: ${formatCurrency(day.amount, day.currency, locale)}`}
                     sx={{
-                      fontSize: '13px',
+                      fontSize: '12px',
                       fontWeight: 600,
                       color: 'text.secondary',
                       fontVariantNumeric: 'tabular-nums',
@@ -338,21 +335,7 @@ const ExpenseTable = ({
                 ))}
             </Stack>
           )}
-          <AppFinanceRow
-            dense
-            icon={<AppCategoryIcon category={expense.category} size={32} />}
-            title={expense.title}
-            subtitle={[
-              user?.id != null && String(user.id) === String(expense.payerId)
-                ? t('row.youPaid')
-                : expense.payerName || '—',
-              expense.expenseTime.slice(11, 16),
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-            amount={formatCurrency(expense.amount, expense.currency)}
-            onClick={onViewDetail ? () => onViewDetail(expense) : undefined}
-          />
+          <ExpenseMobileRow expense={expense} onViewDetail={onViewDetail} />
         </Box>
       )}
       data={expenses}

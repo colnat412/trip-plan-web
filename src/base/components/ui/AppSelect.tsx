@@ -41,6 +41,8 @@ export interface AppSelectProps extends Omit<SelectProps, 'onChange'> {
   searchPlaceholder?: string;
   error?: boolean;
   variantType?: 'form' | 'filter' | 'compact';
+  mobilePresentation?: 'sheet' | 'dropdown';
+  showSelectedCheck?: boolean;
   onChange?: (
     event: SelectChangeEvent<unknown>,
     child: React.ReactNode,
@@ -60,6 +62,7 @@ const AppSelectControl = ({
   size = 'medium',
   value,
   variantType = 'form',
+  showSelectedCheck = false,
   onChange,
   sx,
   ...selectProps
@@ -380,7 +383,7 @@ const AppSelectControl = ({
   const isFullWidth = fullWidth ?? true;
   return (
     <FormControl fullWidth={isFullWidth} error={error} size={size}>
-      <InputLabel id={labelId} shrink={emptyLabel ? true : undefined}>{label}</InputLabel>
+      <InputLabel id={labelId} required={Boolean(selectProps.required) && !label.includes('*')} shrink={emptyLabel ? true : undefined}>{label}</InputLabel>
       <Select
         {...selectProps}
         {...menu}
@@ -391,18 +394,31 @@ const AppSelectControl = ({
         displayEmpty={Boolean(emptyLabel) || selectProps.displayEmpty}
         renderValue={emptyLabel && (value === '' || value === null || value === undefined)
           ? () => <Box component="span" sx={{ color: 'text.secondary' }}>{emptyLabel}</Box>
-          : selectProps.renderValue}
+          : selectProps.renderValue ?? (showSelectedCheck && !multiple ? (selected) => {
+              const option = options.find((item) => String(item.value) === String(selected));
+              return (
+                <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, overflow: 'hidden', '& > .MuiSvgIcon-root': { flexShrink: 0 } }}>
+                  {option?.icon}
+                  <Box component="span" sx={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {option?.label ?? String(selected ?? '')}
+                  </Box>
+                </Box>
+              );
+            } : undefined)}
         sx={sx}
       >
         {options.map((option) => {
           const checked = Array.isArray(value) && value.some((item) => String(item) === String(option.value));
           return (
             <MenuItem key={String(option.value)} value={option.value}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, flex: 1 }}>
                 {multiple && <AppSelectOptionCheckbox checked={checked} disabled={selectProps.disabled || selectProps.readOnly} />}
                 {option.icon}
-                <span>{option.label}</span>
+                <Box component="span" sx={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{option.label}</Box>
               </Box>
+              {showSelectedCheck && !multiple && String(option.value) === String(value) && (
+                <CheckRoundedIcon sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }} />
+              )}
             </MenuItem>
           );
         })}
@@ -412,7 +428,7 @@ const AppSelectControl = ({
   );
 };
 
-const AppSelect = (props: AppSelectProps) => {
+const AppSelect = ({ mobilePresentation = 'sheet', ...props }: AppSelectProps) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [internalValue, setInternalValue] = React.useState<unknown>(props.defaultValue ?? (props.multiple ? [] : ''));
@@ -424,7 +440,7 @@ const AppSelect = (props: AppSelectProps) => {
       props.onChange?.(event, child);
     },
   };
-  if (isMobile && !props.native) {
+  if (isMobile && !props.native && mobilePresentation === 'sheet') {
     return <AppSelectSheet {...controlProps} renderTrigger={(overrides) => <AppSelectControl {...controlProps} {...overrides} />} />;
   }
   return <AppSelectControl {...controlProps} />;

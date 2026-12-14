@@ -4,18 +4,12 @@ import Link from 'next/link';
 import { Box, ButtonBase, Tooltip, Typography } from '@mui/material';
 import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 import { useTranslations } from 'next-intl';
-import { isAppNavigationActive, MOBILE_PRIMARY_NAVIGATION_ITEMS, DESKTOP_NAV_BREAKPOINT, type AppNavigationItem } from './navigation/config';
+import { isAppNavigationActive, MOBILE_PRIMARY_NAVIGATION_ITEMS, DESKTOP_NAV_BREAKPOINT } from './navigation/config';
 import { SEGMENTED_RADIUS } from '@/base/theme/segmented-control';
 import { glassSurface } from '@/base/theme/surfaces';
 import AppCreateTripButton from './AppCreateTripButton';
-import AppProfileNavigationAvatar from './AppProfileNavigationAvatar';
-import AppNotificationDockSlot from './AppNotificationDockSlot';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import AppWorkspaceActionDockSlot from './AppWorkspaceActionDockSlot';
-
-interface MobileNavigationEntry {
-  id: string;
-  item?: AppNavigationItem;
-}
 
 interface AppBottomNavigationProps { guest?: boolean }
 
@@ -24,8 +18,6 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
   const t = useTranslations('navigation');
   const workspaceAction = ['/plan', '/expenses', '/settlement'].includes(pathname);
   const items = MOBILE_PRIMARY_NAVIGATION_ITEMS.filter(item => !guest || item.id !== 'profile');
-  const entries = items.flatMap<MobileNavigationEntry>(item => !guest && item.id === 'profile'
-    ? [{ id: 'notifications' }, { id: item.id, item }] : [{ id: item.id, item }]);
   return <Box component="nav" aria-label={t('main')} sx={(theme) => ({
     position: 'fixed', insetInline: 0, bottom: 0, zIndex: theme.zIndex.appBar,
     display: 'flex', justifyContent: 'center', pointerEvents: 'none',
@@ -36,15 +28,12 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
       <Box sx={(theme) => ({ ...glassSurface(theme, 'navigation'), backgroundImage: 'none', boxShadow: 'none',
         display: 'flex', alignItems: 'stretch',
         flex: 1, minWidth: 0, height: 56, p: 0.5, borderRadius: SEGMENTED_RADIUS, cornerShape: 'round' })}>
-        {entries.map(entry => {
-          const item = entry.item;
-          if (!item) return <Box key={entry.id} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '1 0 44px', minWidth: 44 }}>
-            <AppNotificationDockSlot />
-          </Box>;
+        {items.map(item => {
+          const label = t(`mobile.${item.id === 'profile' ? 'settings' : item.id}`);
           const active = isAppNavigationActive(pathname, item);
-          return <Tooltip key={item.id} title={t(`mobile.${item.id}`)}><ButtonBase component={Link} href={item.href}
+          return <Tooltip key={item.id} title={label}><ButtonBase component={Link} href={item.href}
             onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
-            data-guide={`nav-${item.id}`} aria-label={t(`mobile.${item.id}`)} aria-current={active ? 'page' : undefined}
+            data-guide={`nav-${item.id}`} aria-label={label} aria-current={active ? 'page' : undefined}
             sx={(theme) => ({ flex: active ? '2.2 1 104px' : '1 0 44px', minWidth: active ? 0 : 44, minHeight: 44,
               flexDirection: 'row', gap: active ? 0.5 : 0, px: active ? 0.5 : 0,
               borderRadius: SEGMENTED_RADIUS, cornerShape: 'round',
@@ -55,7 +44,7 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
               '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
               '&:hover': { bgcolor: 'action.hover' }, '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
               '@media (forced-colors: active)': { bgcolor: active ? 'Highlight' : 'Canvas', color: active ? 'HighlightText' : 'CanvasText' },
-            })}>{item.id === 'profile' ? <AppProfileNavigationAvatar active={active} /> : item.icon}<Typography component="span" sx={{ fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', minWidth: 0, textOverflow: 'ellipsis', maxWidth: active ? 110 : 0, overflow: 'hidden', opacity: active ? 1 : 0, transition: 'max-width 280ms ease, opacity 180ms ease', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }}>{t(`mobile.${item.id}`)}</Typography></ButtonBase></Tooltip>;
+            })}>{item.id === 'profile' ? <SettingsOutlinedIcon /> : item.icon}<Typography component="span" sx={{ fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', minWidth: 0, textOverflow: 'ellipsis', maxWidth: active ? 110 : 0, overflow: 'hidden', opacity: active ? 1 : 0, transition: 'max-width 280ms ease, opacity 180ms ease', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }}>{label}</Typography></ButtonBase></Tooltip>;
         })}
       </Box>
       {!guest && (workspaceAction ? <AppWorkspaceActionDockSlot /> : <AppCreateTripButton />)}

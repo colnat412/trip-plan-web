@@ -52,6 +52,8 @@ export interface AppDialogProps {
   /** Opt in when a child region, rather than the whole dialog body, owns scrolling. */
   contentScroll?: 'dialog' | 'children';
   showSheetHandle?: boolean;
+  headerNavigation?: 'back' | 'close';
+  showCancelAction?: boolean;
   hideHeader?: boolean;
   headerActions?: ReactNode;
   titleAlign?: 'center' | 'left';
@@ -78,6 +80,8 @@ const AppDialog = ({
   contentRef,
   contentScroll = 'dialog',
   showSheetHandle = false,
+  headerNavigation = 'back',
+  showCancelAction = false,
   hideHeader = false,
   headerActions,
   titleAlign = 'center',
@@ -200,6 +204,13 @@ const AppDialog = ({
                 },
               }),
               ...(isSheet && {
+                backgroundColor: (theme.vars?.palette ?? theme.palette).background.paper,
+                backgroundImage: 'none',
+                backdropFilter: 'none', WebkitBackdropFilter: 'none',
+                '@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': {
+                  backgroundColor: (theme.vars?.palette ?? theme.palette).background.paper,
+                  backdropFilter: 'none', WebkitBackdropFilter: 'none',
+                },
                 // Fit content from the bottom; long sheets leave the page visible above.
                 m: 0,
                 width: '100%',
@@ -210,9 +221,6 @@ const AppDialog = ({
                 pb: 'env(safe-area-inset-bottom, 0px)',
                 pl: 'env(safe-area-inset-left, 0px)',
                 pr: 'env(safe-area-inset-right, 0px)',
-                ...(!hideCloseButton && {
-                  '& .MuiButton-root[data-dialog-action="cancel"]': { display: 'none' },
-                }),
                 '& .MuiButton-root[data-dialog-action="primary"]': {
                   width: '100%',
                   minWidth: 0,
@@ -227,7 +235,7 @@ const AppDialog = ({
                 pl: 'env(safe-area-inset-left, 0px)',
                 pr: 'env(safe-area-inset-right, 0px)',
                 // Only explicitly marked footer actions participate in this layout.
-                ...(!hideCloseButton && {
+                ...(!hideCloseButton && !showCancelAction && {
                   '& .MuiButton-root[data-dialog-action="cancel"]': {
                     display: 'none',
                   },
@@ -259,10 +267,10 @@ const AppDialog = ({
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             gap: 1, px: 2, py: fullScreen || titleAlign === 'left' || onBack ? 0 : 0.75,
             minHeight: 'var(--app-dialog-header-height)', flexShrink: 0,
-            ...(isSheet && { borderBottom: 1, borderColor: 'divider' }),
+            ...(isSheet && { backgroundColor: 'background.paper', borderBottom: 0 }),
           }}
         >
-          {fullScreen || titleAlign === 'left' || onBack ? (
+          {headerNavigation === 'back' && (fullScreen || titleAlign === 'left' || onBack) ? (
             <AppBackHeader
               title={title}
               titleAlign={titleAlign}

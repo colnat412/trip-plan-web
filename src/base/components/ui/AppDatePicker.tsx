@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';
 import { Box, Typography } from '@mui/material';
 import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
@@ -11,7 +11,10 @@ import { enUS, viVN } from '@mui/x-date-pickers/locales';
 import { useLocale, useTranslations } from 'next-intl';
 import 'dayjs/locale/vi';
 import AppPickerField from './AppPickerField';
-import AppDialog from './AppDialog';
+import AppPopover from './AppPopover';
+import useMobileOverlayBack from '@/base/hooks/use-mobile-overlay-back';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import AppButton from './AppButton';
 import AppSegmentedControl from './AppSegmentedControl';
 import AppCalendarDay, { AppCalendarRangeContext } from './AppCalendarDay';
@@ -45,6 +48,28 @@ const AppDatePicker = (props: AppDatePickerProps) => {
   const t = useTranslations('calendar');
   const dialogId = useId();
   const [open, setOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
+  const [availableHeight, setAvailableHeight] = useState(360);
+  const updateAvailableHeight = useCallback(() => {
+    if (!anchorEl) return;
+    const viewport = window.visualViewport;
+    const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+    setAvailableHeight(Math.max(80, Math.floor(bottom - anchorEl.getBoundingClientRect().bottom - 16)));
+  }, [anchorEl]);
+  useEffect(() => {
+    if (!open) return;
+    window.addEventListener('resize', updateAvailableHeight);
+    window.visualViewport?.addEventListener('resize', updateAvailableHeight);
+    window.visualViewport?.addEventListener('scroll', updateAvailableHeight);
+    return () => {
+      window.removeEventListener('resize', updateAvailableHeight);
+      window.visualViewport?.removeEventListener('resize', updateAvailableHeight);
+      window.visualViewport?.removeEventListener('scroll', updateAvailableHeight);
+    };
+  }, [open, updateAvailableHeight]);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  useMobileOverlayBack(open && isMobile, () => { setOpen(false); return true; });
   const [draft, setDraft] = useState<CalendarRange>(['', '']);
   const [draftTime, setDraftTime] = useState('');
   const [activePart, setActivePart] = useState<'date' | 'time'>('date');
@@ -61,6 +86,7 @@ const AppDatePicker = (props: AppDatePickerProps) => {
 
   const openCalendar = () => {
     if (disabled) return;
+    updateAvailableHeight();
     setDraft([dates[0], dates[1]]);
     setDraftTime(timeValue);
     setActivePart('date');
@@ -81,19 +107,20 @@ const AppDatePicker = (props: AppDatePickerProps) => {
           value={activePart}
           onChange={setActivePart}
           disabled={disabled}
+          buttonSx={!inline ? { minHeight: 28, '& .MuiTypography-root': { fontSize: 12 } } : undefined}
           options={[
             { value: 'date', label: parseCalendarDate(selection[0])?.format('DD/MM/YYYY') || t('selectDate'), ariaLabel: t('selectDate') },
             { value: 'time', label: (inline ? timeValue.slice(0, 5) : draftTime) || t('selectTime'), ariaLabel: t('selectTime') },
           ]}
         />
       )}
-      <Typography aria-live="polite" sx={{ fontSize: '14px', color: 'text.secondary' }}>
+      {(inline || range || !includeTime) && <Typography aria-live="polite" sx={{ fontSize: inline ? 14 : 12, color: 'text.secondary' }}>
         {range
           ? selection[0] && selection[1]
             ? `${parseCalendarDate(selection[0])?.format('DD/MM/YYYY')} – ${parseCalendarDate(selection[1])?.format('DD/MM/YYYY')}`
             : t(selection[0] ? 'selectEnd' : 'selectStart')
           : selection[0] ? parseCalendarDate(selection[0])?.format('DD/MM/YYYY') : t('selectDate')}
-      </Typography>
+      </Typography>}
       <LocalizationProvider
         dateAdapter={AdapterDayjs}
         adapterLocale={locale === 'vi' ? 'vi' : 'en'}
@@ -151,6 +178,15 @@ const AppDatePicker = (props: AppDatePickerProps) => {
               '& .MuiDayCalendar-weekDayLabel': { flex: 1, maxWidth: 44, m: 0 },
               '& .MuiPickersCalendarHeader-root': { px: 0 },
               '& .MuiDayCalendar-slideTransition': { minHeight: 264 },
+              ...(!inline && {
+                '--app-calendar-day-height': '28px',
+                '& .MuiDayCalendar-slideTransition': { minHeight: 168 },
+                '& .MuiDayCalendar-weekContainer': { gap: 0, my: 0 },
+                '& .MuiDayCalendar-weekDayLabel': { flex: 1, maxWidth: 44, m: 0, height: 24, fontSize: 11 },
+                '& .MuiPickersCalendarHeader-root': { px: 0, my: 0, minHeight: 36, maxHeight: 36 },
+                '& .MuiPickersCalendarHeader-label': { fontSize: 12 },
+                '& .MuiPickerDay-root': { fontSize: 12 },
+              }),
             }}
           />
         </AppCalendarRangeContext.Provider>}
@@ -162,28 +198,35 @@ const AppDatePicker = (props: AppDatePickerProps) => {
 
   return (
     <>
-      <AppPickerField
+      <Box ref={setAnchorEl} sx={{ minWidth: 0 }}>
+        <AppPickerField
+          label={label}
+          value={display}
+          placeholder={range ? t('rangePlaceholder') : t('datePlaceholder')}
+          disabled={disabled}
+          required={required}
+          error={error}
+          helperText={helperText}
+          open={open}
+          dialogId={dialogId}
+          onOpen={openCalendar}
+          icon={<CalendarMonthRoundedIcon color="action" sx={{ fontSize: 18 }} />}
+        />
+      </Box>
+      <AppPopover
+        onClick={(event) => event.stopPropagation()}
+        anchorEl={anchorEl}
+        width={280}
+        maxHeight={availableHeight}
+        density="compact"
+        surface="solid"
         label={label}
-        value={display}
-        placeholder={range ? t('rangePlaceholder') : t('datePlaceholder')}
-        disabled={disabled}
-        required={required}
-        error={error}
-        helperText={helperText}
-        open={open}
-        dialogId={dialogId}
-        onOpen={openCalendar}
-        icon={<CalendarMonthRoundedIcon color="action" />}
-      />
-      <AppDialog
         open={open}
         onClose={() => setOpen(false)}
-        title={label}
-        maxWidth="xs"
-        actions={<AppButton onClick={apply} disabled={!validDraft || disabled}>{t('apply')}</AppButton>}
+        actions={<AppButton fullWidth size="small" sx={{ minHeight: 36 }} onClick={apply} disabled={!validDraft || disabled}>{t('apply')}</AppButton>}
       >
         {open && calendar}
-      </AppDialog>
+      </AppPopover>
     </>
   );
 };

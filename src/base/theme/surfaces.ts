@@ -67,18 +67,23 @@ export const brandSurface = (theme: Theme, lightShare = 28): CSSObject => {
 };
 
 /** Shared selected treatment for navigation, choices and filters in both color schemes. */
-export const selectedSurface = (theme: Theme): CSSObject => {
+export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab'): CSSObject => {
   const palette = theme.vars?.palette ?? theme.palette;
+  const fill = variant === 'dropdown' ? brandSurface(theme) : {
+    backgroundColor: palette.primary.main,
+    color: palette.primary.contrastText,
+    borderColor: 'transparent',
+  };
   return {
-    ...brandSurface(theme),
+    ...fill,
     '--app-selected-icon-color': palette.primary.contrastText,
     backgroundImage: 'none',
     boxShadow: 'none',
     '& .MuiSvgIcon-root, & .MuiListItemIcon-root': { color: 'inherit' },
-    '&:hover': brandSurface(theme, 20),
-    '&:active': brandSurface(theme, 12),
+    '&:hover': variant === 'dropdown' ? brandSurface(theme, 20) : fill,
+    '&:active': variant === 'dropdown' ? brandSurface(theme, 12) : fill,
     '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)': {
-      ...brandSurface(theme),
+      ...fill,
       backdropFilter: 'none',
       WebkitBackdropFilter: 'none',
       boxShadow: 'none',
@@ -98,3 +103,6 @@ export const selectedSurface = (theme: Theme): CSSObject => {
     },
   };
 };
+
+/** Dropdown choices retain their existing tint independently of tabs and filters. */
+export const dropdownSelectedSurface = (theme: Theme): CSSObject => selectedSurface(theme, 'dropdown');
