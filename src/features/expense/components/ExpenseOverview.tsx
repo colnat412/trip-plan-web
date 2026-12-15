@@ -5,9 +5,8 @@ import AppLoadingState from '@/base/components/ui/AppLoadingState';
 
 import { useState } from 'react';
 import { Box, Typography, Stack } from '@mui/material';
-import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   AppButton,
   AppCard,
@@ -20,6 +19,7 @@ import {
   type ColumnFilterValue,
   type TableSortState,
 } from '@/base/components/ui';
+import { formatCurrency } from '@/base/utils';
 import { useTripContext } from '@/features/trip/context/TripContext';
 import { useTripPermissions } from '@/features/trip/hooks/useTripPermissions';
 import useTripBudgetSummary from '../hooks/useTripBudgetSummary';
@@ -30,7 +30,6 @@ import {
   useDeleteExpense,
   useSetBudget,
 } from '../hooks/useExpenseMutation';
-import BudgetMetricsCards from './BudgetMetricsCards';
 import CategorySpendingList from './CategorySpendingList';
 import CategorySpendingChart from './CategorySpendingChart';
 import ExpenseTable from './ExpenseTable';
@@ -53,6 +52,7 @@ const SHOW_EXPENSE_FILTERS = false;
 const ExpenseOverview = () => {
   const router = useRouter();
   const t = useTranslations('expense');
+  const locale = useLocale();
   const tErrors = useTranslations('errors');
   const {
     activeTrip,
@@ -266,6 +266,10 @@ const ExpenseOverview = () => {
     );
   }
 
+  const budgetLabel = !summary ? '—' : summary.totalBudget > 0
+    ? formatCurrency(summary.totalBudget, summary.currency || activeTrip.baseCurrency, locale)
+    : t('metrics.noLimit');
+
   return (
     <AppPageContainer
       embedded
@@ -278,42 +282,28 @@ const ExpenseOverview = () => {
     >
       <AppPageHeader
         title={t('pageTitle')}
-        titleActions={<Typography variant="body2" color="text.secondary">{activeTrip.baseCurrency}</Typography>}
-        actionsSx={{ display: { xs: 'none', sm: 'flex' } }}
-        actions={canWrite && canManage ? (
+        titleActions={canManage ? (
           <AppButton
-            intent="secondary"
-            size="medium"
-            startIcon={<TuneRoundedIcon fontSize="small" />}
+            intent="text"
+            aria-label={t('setBudget')}
+            title={t('setBudget')}
             onClick={() => setSetBudgetOpen(true)}
+            disabled={!summary || isSummaryLoading || isSummaryStale || isSettingBudget}
+            sx={{ minHeight: 44, minWidth: 0, maxWidth: '60vw', fontSize: { xs: 14, sm: 18 }, fontWeight: 700, overflowWrap: 'anywhere' }}
           >
-            {t('setBudget')}
+            {t('budgetTotal', { amount: budgetLabel })}
           </AppButton>
-        ) : undefined}
+        ) : (
+          <Typography title={t('metrics.totalBudget')} sx={{ color: 'primary.main', fontSize: { xs: 14, sm: 18 }, fontWeight: 700, maxWidth: '60vw', overflowWrap: 'anywhere' }}>
+            {t('budgetTotal', { amount: budgetLabel })}
+          </Typography>
+        )}
       />
 
-      <AppCard component="section"
+      <AppCard component="section" data-liquid-static="spending-card"
         sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: 2 }}
-        contentSx={{ display: 'flex', flexDirection: { xs: 'column', xl: 'row' }, gap: { xs: 2, xl: 3 }, alignItems: 'stretch' }}
+        contentSx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            minWidth: 0,
-            flex: { xl: '1.2 1 0' },
-            alignItems: 'stretch',
-          }}
-        >
-          <BudgetMetricsCards
-            summary={summary}
-            isLoading={isSummaryLoading || isSummaryStale}
-            onRetry={() => refetchSummary()}
-            currency={activeTrip.baseCurrency}
-            onOpenSetBudget={canManage ? () => setSetBudgetOpen(true) : undefined}
-          />
-        </Box>
-
         {summary?.categoryBreakdown && (
           <Stack spacing={1.5} sx={{ minWidth: 0, flex: { xl: '1 1 0' },
             py: { xl: 1 }, justifyContent: 'center' }}>
@@ -353,7 +343,7 @@ const ExpenseOverview = () => {
         )}
       </AppCard>
 
-      <AppCard component="section" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 1, sm: 2 } }}>
+      <AppCard component="section" data-liquid-static="expenses-list" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 1, sm: 2 } }}>
         <ExpenseTable
           expenses={expenses}
           dailyTotals={summary?.dailyTotals}

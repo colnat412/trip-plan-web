@@ -219,14 +219,14 @@ const SettlementOverview = () => {
       <AppPageHeader title={t('pageTitle')} actions={viewBusy ? <AppLoadingIndicator /> : undefined} />
       {summaryError && <AppErrorState compact status={summaryError.status} onRetry={() => refetch()} />}
 
-      <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: PAGE_SPACING, opacity: viewBusy ? 0.65 : 1 }}>
-      <Stack sx={{ minWidth: 0, gap: PAGE_SPACING, flex: { xs: '1 1 100%', xl: '1 1 calc(50% - 10px)' } }}>
+      <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', minWidth: 0, gap: PAGE_SPACING, opacity: viewBusy ? 0.65 : 1 }}>
+      <Stack sx={{ minWidth: 0, gap: PAGE_SPACING, flex: { xs: '1 1 100%', xl: '1 1 0' } }}>
         <MyBalanceCard
           myBalance={summary?.myBalance ?? 0}
           myStatus={summary?.myStatus ?? 'SETTLED'}
           currency={currency}
         />
-      <AppCard component="section" sx={{ px: 1, py: 1.5, minWidth: 0, flex: 1 }}>
+      <AppCard component="section" sx={{ p: { xs: '12px 8px', sm: 2 }, minWidth: 0 }}>
       <Stack spacing={0.5}>
         <AppSectionHeader title={t('suggestedTitle')} count={workspace?.suggestedSettlements.pagination.totalElements ?? 0} />
 
@@ -246,7 +246,7 @@ const SettlementOverview = () => {
       </AppCard>
       </Stack>
 
-      <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: { xs: '1 1 100%', xl: '1 1 calc(50% - 10px)' } }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: { xs: '1 1 100%', xl: '1 1 0' } }}>
       <MemberBalancesTable
         key={tripId}
         memberBalances={workspace?.memberBalances.items ?? []}
@@ -258,7 +258,7 @@ const SettlementOverview = () => {
       />
       </Box>
 
-      <AppCard component="section" sx={{ px: 1, py: 1.5, minWidth: 0, flex: '1 1 100%' }}>
+      <AppCard component="section" sx={{ p: { xs: '12px 8px', sm: 2 }, minWidth: 0, flex: '1 1 100%' }}>
       <Stack spacing={0.75} sx={{ width: '100%', minWidth: 0 }}>
         <AppSectionHeader
           title={t('historyTitle')}

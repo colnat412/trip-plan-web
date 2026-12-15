@@ -631,7 +631,7 @@
     "avatarUnavailable": "Ảnh không còn khả dụng. Vui lòng chọn lại ảnh.",
     "avatarTooLarge": "Ảnh vượt quá dung lượng cho phép.",
     "avatarOnlyNote": "Bạn có thể thay đổi ảnh đại diện. Các thông tin khác vui lòng liên hệ QTV.",
-    "pageTitle": "Cá nhân",
+    "pageTitle": "Cài đặt",
     "editProfile": "Chỉnh sửa thông tin",
     "backToProfile": "Về trang cá nhân",
     "collections": "Bộ sưu tập"
@@ -648,6 +648,7 @@
     "destination": "Điểm đến",
     "notUpdated": "Chưa cập nhật",
     "setBudget": "Chỉnh ngân sách",
+    "budgetTotal": "Tổng: {amount}",
     "addExpense": "Thêm khoản chi",
     "noTripTitle": "Chưa chọn chuyến đi nào",
     "noTripDesc": "Để theo dõi ngân sách và ghi lại các khoản chi tiêu, vui lòng tạo mới hoặc chọn một chuyến đi từ danh sách chuyến đi của bạn.",
@@ -1594,6 +1595,7 @@
     "publishError": "Không xuất bản được. Kiểm tra quyền chủ chuyến, ngày lịch trình và giới hạn 60 ngày / 1.000 hoạt động; sau đó xem trước lại.",
     "publishFromPlan": "Đăng mẫu từ lịch trình",
     "loading": "Đang tải…",
+    "emptySearch": "Không tìm thấy mẫu phù hợp.",
     "emptyMine": "Bạn chưa đăng mẫu nào.",
     "statusPublished": "Đang xuất bản",
     "statusUnpublished": "Đã gỡ",
@@ -1903,7 +1905,18 @@
     "loadingPrevious": "Đang tải…",
     "deleteAction": "Xóa"
   },
+  "passwordRequirements": {
+    "label": "Tiêu chí mật khẩu",
+    "uppercase": "Có chữ hoa",
+    "lowercase": "Có chữ thường",
+    "special": "Có ký tự đặc biệt",
+    "number": "Có chữ số",
+    "minLength": "Tối thiểu 8 ký tự",
+    "met": "Đã đạt",
+    "notMet": "Chưa đạt"
+  },
   "passwordSettings": {
+    "requirementsNotMet": "Mật khẩu cần đáp ứng đủ các tiêu chí bên dưới.",
     "setTitle": "Đặt mật khẩu",
     "changeTitle": "Đổi mật khẩu",
     "setDescription": "Thêm cách đăng nhập bằng email.",

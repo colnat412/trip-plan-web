@@ -81,7 +81,7 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
   return <AppPageContainer embedded sx={{ flex: '1 1 0', overflow: 'hidden', gap: 1.5 }}>
     <Box sx={{ flexShrink: 0 }}><AppPageHeader title={t('title')} /></Box>
     {query.error && <AppErrorState status={query.error.status} onRetry={() => query.refetch()} compact />}
-    <Box sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, minWidth: 0,
+    <Box data-liquid-static="notes-panel" sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, minWidth: 0,
       bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderRadius: 'var(--app-radius-card)', overflow: 'hidden' }}>
     <Box ref={listRef} role="log" aria-label={t('listLabel')} aria-live="polite" aria-relevant="additions"
       onScroll={() => {
@@ -116,7 +116,7 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
               </Divider>}
               <Box sx={{ display: 'flex', justifyContent: own ? 'flex-end' : 'flex-start', alignItems: 'flex-start', gap: 1, minWidth: 0, px: 0.25 }}>
                 {!own && avatar}
-                <Box {...press} data-note-id={note.id} role="group" tabIndex={0}
+                <Box {...press} data-note-id={note.id} data-liquid-static="note-bubble" data-note-own={own ? 'true' : undefined} role="group" tabIndex={0}
                   aria-label={`${t('messageFrom', { name: author })}. ${t('pressHint')}`}
                   sx={{ px: 1.25, py: 1, boxSizing: 'border-box', minWidth: 0, maxWidth: { xs: 'calc(100% - 36px)', sm: '75%', lg: 640 },
                     borderRadius: 'var(--app-radius-card)',

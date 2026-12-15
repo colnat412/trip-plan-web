@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
+import { keyframes } from '@mui/material/styles';
 import DonutLargeRoundedIcon from '@mui/icons-material/DonutLargeRounded';
 import { useLocale, useTranslations } from 'next-intl';
 import { AppButton, AppEmptyState } from '@/base/components/ui';
@@ -16,6 +17,11 @@ interface CategorySpendingChartProps {
   totalBudget: number;
   compact?: boolean;
 }
+
+const drawSegment = keyframes`
+  from { stroke-dasharray: 0 var(--chart-circumference); }
+  to { stroke-dasharray: var(--chart-dasharray); }
+`;
 
 const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = false }: CategorySpendingChartProps) => {
   const locale = useLocale();
@@ -59,14 +65,15 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
     return { ...item, length, offset: previousSpent / totalSpent * circumference,
       gap: spending.length > 1 ? Math.min(3, length * 0.12) : 0 };
   });
+  const chartDataKey = categories.map(item => `${item.category}:${item.spentAmount}:${item.limitAmount}`).join('|');
 
   return (
-    <Box component="section" sx={{ minWidth: 0, width: '100%' }}>
+    <Box component="section" data-expense-chart sx={{ minWidth: 0, width: '100%' }}>
       <Stack spacing={1.5}>
         <Typography component="h2" sx={{ fontSize: '14px', fontWeight: 600 }}>{t('title')}</Typography>
         {categories.length === 0 ? <AppEmptyState title={t('empty')} icon={<DonutLargeRoundedIcon />} /> : (
           <Stack spacing={0.75} sx={{ alignItems: 'center', minWidth: 0, width: '100%' }}>
-            <Box sx={{ width: compact ? 208 : 240, maxWidth: '100%', color: 'text.primary' }}>
+            <Box key={chartDataKey} sx={{ width: compact ? 208 : 240, maxWidth: '100%', color: 'text.primary' }}>
               <svg viewBox="0 0 240 240" width="100%" role="group" aria-label={summary}
                 style={{ display: 'block', fontFamily: 'inherit' }}>
                 <title>{summary}</title>
@@ -87,7 +94,12 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                         toggleCategory(segment.category);
                       }
                     }}
-                    sx={{ cursor: 'pointer', '&:focus-visible': { outline: 'none', stroke: 'text.primary', opacity: 1 } }} />
+                    sx={{ cursor: 'pointer', outline: 'none',
+                      '--chart-circumference': circumference,
+                      '--chart-dasharray': `${segment.length - segment.gap} ${circumference - segment.length + segment.gap}`,
+                      animation: `${drawSegment} 600ms cubic-bezier(0.2, 0, 0, 1) both`,
+                      '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+                      '&:focus-visible': { stroke: 'text.primary', opacity: 1 } }} />
                 ))}
                 <text x="120" y="100" textAnchor="middle" fill="currentColor" fontSize="12" opacity="0.7"
                   textLength={centerLabel.length > 18 ? 120 : undefined} lengthAdjust="spacingAndGlyphs">{centerLabel}</text>
@@ -109,7 +121,7 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                 const accessibleLabel = `${details}${overAmount > 0 ? `. ${t('overBudget', { amount: money(overAmount) })}` : ''}`;
                 return (
                   <Box component="li" key={item.category} sx={{ flex: '0 1 calc(50% - 3px)', minWidth: 0 }}>
-                    <AppButton intent="text" fullWidth disableRipple aria-pressed={selected} aria-label={accessibleLabel} title={accessibleLabel}
+                    <AppButton data-liquid-skip data-expense-legend intent="text" fullWidth disableRipple aria-pressed={selected} aria-label={accessibleLabel} title={accessibleLabel}
                       onClick={() => toggleCategory(item.category)}
                       sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 0.5, minHeight: 44,
                         px: 1, py: 0.5, color: 'text.primary', bgcolor: 'action.hover',

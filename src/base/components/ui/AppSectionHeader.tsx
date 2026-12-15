@@ -79,10 +79,12 @@ const AppSectionHeader = ({
             component="span"
             sx={{
               flexShrink: 0,
-              px: 1,
-              py: 0.25,
-              borderRadius: 'var(--app-radius-pill)',
-              bgcolor: 'action.selected',
+              display: 'inline-flex',
+              alignItems: 'center',
+              lineHeight: 1.4,
+              p: 0,
+              border: 0,
+              bgcolor: 'transparent',
               color: 'text.secondary',
               fontSize: '12px',
               fontWeight: 600,

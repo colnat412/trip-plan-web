@@ -7,7 +7,7 @@ import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
 import AccountBalanceRoundedIcon from '@mui/icons-material/AccountBalanceRounded';
 import ConfirmationNumberRoundedIcon from '@mui/icons-material/ConfirmationNumberRounded';
 import ShoppingBagRoundedIcon from '@mui/icons-material/ShoppingBagRounded';
-import MoreHorizRoundedIcon from '@mui/icons-material/MoreHorizRounded';
+import CategoryRoundedIcon from '@mui/icons-material/CategoryRounded';
 import type { AppSelectOption } from '@/base/components/ui';
 import type { SvgIconProps } from '@mui/material';
 import { categoryColors } from '@/base/theme/category-colors';
@@ -74,7 +74,7 @@ export const CATEGORY_CONFIG: Record<TripCategory | string, CategoryConfig> = {
   VISIT: createCategoryConfig(AccountBalanceRoundedIcon, '#e8f5e9', '#2e7d32'),
   SIGHTSEEING: createCategoryConfig(ConfirmationNumberRoundedIcon, '#e0f2f1', '#00695c'),
   SHOPPING: createCategoryConfig(ShoppingBagRoundedIcon, '#fce4ec', '#c2185b'),
-  OTHER: createCategoryConfig(MoreHorizRoundedIcon, '#f5f5f5', '#616161'),
+  OTHER: createCategoryConfig(CategoryRoundedIcon, '#f5f5f5', '#616161'),
 };
 
 export const getCategorySelectOptions = (

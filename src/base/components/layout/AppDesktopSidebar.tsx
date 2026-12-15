@@ -1,11 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { Box, Stack, Typography } from '@mui/material';
+import { useId, useState } from 'react';
+import { Box, ButtonBase, Collapse, Stack, Typography, useMediaQuery } from '@mui/material';
+import LuggageOutlinedIcon from '@mui/icons-material/LuggageOutlined';
+import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
+import { interactionTransition } from '@/base/theme/interactions';
 import { useTranslations } from 'next-intl';
 import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 import { useTripContext } from '@/features/trip/context/TripContext';
-import { formatDateRange } from '@/base/utils';
 import AppBrand from './AppBrand';
 import AppNavigationLink from './AppNavigationLink';
 import { APP_NAVIGATION_ITEMS, DESKTOP_NAV_BREAKPOINT, isAppNavigationActive } from './navigation/config';
@@ -17,6 +20,10 @@ export default function AppDesktopSidebar() {
   const workspace = useTranslations('tripWorkspace');
   const { pathname } = useAppNavigation();
   const { activeTrip } = useTripContext();
+  const [collapsedTripId, setCollapsedTripId] = useState<string | null>(null);
+  const workspaceId = useId();
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const workspaceOpen = collapsedTripId !== String(activeTrip?.id);
   const profile = APP_NAVIGATION_ITEMS.find(item => item.id === 'profile');
   return <Box component="aside" sx={theme => ({
     display: 'none',
@@ -34,13 +41,25 @@ export default function AppDesktopSidebar() {
       {APP_NAVIGATION_ITEMS.filter(item => item.id !== 'profile').map(item =>
         <AppNavigationLink key={item.id} item={item} expanded active={isAppNavigationActive(pathname, item)} />)}
       {activeTrip && <Stack spacing={0.5} sx={{ pt: 1.5, gap: 0.5 }}>
-        <Stack spacing={0.5} sx={{ px: 1.5, py: 1, minWidth: 0 }}>
-          <Typography noWrap title={activeTrip.name} sx={{ fontSize: 13, fontWeight: 600 }}>{activeTrip.name}</Typography>
-          <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>{formatDateRange(activeTrip.startDate, activeTrip.endDate)}</Typography>
-        </Stack>
-        {TRIP_WORKSPACE_ITEMS.map(item => <AppNavigationLink key={item.id} item={item} expanded label={workspace(item.labelKey)}
+        <ButtonBase type="button" aria-expanded={workspaceOpen} aria-controls={workspaceId}
+          onClick={() => setCollapsedTripId(workspaceOpen ? String(activeTrip.id) : null)}
+          sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 44, minWidth: 0, px: 1.5,
+            color: 'text.primary', borderRadius: 'var(--app-radius-small)', textAlign: 'left',
+            '&:hover': { bgcolor: 'action.hover' },
+            '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 } }}>
+          <LuggageOutlinedIcon sx={{ fontSize: 20, flexShrink: 0 }} />
+          <Typography noWrap title={activeTrip.name} sx={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700 }}>{activeTrip.name}</Typography>
+          <KeyboardArrowDownRoundedIcon sx={theme => ({ fontSize: 18, flexShrink: 0,
+            transform: workspaceOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+            ...interactionTransition(theme, ['transform']) })} />
+        </ButtonBase>
+        <Collapse id={workspaceId} in={workspaceOpen} timeout={reducedMotion ? 0 : 200} unmountOnExit inert={!workspaceOpen}>
+        <Stack spacing={0.5} sx={{ minWidth: 0 }}>
+        {TRIP_WORKSPACE_ITEMS.map(item => <AppNavigationLink key={item.id} item={item} expanded nested label={workspace(item.labelKey)}
           href={`${item.href}?tripId=${encodeURIComponent(String(activeTrip.id))}`}
           active={isAppNavigationActive(pathname, item)} />)}
+        </Stack>
+        </Collapse>
       </Stack>}
     </Stack>
     {profile && <Box sx={{ pt: 1 }}>

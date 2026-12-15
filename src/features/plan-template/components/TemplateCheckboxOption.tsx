@@ -32,7 +32,7 @@ const TemplateCheckboxOption = ({
       bgcolor: 'background.paper',
       color: disabled ? 'text.disabled' : 'text.primary',
       cursor: disabled ? 'default' : 'pointer',
-      '&:focus-within': {
+      '&:has(.Mui-focusVisible)': {
         outline: '2px solid',
         outlineColor: 'primary.main',
         outlineOffset: 2,

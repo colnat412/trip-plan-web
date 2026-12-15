@@ -104,6 +104,7 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
     <>
       <AppButton
         intent="text"
+        data-liquid-surface="trip"
         size="small"
         onClick={(event) => {
           setAnchorEl(event.currentTarget);
@@ -172,6 +173,7 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
         </Stack>
       </AppButton>
       <AppPopover
+        data-liquid-popover="trip-switcher"
         id={popoverId}
         anchorEl={anchorEl}
         open={open}

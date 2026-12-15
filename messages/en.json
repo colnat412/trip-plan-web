@@ -631,7 +631,7 @@
     "avatarUnavailable": "This upload is unavailable. Please select the image again.",
     "avatarTooLarge": "The image exceeds the size limit.",
     "avatarOnlyNote": "You can only change your avatar.",
-    "pageTitle": "Profile",
+    "pageTitle": "Settings",
     "editProfile": "Edit profile",
     "backToProfile": "Back to profile",
     "collections": "Collections"
@@ -648,6 +648,7 @@
     "destination": "Destination",
     "notUpdated": "Not updated",
     "setBudget": "Edit budget",
+    "budgetTotal": "Total: {amount}",
     "addExpense": "Add expense",
     "noTripTitle": "No trip selected",
     "noTripDesc": "To track your budget and record expenses, please create a new trip or select one from your trips list.",
@@ -1594,6 +1595,7 @@
     "publishError": "Unable to publish. Check trip ownership, itinerary dates and the limits of 60 days / 1,000 activities, then preview again.",
     "publishFromPlan": "Publish from your itinerary",
     "loading": "Loading…",
+    "emptySearch": "No matching templates found.",
     "emptyMine": "You have not published any templates.",
     "statusPublished": "Published",
     "statusUnpublished": "Unpublished",
@@ -1903,7 +1905,18 @@
     "loadingPrevious": "Loading…",
     "deleteAction": "Delete"
   },
+  "passwordRequirements": {
+    "label": "Password requirements",
+    "uppercase": "An uppercase letter",
+    "lowercase": "A lowercase letter",
+    "special": "A special character",
+    "number": "A number",
+    "minLength": "At least 8 characters",
+    "met": "Met",
+    "notMet": "Not met"
+  },
   "passwordSettings": {
+    "requirementsNotMet": "Your password must meet all the requirements below.",
     "setTitle": "Set password",
     "changeTitle": "Change password",
     "setDescription": "Add email sign-in.",

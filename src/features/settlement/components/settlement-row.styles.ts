@@ -1,6 +1,6 @@
 /** Compact grouped lists; status chips retain their shared appearance. */
 export const settlementListStyles = {
-  card: { p: 0, width: '100%', minWidth: 0, boxSizing: 'border-box', borderRadius: 'var(--app-radius-control)' },
+  card: { p: { xs: 0, sm: 0 }, width: '100%', minWidth: 0, boxSizing: 'border-box', borderRadius: 'var(--app-radius-control)' },
   item: { width: '100%', minWidth: 0, borderBottom: 1, borderColor: 'divider', textAlign: 'left', '&:last-child': { borderBottom: 0 } },
   row: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, width: '100%', boxSizing: 'border-box', minWidth: 0, minHeight: 44, px: 0, py: 0.5 },
   avatar: { width: 30, height: 30, fontSize: 13, fontWeight: 600, flexShrink: 0 },

@@ -39,7 +39,7 @@ const PlanMapPanel = ({
   const destinationUnavailable = showDestination && !!destination.trim() && !fallback.loading && !fallback.location;
 
   return (
-      <Box component="section" aria-busy={busy} sx={{
+      <Box component="section" data-liquid-region="map" aria-busy={busy} sx={{
         position: 'relative', width: '100%',
         height: '100%', minWidth: 0,
         bgcolor: 'action.hover', overflow: 'hidden',

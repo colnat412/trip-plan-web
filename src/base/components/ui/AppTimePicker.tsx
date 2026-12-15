@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, type MouseEvent, type ReactNode } from 'react';
 import { Box, FormHelperText, Stack, Typography } from '@mui/material';
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
 import { MultiSectionDigitalClock } from '@mui/x-date-pickers/MultiSectionDigitalClock';
@@ -53,6 +53,9 @@ const AppTimePicker = (props: AppTimePickerProps) => {
   const dialogId = useId();
   const [open, setOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
+  const [pickerAnchor, setPickerAnchor] = useState<HTMLElement | null>(null);
+  const [popupHeight, setPopupHeight] = useState(320);
+  const [clockRows, setClockRows] = useState(3);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   useMobileOverlayBack(open && isMobile, () => { setOpen(false); return true; });
@@ -65,6 +68,15 @@ const AppTimePicker = (props: AppTimePickerProps) => {
 
   const openPicker = () => {
     if (disabled) return;
+    // Anchor the visible capsule/input, rather than its wider layout wrapper.
+    const trigger = anchorEl?.querySelector<HTMLElement>('[data-activity-time], .MuiInputBase-root') ?? anchorEl;
+    if (trigger) {
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const below = Math.floor(viewportHeight - trigger.getBoundingClientRect().bottom - 12);
+      setPickerAnchor(trigger);
+      setPopupHeight(Math.max(220, Math.min(320, below)));
+      setClockRows(below < 260 ? 2 : 3);
+    }
     setDraft(props.mode === 'range' ? [...props.value] : [props.value, '']);
     setActive(0);
     setOpen(true);
@@ -75,6 +87,13 @@ const AppTimePicker = (props: AppTimePickerProps) => {
     else props.onChange(draft[0]);
     setOpen(false);
   };
+  const clearActive = (event: MouseEvent<HTMLButtonElement>) => {
+    setDraft(previous => active === 0 ? ['', previous[1]] : [previous[0], '']);
+    // Clearing disables this button. Keep focus inside the popup so Escape
+    // and keyboard navigation continue working instead of falling to <body>.
+    event.currentTarget.closest<HTMLElement>('[role="dialog"]')?.focus({ preventScroll: true });
+  };
+  const clockHeight = clockRows * 32 + 8;
 
   return (
     <>
@@ -103,37 +122,48 @@ const AppTimePicker = (props: AppTimePickerProps) => {
       </Box>
       <AppPopover
         onClick={(event) => event.stopPropagation()}
-        anchorEl={anchorEl}
-        width={320}
+        anchorEl={pickerAnchor}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+        marginThreshold={8}
+        width={248}
+        maxHeight={popupHeight}
+        density="compact"
         surface="solid"
         label={label}
         open={open}
         onClose={() => setOpen(false)}
-        title={label}
-        actions={<AppButton fullWidth onClick={apply} disabled={!valid || disabled}>{t('apply')}</AppButton>}
+        title={renderTrigger ? undefined : label}
+        actions={<Box sx={{ display: 'flex', gap: 1 }}>
+          {!required && <AppButton intent="text" size="small" onClick={clearActive}
+            aria-label={t(range ? active === 0 ? 'clearStart' : 'clearEnd' : 'clear')}
+            disabled={disabled || !draft[active]} sx={{ flex: 1, minWidth: 0, minHeight: 36, fontSize: 12, px: 1 }}>{t('clear')}</AppButton>}
+          <AppButton onClick={apply} size="small" disabled={!valid || disabled}
+            sx={{ flex: 1, minWidth: 0, minHeight: 36, fontSize: 12, px: 1 }}>{t('apply')}</AppButton>
+        </Box>}
       >
         {open && (
-          <Stack id={dialogId} spacing={2} sx={{ minWidth: 0 }}>
+          <Stack id={dialogId} spacing={1} sx={{ minWidth: 0 }}>
             {range && (
               <AppSegmentedControl<0 | 1>
                 value={active}
                 onChange={setActive}
                 label={t('rangeLabel')}
                 disabled={disabled}
+                buttonSx={{ minHeight: 32, px: 0.5, py: 0.25 }}
                 options={([0, 1] as const).map(index => ({
                   value: index,
                   ariaLabel: t(index === 0 ? 'start' : 'end'),
-                  label: <Stack spacing={0.5} sx={{ minWidth: 0 }}>
-                    <Typography variant="caption">{t(index === 0 ? 'start' : 'end')}</Typography>
-                    <Typography sx={{ fontSize: 18, fontWeight: 600 }}>{draft[index] || '--:--'}</Typography>
+                  label: <Stack direction="row" spacing={0.5} sx={{ minWidth: 0, alignItems: 'center' }}>
+                    <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{draft[index] || '--:--'}</Typography>
                   </Stack>,
                 }))}
               />
             )}
             <Stack spacing={0.5} sx={{ minWidth: 0 }}>
             <Box sx={{ display: 'flex' }} aria-hidden="true">
-              <Typography sx={{ flex: 1, textAlign: 'center', fontSize: '13px', color: 'text.secondary' }}>{t('hours')}</Typography>
-              <Typography sx={{ flex: 1, textAlign: 'center', fontSize: '13px', color: 'text.secondary' }}>{t('minutes')}</Typography>
+              <Typography sx={{ flex: 1, textAlign: 'center', fontSize: '11px', color: 'text.secondary' }}>{t('hours')}</Typography>
+              <Typography sx={{ flex: 1, textAlign: 'center', fontSize: '11px', color: 'text.secondary' }}>{t('minutes')}</Typography>
             </Box>
             <LocalizationProvider
               dateAdapter={AdapterDayjs}
@@ -157,24 +187,15 @@ const AppTimePicker = (props: AppTimePickerProps) => {
                   });
                 }}
                 sx={{
-                  width: '100%', minWidth: 0,
-                  // 5 dòng x 40px + đệm trên dưới 4px: không còn dòng bị cắt dở ở mép cột.
-                  '& .MuiMultiSectionDigitalClockSection-root': { flex: 1, width: 'auto', minWidth: 0, px: 1, py: '4px', maxHeight: '208px' },
-                  '& .MuiMultiSectionDigitalClockSection-item': { width: '100%', m: 0, borderRadius: 'var(--app-radius-control)', minHeight: 40 },
+                  width: '100%', minWidth: 0, height: clockHeight, maxHeight: clockHeight,
+                  // Keep complete rows inside the available space below the trigger.
+                  '& .MuiMultiSectionDigitalClockSection-root': { flex: 1, width: 'auto', minWidth: 0, px: 0.5, py: '4px', maxHeight: clockHeight },
+                  '& .MuiMultiSectionDigitalClockSection-item': { width: '100%', m: 0, py: 0, borderRadius: 'var(--app-radius-control)', minHeight: 32, height: 32, fontSize: 12 },
                 }}
               />
             </LocalizationProvider>
             </Stack>
             {invalidOrder && <FormHelperText error role="alert">{t('invalidOrder')}</FormHelperText>}
-            {!required && (
-              <AppButton
-                intent="text"
-                disabled={disabled || !draft[active]}
-                onClick={() => setDraft((previous) => active === 0 ? ['', previous[1]] : [previous[0], ''])}
-              >
-                {t(range ? active === 0 ? 'clearStart' : 'clearEnd' : 'clear')}
-              </AppButton>
-            )}
           </Stack>
         )}
       </AppPopover>

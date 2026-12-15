@@ -58,7 +58,7 @@ const TripSwitcherResults = ({
       </Box>
     );
   return (
-    <Box aria-busy={isFetching || isFetchingNextPage}>
+    <Box data-liquid-list aria-busy={isFetching || isFetchingNextPage}>
       <Stack spacing={0.5}>
         {trips.map((trip) => {
           const selected = String(trip.id) === String(selectedTripId);

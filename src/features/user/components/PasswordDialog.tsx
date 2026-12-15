@@ -1,29 +1,33 @@
 'use client';
 
-import { type FormEvent, useRef, useState } from 'react';
+import { type FormEvent, useId, useRef, useState } from 'react';
 import { Box, IconButton, InputAdornment, Stack } from '@mui/material';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import { useTranslations } from 'next-intl';
 import { ApiError } from '@/base/api';
-import { AppButton, AppDialog, AppTextField, AppToast } from '@/base/components/ui';
+import { AppButton, AppDialog, AppPasswordRequirements, AppTextField, AppToast } from '@/base/components/ui';
+import { getPasswordCriteria } from '@/base/utils/password';
 import { useUserContext } from '../context/UserContext';
 import usePasswordMutation from '../hooks/usePasswordMutation';
 
 interface PasswordFieldProps {
   name: string; label: string; value: string; onChange: (value: string) => void;
   error?: string; disabled: boolean; autoComplete: 'current-password' | 'new-password';
+  describedBy?: string;
 }
 
-function PasswordField({ name, label, value, onChange, error, disabled, autoComplete }: PasswordFieldProps) {
+function PasswordField({ name, label, value, onChange, error, disabled, autoComplete, describedBy }: PasswordFieldProps) {
   const t = useTranslations('login');
+  const fieldId = useId();
   const [visible, setVisible] = useState(false);
   return <AppTextField
+    id={fieldId}
     name={name} label={label} type={visible ? 'text' : 'password'} value={value}
     onChange={event => onChange(event.target.value)} required fullWidth
     disabled={disabled} autoComplete={autoComplete} error={Boolean(error)} helperText={error}
-    slotProps={{ input: { endAdornment: <InputAdornment position="end">
+    slotProps={{ htmlInput: { 'aria-describedby': [describedBy, error ? `${fieldId}-helper-text` : undefined].filter(Boolean).join(' ') || undefined }, input: { endAdornment: <InputAdornment position="end">
       <IconButton type="button" edge="end" disabled={disabled}
         aria-label={`${t(visible ? 'hidePassword' : 'showPassword')}: ${label}`}
         aria-pressed={visible} onMouseDown={event => event.preventDefault()} onClick={() => setVisible(current => !current)}>
@@ -39,6 +43,7 @@ interface PasswordFormProps {
 
 function PasswordForm({ onClose, onSaved, onBusyChange }: PasswordFormProps) {
   const t = useTranslations('passwordSettings');
+  const requirementsId = useId();
   const { user, updateUser } = useUserContext();
   // Older profile responses are treated as having a password; Core decides from the stored hash.
   const hasPassword = user?.hasPassword !== false;
@@ -58,6 +63,7 @@ function PasswordForm({ onClose, onSaved, onBusyChange }: PasswordFormProps) {
     if (hasPassword && !currentPassword) nextErrors.currentPassword = t('currentRequired');
     if (!newPassword.trim() || newPassword.length < 8) nextErrors.newPassword = t('tooShort');
     else if (new TextEncoder().encode(newPassword).length > 72) nextErrors.newPassword = t('tooLong');
+    else if (getPasswordCriteria(newPassword).some(criterion => !criterion.met)) nextErrors.newPassword = t('requirementsNotMet');
     else if (hasPassword && currentPassword === newPassword) nextErrors.newPassword = t('mustDiffer');
     if (!confirmation || confirmation !== newPassword) nextErrors.confirmation = t('mismatch');
     setErrors(nextErrors);
@@ -95,9 +101,12 @@ function PasswordForm({ onClose, onSaved, onBusyChange }: PasswordFormProps) {
       {hasPassword && <PasswordField name="currentPassword" label={t('currentPassword')} value={currentPassword}
         onChange={value => { setCurrentPassword(value); setErrors(current => ({ ...current, currentPassword: undefined })); }}
         error={errors.currentPassword} disabled={saving} autoComplete="current-password" />}
-      <PasswordField name="newPassword" label={t('newPassword')} value={newPassword}
+      <Stack spacing={1}>
+      <PasswordField name="newPassword" label={t('newPassword')} value={newPassword} describedBy={requirementsId}
         onChange={value => { setNewPassword(value); setErrors(current => ({ ...current, newPassword: undefined })); }}
         error={errors.newPassword} disabled={saving} autoComplete="new-password" />
+      <AppPasswordRequirements password={newPassword} id={requirementsId} />
+      </Stack>
       <PasswordField name="confirmation" label={t('confirmation')} value={confirmation}
         onChange={value => { setConfirmation(value); setErrors(current => ({ ...current, confirmation: undefined })); }}
         error={errors.confirmation} disabled={saving} autoComplete="new-password" />

@@ -77,7 +77,7 @@ export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab
   return {
     ...fill,
     '--app-selected-icon-color': palette.primary.contrastText,
-    backgroundImage: 'none',
+    backgroundImage: 'var(--app-selected-gradient)',
     boxShadow: 'none',
     '& .MuiSvgIcon-root, & .MuiListItemIcon-root': { color: 'inherit' },
     '&:hover': variant === 'dropdown' ? brandSurface(theme, 20) : fill,
@@ -91,6 +91,7 @@ export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab
     '@media (forced-colors: active)': {
       '--app-selected-icon-color': 'HighlightText',
       backgroundColor: 'Highlight',
+      backgroundImage: 'none',
       color: 'HighlightText',
       borderColor: 'Highlight',
       '&:hover, &:active': { backgroundColor: 'Highlight', color: 'HighlightText' },
@@ -98,6 +99,7 @@ export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab
     '&.Mui-disabled': {
       '--app-selected-icon-color': palette.action.disabled,
       backgroundColor: palette.action.disabledBackground,
+      backgroundImage: 'none',
       color: palette.action.disabled,
       borderColor: 'transparent',
     },

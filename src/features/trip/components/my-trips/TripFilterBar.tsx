@@ -23,7 +23,7 @@ import {
   type TableSortState,
 } from '@/base/components/ui';
 import { getDestinationFilterOptions } from '../../utils/destination-filter-options';
-import { compactFilterChipSx } from '@/base/theme/control-density';
+import { compactFilterChipSx, compactSearchFieldSx } from '@/base/theme/control-density';
 
 export interface TripFilterValues {
   search: string;
@@ -135,16 +135,12 @@ const TripFilterBar = ({
           }}
           sx={{
             flex: 1, minWidth: 0,
-            '& .MuiOutlinedInput-root.MuiInputBase-root': {
-              height: 36, minHeight: 36, fontSize: { xs: 13, sm: 13 },
-              '&.MuiInputBase-adornedStart': { paddingLeft: '10px' },
-              '& .MuiInputAdornment-positionStart .MuiSvgIcon-root': { fontSize: 16 },
-            },
-            '& .MuiOutlinedInput-input': { fontSize: { xs: 13, sm: 13 } },
+            ...compactSearchFieldSx,
           }}
         />
 
         <AppSelect
+          mobilePresentation="dropdown"
           variantType="filter"
           label={t('allCurrencies')}
           value={currency}
@@ -209,6 +205,7 @@ const TripFilterBar = ({
               {t('sortBy')}
             </Typography>
             <AppSelect
+              mobilePresentation="dropdown"
               variantType="compact"
               label={t('sortBy')}
               value={getSortSelectValue()}

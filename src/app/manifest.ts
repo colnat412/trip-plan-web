@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { APP_NAME } from '@/base/constants/brand';
+import { APP_NAME, APP_PRIMARY_COLORS } from '@/base/constants/brand';
 
 const manifest = (): MetadataRoute.Manifest => {
   return {
@@ -10,7 +10,7 @@ const manifest = (): MetadataRoute.Manifest => {
     scope: '/',
     display: 'standalone',
     background_color: '#FFFFFF',
-    theme_color: '#1E3A8A',
+    theme_color: APP_PRIMARY_COLORS.main,
     icons: [
       {
         src: '/pwa/icon-192.png?v=5',

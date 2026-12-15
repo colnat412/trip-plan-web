@@ -9,13 +9,16 @@ const AppPagination = ({
   showFirstButton = false,
   showLastButton = false,
   size = 'medium',
+  count = 1,
   ...props
 }: PaginationProps) => {
   const isCompact = useMediaQuery((theme) => theme.breakpoints.down(420));
   const isNarrow = useMediaQuery((theme) => theme.breakpoints.down(360));
+  if (count < 2) return null;
   return (
     <Pagination
       {...props}
+      count={count}
       size={size}
       siblingCount={siblingCount ?? 0}
       boundaryCount={boundaryCount ?? (isNarrow ? 0 : isCompact ? 1 : 2)}
@@ -26,7 +29,11 @@ const AppPagination = ({
           const palette = theme.vars?.palette ?? theme.palette;
           return {
             maxWidth: '100%',
-            '& .MuiPagination-ul': { gap: size === 'small' ? 1.5 : { xs: 0.5, sm: 0.75 }, justifyContent: 'center',
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignSelf: 'flex-end',
+            '& .MuiPagination-ul': { gap: size === 'small' ? 1.5 : { xs: 0.5, sm: 0.75 }, justifyContent: 'flex-end',
               ...(size === 'small' && { minHeight: 44, px: 0.75 }) },
             '& .MuiPaginationItem-root': {
               minWidth: size === 'small' ? 32 : 44,

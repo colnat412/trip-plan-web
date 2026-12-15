@@ -68,7 +68,30 @@ const AppSelectControl = ({
   ...selectProps
 }: AppSelectProps) => {
   const labelId = React.useId();
-  const menu = useSelectMenu(selectProps);
+  const menu = useSelectMenu(selectProps, variantType === 'filter' || variantType === 'compact');
+  const compactMenuProps: NonNullable<SelectProps['MenuProps']> = {
+    ...menu.MenuProps,
+    sx: [
+      {
+        '& .MuiMenu-list': { p: 0.5 },
+        '& .MuiMenuItem-root': { minHeight: 44, px: 1, py: 0.5, fontSize: 12 },
+      },
+      ...(Array.isArray(menu.MenuProps.sx) ? menu.MenuProps.sx : menu.MenuProps.sx ? [menu.MenuProps.sx] : []),
+    ],
+    slotProps: {
+      ...menu.MenuProps.slotProps,
+      paper: (ownerState) => {
+        const paper = menu.MenuProps.slotProps.paper(ownerState);
+        return {
+          ...paper,
+          sx: [
+            { borderRadius: 'var(--app-radius-control)', border: 1, borderColor: 'divider' },
+            ...paper.sx,
+          ],
+        };
+      },
+    },
+  };
   const multiple = Boolean(selectProps.multiple);
   if (searchable && !selectProps.native) {
     return (
@@ -169,24 +192,7 @@ const AppSelectControl = ({
             </Box>
           );
         }}
-        MenuProps={{
-          ...menu.MenuProps,
-          slotProps: {
-            ...menu.MenuProps.slotProps,
-            paper: (ownerState) => ({
-              ...menu.MenuProps.slotProps.paper(ownerState),
-              sx: [
-                {
-                  borderRadius: 'var(--app-radius-card)',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  minWidth: 150,
-                },
-                ...menu.MenuProps.slotProps.paper(ownerState).sx,
-              ],
-            }),
-          },
-        }}
+        MenuProps={compactMenuProps}
         sx={[(theme) => ({
           height: 44,
           minHeight: 44,
@@ -240,14 +246,14 @@ const AppSelectControl = ({
                 gap: 1,
               }}
             >
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, flex: 1 }}>
                 {multiple && <AppSelectOptionCheckbox checked={isSelected} disabled={selectProps.disabled || selectProps.readOnly} />}
                 {option.icon}
-                <span>{option.label}</span>
+                <Box component="span" sx={{ minWidth: 0, whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{option.label}</Box>
               </Box>
               {!multiple && isSelected && (
                 <CheckRoundedIcon
-                  sx={{ fontSize: 16, color: 'primary.main' }}
+                  sx={{ fontSize: 16, color: 'primary.main', flexShrink: 0 }}
                 />
               )}
             </MenuItem>
@@ -295,24 +301,7 @@ const AppSelectControl = ({
               : selectedOption?.label || String(selected)}
           </Box>
         )}
-        MenuProps={{
-          ...menu.MenuProps,
-          slotProps: {
-            ...menu.MenuProps.slotProps,
-            paper: (ownerState) => ({
-              ...menu.MenuProps.slotProps.paper(ownerState),
-              sx: [
-                {
-                  borderRadius: 'var(--app-radius-card)',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  minWidth: 120,
-                },
-                ...menu.MenuProps.slotProps.paper(ownerState).sx,
-              ],
-            }),
-          },
-        }}
+        MenuProps={compactMenuProps}
         sx={{
           height: 32,
           minHeight: '32px !important',
@@ -363,14 +352,14 @@ const AppSelectControl = ({
                 gap: 1,
               }}
             >
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0, flex: 1 }}>
                 {multiple && <AppSelectOptionCheckbox checked={isSelected} disabled={selectProps.disabled || selectProps.readOnly} />}
                 {option.icon}
-                <span>{option.label}</span>
+                <Box component="span" sx={{ minWidth: 0, whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{option.label}</Box>
               </Box>
               {!multiple && isSelected && (
                 <CheckRoundedIcon
-                  sx={{ fontSize: 15, color: 'primary.main' }}
+                  sx={{ fontSize: 15, color: 'primary.main', flexShrink: 0 }}
                 />
               )}
             </MenuItem>

@@ -29,6 +29,7 @@ const AppFloatingActionButton = ({
     <Tooltip title={label}>
       <AppButton
         intent="primary"
+        data-liquid-surface="fab"
         round
         onClick={() => {
           if (disabled || isNavigating) return;

@@ -11,7 +11,7 @@ export const templateQueryKeys = {
   cover: (tripId: string | number) => [...root, 'cover', tripId] as const,
   saveStatus: (ids: string) => [...root, 'save-status', ids] as const,
   saved: (page: number, size: number) => [...root, 'saved', page, size] as const,
-  mine: (page: number, size: number) => [...root, 'mine', page, size] as const,
+  mine: (page: number, size: number, search = '') => [...root, 'mine', page, size, search] as const,
 };
 export const templateMutationKeys = {
   preview: (tripId: string | number) => [...root, 'preview', tripId] as const,

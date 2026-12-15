@@ -1,6 +1,7 @@
 'use client';
 
 import { Box } from '@mui/material';
+import { useColorScheme } from '@mui/material/styles';
 import { usePathname } from 'next/navigation';
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -29,6 +30,7 @@ import { pageBackground } from '@/base/theme/page-background';
 import { isProfilePath } from '@/base/utils/navigation';
 import AppNavigationContent from './AppNavigationContent';
 import AppMobileHeaderProvider from '@/base/providers/AppMobileHeaderProvider';
+import LiquidGlassMaterials from './LiquidGlassMaterials';
 
 export interface AppShellProps {
   children: ReactNode;
@@ -42,11 +44,14 @@ const AppShell = ({
   sidebarDisabledPaths = [],
 }: AppShellProps) => {
   const pathname = usePathname();
+  const { mode, systemMode } = useColorScheme();
+  const materialTheme = (mode === 'system' ? systemMode : mode) === 'dark' ? 'dark' : 'light';
   const tabSection = getTabSection(pathname);
-  const containedContent = ['/plan', '/notes', '/explore'].includes(pathname);
   const tripWorkspace = ['/plan', '/expenses', '/settlement', '/notes'].includes(pathname);
+  const containedContent = tripWorkspace || pathname === '/explore';
   const showDesktopCreateTrip = pathname === '/overview' || pathname === '/trips';
   const mainRef = useRef<HTMLElement | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const [mainElement, setMainElement] = useState<HTMLElement | null>(null);
   const attachMain = useCallback((element: HTMLElement | null) => {
     mainRef.current = element;
@@ -75,6 +80,9 @@ const AppShell = ({
   const renderFrame = (withAccount: boolean) => (
     <AppMobileHeaderProvider active={withAccount}>
     <Box
+      ref={frameRef}
+      data-vivu-liquid={tripWorkspace ? '' : undefined}
+      data-theme={tripWorkspace ? materialTheme : undefined}
       sx={(theme) => ({
         display: 'flex',
         flexDirection: 'column',
@@ -94,7 +102,7 @@ const AppShell = ({
       })}
     >
       {withAccount && <AppDesktopSidebar />}
-      <Box sx={theme => ({ ...pageBackground(theme), display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, height: '100%' })}>
+      <Box data-liquid-canvas sx={theme => ({ ...pageBackground(theme), display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, height: '100%' })}>
       {pathname !== '/explore' && <AppTopBar guest={!withAccount} />}
       <AppPullToRefreshIndicator {...pullToRefresh} />
       <Box
@@ -105,7 +113,7 @@ const AppShell = ({
         sx={{
           ...contentColumn,
           flex: 1,
-          overflowY: pathname === '/plan' ? 'hidden' : 'auto',
+          overflowY: tripWorkspace ? 'hidden' : 'auto',
           scrollbarGutter: 'stable both-edges',
           overscrollBehaviorY: 'contain',
           scrollPaddingBottom: 'var(--app-bottom-navigation-space, 0px)',
@@ -134,6 +142,7 @@ const AppShell = ({
       {withAccount && <CreateTripHost />}
       {withAccount && <TripMembersHost />}
       </Box>
+      <LiquidGlassMaterials scope={frameRef} active={tripWorkspace} materialTheme={materialTheme} />
     </Box>
     </AppMobileHeaderProvider>
   );

@@ -28,6 +28,7 @@ const SuggestedSettlementCard = ({ settlement, onSettle, pending = false }: Sugg
 
   return (
     <SettlementListRow
+      inlineDetails
       avatar={<Avatar sx={listStyles.avatar}>{getUserInitials(settlement.fromUserName)}</Avatar>}
       title={`${payerName} → ${recipientName}`}
       amount={formatCurrency(settlement.amount, settlement.currency, locale)}

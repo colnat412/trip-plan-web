@@ -24,7 +24,7 @@ const AppTripWorkspace = ({ children }: AppTripWorkspaceProps) => {
   const workspaceError = error ?? (requestedTrip === String(selectedTripId) ? selectedTripError : null);
   const waiting = requestedTrip && String(activeTrip?.id) !== requestedTrip;
   return <AppTabSection contained={pathname === '/notes' || pathname === '/plan'}
-    navigationSx={theme => ({ '--app-radius-segmented': 'var(--app-radius-control)', pb: 0.5, [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'none' } })} navigation={<>
+    navigationSx={theme => ({ '--app-radius-segmented': 'var(--app-radius-pill)', pb: 0.5, [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'none' } })} navigation={<>
     <AppRouteTabs pill active={pathname} label={t('navigation')} surface="transparent"
       buttonSx={tripTabButtonSx}
       items={TRIP_WORKSPACE_ITEMS.map(({ id, href, labelKey, icon }) => ({ id: href, href: tripId ? `${href}?tripId=${encodeURIComponent(tripId)}` : href, label: t(labelKey), icon, guideTarget: `nav-${id}` }))} />

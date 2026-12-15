@@ -1,5 +1,7 @@
 'use client';
 
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
+
 import AppEmptyState from '@/base/components/ui/AppEmptyState';
 
 import AppErrorState from '@/base/components/ui/AppErrorState';
@@ -198,7 +200,7 @@ const PublicTripView = ({
                     component="h1"
                     sx={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: { xs: '24px', sm: '30px' },
+                      fontSize: PAGE_TITLE_SIZE,
                       fontWeight: 800,
                       color: 'text.primary',
                       lineHeight: 1.25,

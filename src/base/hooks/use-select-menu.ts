@@ -11,22 +11,25 @@ import {
 /** Shared positioning for plain select menus, including short sheets and the visual viewport. */
 const useSelectMenu = (
   props: Pick<SelectProps, 'MenuProps' | 'onOpen' | 'onClose'>,
+  matchTriggerWidth = false,
 ) => {
   const anchorRef = useRef<HTMLElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [placement, setPlacement] = useState({
     opensAbove: false,
     maxHeight: SELECT_MENU_MAX_HEIGHT,
+    width: 0,
   });
   const updatePlacement = useCallback(() => {
     const anchor = anchorRef.current;
     if (!anchor) return;
     const viewport = window.visualViewport;
+    const rect = anchor.getBoundingClientRect();
     setPlacement(
-      getSelectMenuPlacement(anchor.getBoundingClientRect(), {
+      { ...getSelectMenuPlacement(rect, {
         top: viewport?.offsetTop ?? 0,
         height: viewport?.height ?? window.innerHeight,
-      }),
+      }), width: Math.min(rect.width, Math.max(0, (viewport?.width ?? window.innerWidth) - 2 * SELECT_MENU_VIEWPORT_GAP)) },
     );
   }, []);
   useEffect(() => {
@@ -46,7 +49,7 @@ const useSelectMenu = (
         event.currentTarget instanceof HTMLElement
           ? event.currentTarget
           : event.target;
-      if (target instanceof HTMLElement) anchorRef.current = target;
+      if (target instanceof HTMLElement) anchorRef.current = target.closest<HTMLElement>('.MuiInputBase-root') ?? target;
       updatePlacement();
       setIsOpen(true);
       props.onOpen?.(event);
@@ -77,6 +80,10 @@ const useSelectMenu = (
               : suppliedPaper;
           return {
             ...paper,
+            style: {
+              ...paper?.style,
+              ...(matchTriggerWidth && placement.width > 0 && { width: placement.width, minWidth: placement.width }),
+            },
             sx: [
               ...(Array.isArray(paper?.sx)
                 ? paper.sx

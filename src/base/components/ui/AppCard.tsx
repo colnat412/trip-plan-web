@@ -145,6 +145,7 @@ const AppCard = ({
   return (
     <Card
       {...cardProps}
+      data-liquid-card={variant}
       sx={[
         getCardStyles(variant, interactive, Boolean(icon), layout),
         ...(Array.isArray(sx) ? sx : sx ? [sx] : []),

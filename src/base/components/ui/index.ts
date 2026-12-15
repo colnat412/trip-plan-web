@@ -68,6 +68,7 @@ export { default as AppSectionHeader } from './AppSectionHeader';
 export type { AppSectionHeaderProps } from './AppSectionHeader';
 
 export { default as AppPagination } from './AppPagination';
+export { default as AppPasswordRequirements } from './AppPasswordRequirements';
 
 export { default as AppAvatarStack } from './AppAvatarStack';
 export type { AppAvatarStackProps, AppAvatarStackItem } from './AppAvatarStack';

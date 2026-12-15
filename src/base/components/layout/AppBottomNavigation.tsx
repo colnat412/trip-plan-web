@@ -25,7 +25,7 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
     [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'none' },
   })}>
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, width: '100%', minWidth: 0, maxWidth: 440, pointerEvents: 'auto' }}>
-      <Box sx={(theme) => ({ ...glassSurface(theme, 'navigation'), backgroundImage: 'none', boxShadow: 'none',
+      <Box data-liquid-surface="navigation" sx={(theme) => ({ ...glassSurface(theme, 'navigation'), backgroundImage: 'none', boxShadow: 'none',
         display: 'flex', alignItems: 'stretch',
         flex: 1, minWidth: 0, height: 56, p: 0.5, borderRadius: SEGMENTED_RADIUS, cornerShape: 'round' })}>
         {items.map(item => {

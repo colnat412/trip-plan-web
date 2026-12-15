@@ -11,6 +11,7 @@ import { AppButton } from '@/base/components/ui';
 import AppDesktopNavigation from './AppDesktopNavigation';
 import AppProfileNavigationAvatar from './AppProfileNavigationAvatar';
 import { PAGE_GUTTERS } from '@/base/theme/layout';
+import { isProfilePath } from '@/base/utils/navigation';
 
 interface AppTopBarProps { guest?: boolean }
 
@@ -20,6 +21,7 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
   return (
     <Box
       component="header"
+      data-liquid-region="header"
       sx={{
         bgcolor: 'transparent',
         flexShrink: 0,
@@ -90,7 +92,7 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
           </AppButton>
         ) : null}
       </Box>
-      {!guest && <Box sx={{ px: PAGE_GUTTERS, pb: 0.5, minWidth: 0 }}>
+      {!guest && !isProfilePath(pathname) && <Box sx={{ px: PAGE_GUTTERS, pb: 0.5, minWidth: 0 }}>
         <AppTripWorkspaceHeader />
       </Box>}
     </Box>

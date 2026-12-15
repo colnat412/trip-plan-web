@@ -5,5 +5,5 @@ export const FORM_SPACING = 2;
 export const SECTION_SPACING = 1.5;
 export const FORM_CONTENT_WIDTH = 640;
 export const DETAIL_CONTENT_WIDTH = 1040;
-export const PAGE_TITLE_SIZE = { xs: 20, sm: 22 } as const;
+export const PAGE_TITLE_SIZE = { xs: 18, sm: 20 } as const;
 export const SECTION_TITLE_SIZE = { xs: 15, sm: 16 } as const;

@@ -441,7 +441,10 @@ const PlanOverview = ({
       <Box key={`${tripId}:${activeDayId}`} ref={setTimelineRoot} role="region" aria-label={t('pageTitle')} tabIndex={0}
         sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, minWidth: 0,
           overflowY: 'auto', overflowX: 'hidden', overscrollBehaviorY: 'contain', scrollbarGutter: 'stable',
-          gap: 1.5, px: 1, pb: { xs: 2, md: 10 },
+          gap: 1.5, px: 1, pb: theme => ({
+            xs: `calc(${theme.spacing(2)} + var(--app-bottom-navigation-space, 0px))`,
+            md: `calc(${theme.spacing(10)} + var(--app-bottom-navigation-space, 0px))`,
+          }),
           '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
       {isLoading || (isStale && !planError) ? null : !planError ? (
         <PlanHeader

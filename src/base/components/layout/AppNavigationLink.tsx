@@ -1,6 +1,6 @@
 'use client';
 
-import { selectedSurface } from '@/base/theme/surfaces';
+import { selectedSurface, tonalSurface } from '@/base/theme/surfaces';
 
 import Link from 'next/link';
 import { ButtonBase, Typography } from '@mui/material';
@@ -17,6 +17,7 @@ interface AppNavigationLinkProps {
   onNavigate?: () => void;
   href?: string;
   label?: string;
+  nested?: boolean;
 }
 
 const AppNavigationLink = ({
@@ -26,6 +27,7 @@ const AppNavigationLink = ({
   onNavigate,
   href = item.href,
   label,
+  nested = false,
 }: AppNavigationLinkProps) => {
   const t = useTranslations('navigation');
   const { navigate } = useAppNavigation();
@@ -45,7 +47,8 @@ const AppNavigationLink = ({
         gap: 1,
         minHeight: 44,
         px: 1.5,
-        borderRadius: expanded ? 'var(--app-radius-control)' : 'var(--app-radius-pill)',
+        ...(nested && { pl: 3.5 }),
+        borderRadius: nested ? 'var(--app-radius-small)' : expanded ? 'var(--app-radius-control)' : 'var(--app-radius-pill)',
         width: expanded ? '100%' : 'auto',
         color: 'text.secondary',
         bgcolor: 'transparent',
@@ -56,7 +59,13 @@ const AppNavigationLink = ({
           },
         },
         '&:active': { bgcolor: 'action.selected' },
-        ...(active && selectedSurface(theme)),
+        ...(active && (nested ? {
+          ...selectedSurface(theme),
+          ...tonalSurface(theme, 12),
+          '--app-selected-icon-color': (theme.vars?.palette ?? theme.palette).primary.main,
+          '&:hover': tonalSurface(theme, 18),
+          '&:active': tonalSurface(theme, 22),
+        } : selectedSurface(theme))),
         '&.Mui-focusVisible': {
           outline: '2px solid',
           outlineColor: 'primary.main',

@@ -4,15 +4,10 @@ import { createTheme } from '@mui/material/styles';
 import { dialogPaperLayout } from './dialog-layout';
 import { dropdownSelectedSurface, glassSurface, selectedSurface } from './surfaces';
 import { interactionTransition } from './interactions';
-import { APP_THEME_COLORS } from '@/base/constants/brand';
+import { APP_PRIMARY_COLORS, APP_THEME_COLORS } from '@/base/constants/brand';
 
 const brandPalette = {
-  primary: {
-    main: '#1E3A8A',
-    light: '#0EA5E9',
-    dark: '#172554',
-    contrastText: '#FFFFFF',
-  },
+  primary: APP_PRIMARY_COLORS,
   secondary: {
     main: '#F59E0B',
     light: '#FCD34D',
@@ -54,7 +49,7 @@ const appTheme = createTheme({
         mode: 'light',
         background: { default: '#EFF6FF', paper: APP_THEME_COLORS.light },
         text: { primary: '#0F172A', secondary: '#475569' },
-        divider: 'rgba(30, 58, 138, 0.12)',
+        divider: 'rgba(16, 71, 185, 0.12)',
       },
     },
     dark: {
@@ -63,9 +58,9 @@ const appTheme = createTheme({
         mode: 'dark',
         primary: {
           ...brandPalette.primary,
-          main: '#60A5FA',
-          light: '#38BDF8',
-          dark: '#1E3A8A',
+          main: '#80B4FF',
+          light: '#B2D2FF',
+          dark: APP_PRIMARY_COLORS.main,
           contrastText: '#0F172A',
         },
         info: {
@@ -128,12 +123,18 @@ const appTheme = createTheme({
   },
   components: {
     MuiCssBaseline: {
-      styleOverrides: {
+      styleOverrides: (theme) => ({
         html: { minHeight: '100%' },
-        body: { minHeight: '100%', margin: 0, fontFamily: 'var(--font-body)' },
+        body: { minHeight: '100%', margin: 0, fontFamily: 'var(--font-body)',
+          '--app-selected-fill': (theme.vars?.palette ?? theme.palette).primary.main,
+          '--app-selected-gradient': `linear-gradient(180deg, ${(theme.vars?.palette ?? theme.palette).primary.light}, ${(theme.vars?.palette ?? theme.palette).primary.dark})`,
+          ...theme.applyStyles('dark', {
+            '--app-selected-gradient': `linear-gradient(180deg, ${(theme.vars?.palette ?? theme.palette).primary.light}, ${(theme.vars?.palette ?? theme.palette).primary.main})`,
+          }),
+        },
         '*': { boxSizing: 'border-box' },
         a: { color: 'inherit', textDecoration: 'none' },
-      },
+      }),
     },
     MuiMenuItem: {
       styleOverrides: {

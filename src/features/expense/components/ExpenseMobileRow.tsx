@@ -21,7 +21,7 @@ const ExpenseMobileRow = ({ expense, onViewDetail }: ExpenseMobileRowProps) => {
   const metadata = [payer, expense.expenseTime.slice(11, 16)].filter(Boolean).join(' · ');
 
   return (
-    <Box component={onViewDetail ? ButtonBase : 'div'}
+    <Box data-expense-row component={onViewDetail ? ButtonBase : 'div'}
       onClick={onViewDetail ? () => onViewDetail(expense) : undefined}
       sx={{
         display: 'flex', alignItems: 'center', gap: 1, width: '100%', minWidth: 0,
@@ -30,7 +30,7 @@ const ExpenseMobileRow = ({ expense, onViewDetail }: ExpenseMobileRowProps) => {
         '&:hover': onViewDetail ? { bgcolor: 'action.hover' } : undefined,
         '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
       }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+      <Box data-expense-category-icon sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
         width: 36, height: 36, bgcolor: 'action.hover', borderRadius: 'var(--app-radius-control)' }}>
         <AppCategoryIcon category={expense.category} size={32} />
       </Box>

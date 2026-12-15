@@ -14,7 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useTheme } from '@mui/material/styles';
+import { useTheme, type SxProps, type Theme } from '@mui/material/styles';
 import AppDialog from './AppDialog';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
 
@@ -35,6 +35,7 @@ export interface AppActionMenuProps {
   ariaLabel?: string;
   sheetTitle?: string;
   minTouchTarget?: boolean;
+  triggerSx?: SxProps<Theme>;
   /** Optional external anchor for context menus; existing trigger-driven menus stay uncontrolled. */
   anchorEl?: HTMLElement | null;
   onClose?: () => void;
@@ -49,6 +50,7 @@ const AppActionMenu = ({
   ariaLabel,
   sheetTitle,
   minTouchTarget = false,
+  triggerSx,
   anchorEl: externalAnchor,
   onClose,
   hideTrigger = false,
@@ -150,14 +152,14 @@ const AppActionMenu = ({
           aria-haspopup={isMobile ? "dialog" : "menu"}
           aria-expanded={open}
           aria-controls={open ? menuId : undefined}
-          sx={{
+          sx={[{
             ...(minTouchTarget && { width: 44, height: 44 }),
             color: 'text.secondary',
             '&:hover': {
               color: 'text.primary',
               bgcolor: 'action.hover',
             },
-          }}
+          }, ...(Array.isArray(triggerSx) ? triggerSx : triggerSx ? [triggerSx] : [])]}
         >
           {triggerIcon ?? <MoreVertRoundedIcon fontSize={size} />}
         </IconButton>

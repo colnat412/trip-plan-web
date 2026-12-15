@@ -1,3 +1,4 @@
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Box, Stack, Typography } from '@mui/material';
@@ -28,7 +29,7 @@ const LegalPage = async ({
       }}
     >
       <Stack spacing={3} sx={{ width: '100%', maxWidth: '720px' }}>
-        <Typography component="h1" sx={{ fontSize: '28px', fontWeight: 800 }}>
+        <Typography component="h1" sx={{ fontSize: PAGE_TITLE_SIZE, fontWeight: 800 }}>
           {t(`documents.${policyId}.title`)}
         </Typography>
         <PolicyDocument policy={policyId} />

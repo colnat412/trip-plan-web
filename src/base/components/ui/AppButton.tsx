@@ -271,6 +271,8 @@ const AppButton = ({
   return (
     <Button
       {...buttonProps}
+      data-liquid-button={intent}
+      data-liquid-selected={selected ? 'true' : undefined}
       size={size}
       disabled={disabled || loading}
       loading={loading}

@@ -29,9 +29,10 @@ interface AppPreferencesProps {
   menuLayout?: boolean;
   dividers?: boolean;
   compact?: boolean;
+  languagePresentation?: 'sheet' | 'dropdown';
 }
 
-const AppPreferences = ({ sx, menuLayout = false, dividers = false, compact = false }: AppPreferencesProps) => {
+const AppPreferences = ({ sx, menuLayout = false, dividers = false, compact = false, languagePresentation = 'sheet' }: AppPreferencesProps) => {
   const t = useTranslations('preferences');
   const locale = useLocale();
   const router = useRouter();
@@ -42,6 +43,7 @@ const AppPreferences = ({ sx, menuLayout = false, dividers = false, compact = fa
 
   const languageControl = (
     <AppLanguageSelect
+      mobilePresentation={languagePresentation}
       value={locale as AppLocale}
       busy={isChangingLocale}
       fullLabel={menuLayout}
