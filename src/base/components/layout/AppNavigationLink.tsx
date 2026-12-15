@@ -1,6 +1,6 @@
 'use client';
 
-import { selectedSurface, tonalSurface } from '@/base/theme/surfaces';
+import { selectedSurface } from '@/base/theme/surfaces';
 
 import Link from 'next/link';
 import { ButtonBase, Typography } from '@mui/material';
@@ -52,20 +52,16 @@ const AppNavigationLink = ({
         width: expanded ? '100%' : 'auto',
         color: 'text.secondary',
         bgcolor: 'transparent',
-        '@media (hover: hover) and (pointer: fine)': {
-          '&:hover': {
-            bgcolor: 'action.hover',
-            color: 'text.primary',
+        ...(!active && {
+          '@media (hover: hover) and (pointer: fine)': {
+            '&:hover': {
+              bgcolor: 'action.hover',
+              color: 'text.primary',
+            },
           },
-        },
-        '&:active': { bgcolor: 'action.selected' },
-        ...(active && (nested ? {
-          ...selectedSurface(theme),
-          ...tonalSurface(theme, 12),
-          '--app-selected-icon-color': (theme.vars?.palette ?? theme.palette).primary.main,
-          '&:hover': tonalSurface(theme, 18),
-          '&:active': tonalSurface(theme, 22),
-        } : selectedSurface(theme))),
+          '&:active': { bgcolor: 'action.selected' },
+        }),
+        ...(active && selectedSurface(theme)),
         '&.Mui-focusVisible': {
           outline: '2px solid',
           outlineColor: 'primary.main',

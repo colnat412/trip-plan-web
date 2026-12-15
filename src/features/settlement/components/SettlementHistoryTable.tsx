@@ -5,7 +5,7 @@ import { Avatar, Box, IconButton, Stack, Tooltip, Typography } from '@mui/materi
 import UndoRoundedIcon from '@mui/icons-material/UndoRounded';
 import { useTranslations } from 'next-intl';
 
-import { AppCard, AppConfirmDialog, AppEmptyState, AppButton, AppPagination } from '@/base/components/ui';
+import { AppConfirmDialog, AppEmptyState, AppButton, AppPagination } from '@/base/components/ui';
 import { formatCurrency, getUserInitials } from '@/base/utils';
 import { useUserContext } from '@/features/user/context/UserContext';
 import type { Settlement, SettlementAction, SettlementPagination } from '../types';
@@ -41,10 +41,18 @@ const SettlementHistoryTable = ({
   const cancelAction = (item: Settlement) => item.status === 'PENDING' && onDelete && canDelete?.(item) ? (
     <Tooltip title={t('actions.cancelPayment')}>
       <span>
-        <IconButton aria-label={t('actions.cancelPayment')} disabled={busy}
+        <IconButton data-liquid-skip aria-label={t('actions.cancelPayment')} disabled={busy}
           onClick={() => setSelectedSettlement(item)}
-          sx={{ width: 44, height: 44, flexShrink: 0, color: 'text.secondary', borderRadius: 'var(--app-radius-control)' }}>
-          <UndoRoundedIcon sx={{ fontSize: 18 }} />
+          sx={{ width: 44, height: 44, p: 0, flexShrink: 0, color: 'text.secondary',
+            borderRadius: 'var(--app-radius-control)', bgcolor: 'transparent',
+            '&:hover': { bgcolor: 'transparent', '& > span': { bgcolor: 'action.selected' } },
+          }}>
+          <Box component="span" aria-hidden="true" sx={{
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            width: 28, height: 28, borderRadius: 'var(--app-radius-small)', bgcolor: 'action.hover',
+          }}>
+            <UndoRoundedIcon sx={{ fontSize: 16 }} />
+          </Box>
         </IconButton>
       </span>
     </Tooltip>
@@ -77,8 +85,7 @@ const SettlementHistoryTable = ({
 
   return (
     <>
-      <AppCard variant="outlined" sx={listStyles.card}>
-        <Box role="list">
+        <Box role="list" sx={listStyles.container}>
           {visibleSettlements.map((settlement) => {
             const title = `${personName(settlement.payerId, settlement.payerName)} → ${personName(settlement.payeeId, settlement.payeeName)}`;
             const rowActions = actions(settlement);
@@ -99,7 +106,6 @@ const SettlementHistoryTable = ({
             );
           })}
         </Box>
-      </AppCard>
 
       {pagination.totalPages > 1 && <AppPagination size="small" page={pagination.page + 1} count={pagination.totalPages} onChange={(_, value) => onPageChange(value - 1)} />}
 

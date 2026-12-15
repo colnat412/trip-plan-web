@@ -40,6 +40,8 @@ export const AppFilterChip = ({
   return (
     <Chip
       {...chipProps}
+      data-app-filter
+      data-liquid-skip
       size={size}
       onClick={onClick}
       aria-pressed={onClick ? selected : undefined}

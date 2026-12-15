@@ -28,6 +28,7 @@ import AppBackHeader from './AppBackHeader';
 import { useFinanceStyle } from '@/base/providers/FinanceStyleProvider';
 import { financeStyles } from '@/base/theme/finance';
 import { FORM_SPACING } from '@/base/theme/layout';
+import { glassSurface } from '@/base/theme/surfaces';
 
 export interface AppDialogProps {
   open: boolean;
@@ -58,6 +59,8 @@ export interface AppDialogProps {
   headerActions?: ReactNode;
   titleAlign?: 'center' | 'left';
   paperSx?: SxProps<Theme>;
+  /** Render glass immediately, without the deferred DOM material enhancer. */
+  surface?: 'default' | 'glass';
 }
 
 const AppDialog = ({
@@ -86,6 +89,7 @@ const AppDialog = ({
   headerActions,
   titleAlign = 'center',
   paperSx,
+  surface = 'default',
   protectChanges = false,
   hasUnsavedChanges = false,
 }: AppDialogProps) => {
@@ -174,6 +178,7 @@ const AppDialog = ({
             } : undefined,
           },
           paper: {
+            ...(surface === 'glass' ? { 'data-liquid-skip': true } : {}),
             sx: [{
               borderRadius: fullScreen ? 0 : 'var(--app-radius-dialog)',
               p: 0,
@@ -247,7 +252,15 @@ const AppDialog = ({
                   ml: 0,
                 },
               }),
-            }, ...(Array.isArray(paperSx) ? paperSx : paperSx ? [paperSx] : [])],
+            }, ...(surface === 'glass' && !fullScreen ? [{
+              ...glassSurface(theme, 'overlay'),
+              '& .MuiDialogTitle-root, & .MuiDialogContent-root, & .MuiDialogActions-root': {
+                backgroundColor: 'transparent', backgroundImage: 'none',
+              },
+              '& .MuiInputBase-root': glassSurface(theme, 'navigation', { opacity: 76, blur: 10 }),
+              // MUI's fieldset owns the outline and the floating-label notch.
+              '& .MuiOutlinedInput-root': { border: 0, boxShadow: 'none' },
+            }] : []), ...(Array.isArray(paperSx) ? paperSx : paperSx ? [paperSx] : [])],
           },
         }}
       >

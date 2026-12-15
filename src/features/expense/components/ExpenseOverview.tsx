@@ -300,7 +300,7 @@ const ExpenseOverview = () => {
         )}
       />
 
-      <AppCard component="section" data-liquid-static="spending-card"
+      <AppCard component="section"
         sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: 2 }}
         contentSx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
       >
@@ -343,7 +343,7 @@ const ExpenseOverview = () => {
         )}
       </AppCard>
 
-      <AppCard component="section" data-liquid-static="expenses-list" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 1, sm: 2 } }}>
+      <AppCard component="section" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 1, sm: 2 } }}>
         <ExpenseTable
           expenses={expenses}
           dailyTotals={summary?.dailyTotals}

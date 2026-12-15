@@ -6,7 +6,7 @@ import { hasPendingPayment } from '../utils/pending-payments';
 
 import AppErrorState from '@/base/components/ui/AppErrorState';
 
-import { AppLoadingState, AppLoadingIndicator, AppEmptyState, AppButton, AppFloatingActionButton, AppCard, AppPageContainer, AppPageHeader, AppSectionHeader, AppFilterChipGroup, AppToast, type AppToastSeverity } from '@/base/components/ui';
+import { AppLoadingState, AppEmptyState, AppButton, AppFloatingActionButton, AppCard, AppPageContainer, AppPageHeader, AppSectionHeader, AppFilterChipGroup, AppToast, type AppToastSeverity } from '@/base/components/ui';
 
 
 import { useState } from 'react';
@@ -216,7 +216,7 @@ const SettlementOverview = () => {
         />
       ) : undefined}
     >
-      <AppPageHeader title={t('pageTitle')} actions={viewBusy ? <AppLoadingIndicator /> : undefined} />
+      <AppPageHeader title={t('pageTitle')} />
       {summaryError && <AppErrorState compact status={summaryError.status} onRetry={() => refetch()} />}
 
       <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', minWidth: 0, gap: PAGE_SPACING, opacity: viewBusy ? 0.65 : 1 }}>

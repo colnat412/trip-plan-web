@@ -49,7 +49,7 @@ const MemberBalancesTable = ({
           ]}
         />
       </Box>
-      <AppCard variant="outlined" sx={listStyles.card}>
+      <Box sx={listStyles.container}>
         {visibleMembers.length === 0 ? (
           <Box sx={{ p: 2.5 }}>
             <AppEmptyState title={t('balanceFilters.empty')} compact />
@@ -72,7 +72,7 @@ const MemberBalancesTable = ({
             })}
           </Box>
         )}
-      </AppCard>
+      </Box>
       {pagination.totalPages > 1 && <AppPagination size="small" page={pagination.page + 1} count={pagination.totalPages} onChange={(_, value) => onPageChange(value - 1)} />}
     </Stack>
     </AppCard>

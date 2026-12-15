@@ -12,6 +12,7 @@ import AppDesktopNavigation from './AppDesktopNavigation';
 import AppProfileNavigationAvatar from './AppProfileNavigationAvatar';
 import { PAGE_GUTTERS } from '@/base/theme/layout';
 import { isProfilePath } from '@/base/utils/navigation';
+import { navigationGlassSurface } from '@/base/theme/navigation-materials';
 
 interface AppTopBarProps { guest?: boolean }
 
@@ -22,17 +23,41 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
     <Box
       component="header"
       data-liquid-region="header"
-      sx={{
-        bgcolor: 'transparent',
-        flexShrink: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        border: 0,
-        boxShadow: 'none',
-        pt: 'env(safe-area-inset-top, 0px)',
-        pl: 'env(safe-area-inset-left, 0px)',
-        pr: 'env(safe-area-inset-right, 0px)',
+      data-liquid-skip
+      sx={(theme) => {
+        const tripSurface = {
+          ...navigationGlassSurface(theme),
+          borderRadius: 'var(--app-radius-control)',
+          color: (theme.vars?.palette ?? theme.palette).text.primary,
+        };
+        return {
+          bgcolor: 'transparent',
+          flexShrink: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          border: 0,
+          boxShadow: 'none',
+          pt: 'env(safe-area-inset-top, 0px)',
+          pl: 'env(safe-area-inset-left, 0px)',
+          pr: 'env(safe-area-inset-right, 0px)',
+          '&&& .MuiIconButton-root': {
+            ...navigationGlassSurface(theme),
+            width: 44,
+            height: 44,
+            minHeight: 44,
+            borderRadius: '50%',
+            WebkitTapHighlightColor: 'transparent',
+            '&.Mui-focusVisible': {
+              outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2,
+            },
+          },
+          '&& [data-liquid-surface="trip"]': {
+            ...tripSurface,
+            WebkitTapHighlightColor: 'transparent',
+            '&:hover, &:active': tripSurface,
+          },
+        };
       }}
     >
       <Box

@@ -105,6 +105,7 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
       <AppButton
         intent="text"
         data-liquid-surface="trip"
+        disableRipple
         size="small"
         onClick={(event) => {
           setAnchorEl(event.currentTarget);
@@ -124,7 +125,12 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
           color: 'text.primary',
           bgcolor: compact ? 'background.paper' : 'action.hover',
           border: 1,
-          borderColor: open ? 'primary.main' : 'divider',
+          borderColor: 'divider',
+          WebkitTapHighlightColor: 'transparent',
+          '&:hover, &:active': {
+            color: 'text.primary',
+            bgcolor: compact ? 'background.paper' : 'action.hover',
+          },
           '&.Mui-focusVisible': {
             outline: '2px solid',
             outlineColor: 'primary.main',

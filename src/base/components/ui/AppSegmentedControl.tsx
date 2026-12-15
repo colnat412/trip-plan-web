@@ -48,13 +48,15 @@ export default function AppSegmentedControl<T extends string | number>({
   };
   return <Box component={navigation ? 'nav' : 'div'} role={navigation ? undefined : 'group'} aria-label={label} onKeyDown={moveFocus}
     sx={[theme => ({ ...segmentedFrame(theme, surface), gridTemplateColumns: `repeat(${Math.max(1, options.length)}, minmax(0, 1fr))` }), ...(Array.isArray(sx) ? sx : sx ? [sx] : []), { borderRadius: SEGMENTED_RADIUS, cornerShape: 'round' }]}>
+    {options.map((option, index) => <Box key={option.value} aria-hidden="true" data-segment-surface
+      sx={{ gridRow: 1, gridColumn: index + 1, minWidth: 0, borderRadius: SEGMENTED_RADIUS, pointerEvents: 'none' }} />)}
     {activeIndex >= 0 && <Box aria-hidden="true" data-segment-indicator sx={theme => ({
       ...segmentedIndicator(theme),
       width: `calc((100% - ${SEGMENTED_PADDING * 2 + SEGMENTED_GAP * (options.length - 1)}px) / ${options.length})`,
       transform: `translateX(calc(${activeIndex * 100}% + ${activeIndex * SEGMENTED_GAP}px))`,
       opacity: disabled ? 0.45 : 1,
     })} />}
-    {options.map(option => {
+    {options.map((option, index) => {
       const selected = option.value === selectedValue;
       const unavailable = disabled || option.disabled;
       const content = typeof option.label === 'string' || typeof option.label === 'number'
@@ -68,7 +70,8 @@ export default function AppSegmentedControl<T extends string | number>({
         disableRipple: true,
         sx: [
           (theme: Theme) => ({
-            position: 'relative', minWidth: 44, minHeight: 40, px: 1, py: 0.5, gap: 0.5,
+            position: 'relative', zIndex: 2, gridRow: 1, gridColumn: index + 1,
+            minWidth: 44, minHeight: 40, px: 1, py: 0.5, gap: 0.5,
             color: selected ? (theme.vars?.palette ?? theme.palette).primary.contrastText : 'text.secondary',
             backgroundColor: 'transparent',
             '& > .MuiSvgIcon-root': { fontSize: 18, flexShrink: 0 },

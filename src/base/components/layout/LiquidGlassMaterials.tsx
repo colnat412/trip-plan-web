@@ -37,7 +37,6 @@ function MaterialBinding({ element, lens, raised, tab, pressTarget, disabled }: 
 const surfaceSelector = [
   '[data-liquid-region="header"] .MuiIconButton-root',
   '[data-liquid-surface="trip"]',
-  '[data-segment]',
   '[data-liquid-region="days"] button',
   '[data-liquid-region="plan-actions"] button',
   '[data-liquid-surface="navigation"]',
@@ -71,7 +70,8 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
     const collect = () => {
       // MUI portals remain outside the workspace DOM. Scope just their papers
       // while a workspace is active, leaving the modal/backdrop/layout intact.
-      const overlays = Array.from(body.querySelectorAll<HTMLElement>(active ? overlaySelector : tripOverlaySelector)).filter(paper => !root.contains(paper));
+      const overlays = Array.from(body.querySelectorAll<HTMLElement>(active ? overlaySelector : tripOverlaySelector))
+        .filter(paper => !root.contains(paper) && !paper.closest('[data-liquid-skip]'));
       const currentOverlays = new Set(overlays);
       overlayThemes.forEach((_, paper) => { if (!currentOverlays.has(paper)) releaseOverlay(paper); });
       overlays.forEach(paper => {
@@ -92,7 +92,9 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
         // Fullscreen forms have no page backdrop to refract; their controls do.
         if (!paper.classList.contains('MuiDialog-paperFullScreen')) elements.add(paper);
       });
-      const next = Array.from(elements).filter(element => !element.closest('[data-liquid-skip]') &&
+      // Segments share one moving fill. Individual refractive layers would
+      // filter that fill again and create a stacking context above it.
+      const next = Array.from(elements).filter(element => !element.matches('[data-segment]') && !element.closest('[data-liquid-skip]') &&
         !element.matches('[aria-roledescription="sortable"], [aria-roledescription="draggable"]')).map(element => {
         // The time capsule is 24px tall inside its existing 44px button.
         // Refract the visible capsule; let the original button own the press.

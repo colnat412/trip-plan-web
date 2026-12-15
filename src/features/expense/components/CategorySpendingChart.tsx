@@ -68,12 +68,14 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
   const chartDataKey = categories.map(item => `${item.category}:${item.spentAmount}:${item.limitAmount}`).join('|');
 
   return (
-    <Box component="section" data-expense-chart sx={{ minWidth: 0, width: '100%' }}>
+    <Box component="section" data-expense-chart sx={{ minWidth: 0, width: '100%',
+      '& svg, & [role="button"], & button': { WebkitTapHighlightColor: 'transparent' } }}>
       <Stack spacing={1.5}>
         <Typography component="h2" sx={{ fontSize: '14px', fontWeight: 600 }}>{t('title')}</Typography>
         {categories.length === 0 ? <AppEmptyState title={t('empty')} icon={<DonutLargeRoundedIcon />} /> : (
           <Stack spacing={0.75} sx={{ alignItems: 'center', minWidth: 0, width: '100%' }}>
-            <Box key={chartDataKey} sx={{ width: compact ? 208 : 240, maxWidth: '100%', color: 'text.primary' }}>
+            <Box key={chartDataKey} sx={{ width: compact ? 208 : 240, maxWidth: '100%', color: 'text.primary',
+              userSelect: 'none', WebkitUserSelect: 'none' }}>
               <svg viewBox="0 0 240 240" width="100%" role="group" aria-label={summary}
                 style={{ display: 'block', fontFamily: 'inherit' }}>
                 <title>{summary}</title>
@@ -121,12 +123,13 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                 const accessibleLabel = `${details}${overAmount > 0 ? `. ${t('overBudget', { amount: money(overAmount) })}` : ''}`;
                 return (
                   <Box component="li" key={item.category} sx={{ flex: '0 1 calc(50% - 3px)', minWidth: 0 }}>
-                    <AppButton data-liquid-skip data-expense-legend intent="text" fullWidth disableRipple aria-pressed={selected} aria-label={accessibleLabel} title={accessibleLabel}
+                    <AppButton data-liquid-skip intent="text" fullWidth disableRipple aria-pressed={selected} aria-label={accessibleLabel} title={accessibleLabel}
                       onClick={() => toggleCategory(item.category)}
                       sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 0.5, minHeight: 44,
-                        px: 1, py: 0.5, color: 'text.primary', bgcolor: 'action.hover',
-                        border: 1, borderColor: selected ? (CATEGORY_CONFIG[item.category] || CATEGORY_CONFIG.OTHER).color : 'transparent',
+                        px: 1, py: 0.5, color: 'text.primary', bgcolor: selected ? 'action.selected' : 'action.hover',
+                        border: 1, borderColor: 'divider', boxShadow: 'none',
                         borderRadius: 'var(--app-radius-control)',
+                        '&:hover': { bgcolor: 'action.selected', borderColor: 'divider', boxShadow: 'none' },
                         '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 } }}>
                       <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flex: '1 1 56px', minWidth: 0 }}>
                         <Box component="span" sx={{ width: 8, height: 8, borderRadius: 'var(--app-radius-detail)', flexShrink: 0,

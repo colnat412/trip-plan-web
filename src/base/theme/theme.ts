@@ -309,6 +309,17 @@ const appTheme = createTheme({
     },
     MuiAutocomplete: {
       styleOverrides: {
+        root: ({ ownerState }) => ownerState.multiple || ownerState.size === 'small' ? {} : {
+          // Single-value form fields share the outlined text input's vertical padding.
+          '& .MuiOutlinedInput-root.MuiAutocomplete-inputRoot': {
+            paddingTop: 0,
+            paddingBottom: 0,
+            '& .MuiAutocomplete-input': {
+              paddingTop: '11px',
+              paddingBottom: '11px',
+            },
+          },
+        },
         listbox: ({ theme }) => ({
           '& .MuiAutocomplete-option[aria-selected="true"], & .MuiAutocomplete-option[aria-selected="true"].Mui-focused, & .MuiAutocomplete-option[aria-selected="true"].Mui-focusVisible': dropdownSelectedSurface(theme),
         }),

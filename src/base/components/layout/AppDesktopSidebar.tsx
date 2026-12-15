@@ -35,7 +35,7 @@ export default function AppDesktopSidebar() {
     <Box component={Link} href="/overview" aria-label={t('homeLink')}
       sx={{ display: 'flex', minHeight: 44, alignItems: 'center', px: 1,
         borderRadius: 'var(--app-radius-control)', '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' } }}>
-      <AppBrand showTag={false} />
+      <AppBrand wordmarkOnly showTag={false} />
     </Box>
     <Stack component="nav" aria-label={t('main')} spacing={0.5} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', py: 0.5 }}>
       {APP_NAVIGATION_ITEMS.filter(item => item.id !== 'profile').map(item =>
