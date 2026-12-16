@@ -5,7 +5,7 @@ import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import HandshakeRoundedIcon from '@mui/icons-material/HandshakeRounded';
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
-import EventAvailableRoundedIcon from '@mui/icons-material/EventAvailableRounded';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatNotificationSubject } from '../lib/notification-subject';
 import { getNotificationRelativeTime } from '../lib/notification-date-groups';
@@ -35,8 +35,8 @@ const NOTIFICATION_ICONS: Record<NotificationType, typeof PeopleOutlineRoundedIc
   SETTLEMENT_CONFIRMATION_REQUIRED: HandshakeRoundedIcon,
   SETTLEMENT_UPDATED: HandshakeRoundedIcon,
   ACTIVITY_REMINDER: AccessTimeRoundedIcon,
-  TRIP_REMINDER: EventAvailableRoundedIcon,
-  TRIP_CANCELLED: EventAvailableRoundedIcon,
+  TRIP_REMINDER: CalendarTodayOutlinedIcon,
+  TRIP_CANCELLED: CalendarTodayOutlinedIcon,
 };
 
 interface NotificationListItemProps {

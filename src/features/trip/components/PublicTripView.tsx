@@ -12,7 +12,7 @@ import Alert from '@/base/components/ui/AppAlert';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import PublicRoundedIcon from '@mui/icons-material/PublicRounded';
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded';
 import LoginRoundedIcon from '@mui/icons-material/LoginRounded';
 import GroupAddRoundedIcon from '@mui/icons-material/GroupAddRounded';
@@ -236,7 +236,7 @@ const PublicTripView = ({
                       <Box
                         sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
                       >
-                        <CalendarMonthRoundedIcon sx={{ fontSize: '16px' }} />
+                        <CalendarTodayOutlinedIcon sx={{ fontSize: '16px' }} />
                         <Typography sx={{ fontSize: '13px' }}>
                           {trip.startDate} – {trip.endDate}
                         </Typography>

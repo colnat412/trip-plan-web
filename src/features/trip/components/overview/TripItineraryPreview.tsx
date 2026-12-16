@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Box, Stack } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
-import EventAvailableRoundedIcon from '@mui/icons-material/EventAvailableRounded';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import {
   AppLoadingState,
   AppButton,
@@ -116,7 +116,7 @@ const TripItineraryPreview = ({ trip, now }: TripItineraryPreviewProps) => {
           ) : (
             <AppEmptyState
               title={t(empty ? 'emptyPlan' : 'nothingNext')}
-              icon={<EventAvailableRoundedIcon />}
+              icon={<CalendarTodayOutlinedIcon />}
               sx={{
                 p: 2,
                 border: '1px dashed',

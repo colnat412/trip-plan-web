@@ -1,5 +1,5 @@
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
-import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import FlightTakeoffOutlinedIcon from '@mui/icons-material/FlightTakeoffOutlined';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import SavingsOutlinedIcon from '@mui/icons-material/SavingsOutlined';
@@ -28,7 +28,7 @@ export const DEFAULT_SIDEBAR_MENU: SidebarMenuItem[] = [
     href: '/plan',
     label: 'Kế hoạch',
     messageKey: 'plan',
-    icon: <CalendarMonthOutlinedIcon />,
+    icon: <CalendarTodayOutlinedIcon />,
   },
   {
     id: 'expenses',

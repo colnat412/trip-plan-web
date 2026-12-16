@@ -52,15 +52,14 @@ export interface AppDialogProps {
   contentRef?: Ref<HTMLDivElement>;
   /** Opt in when a child region, rather than the whole dialog body, owns scrolling. */
   contentScroll?: 'dialog' | 'children';
-  showSheetHandle?: boolean;
   headerNavigation?: 'back' | 'close';
   showCancelAction?: boolean;
   hideHeader?: boolean;
   headerActions?: ReactNode;
   titleAlign?: 'center' | 'left';
   paperSx?: SxProps<Theme>;
-  /** Render glass immediately, without the deferred DOM material enhancer. */
-  surface?: 'default' | 'glass';
+  /** Use static glass or opt into Liquid Glass outside the trip workspace. */
+  surface?: 'default' | 'glass' | 'liquid';
 }
 
 const AppDialog = ({
@@ -82,7 +81,6 @@ const AppDialog = ({
   mobileCloseLabel,
   contentRef,
   contentScroll = 'dialog',
-  showSheetHandle = false,
   headerNavigation = 'back',
   showCancelAction = false,
   hideHeader = false,
@@ -179,6 +177,7 @@ const AppDialog = ({
           },
           paper: {
             ...(surface === 'glass' ? { 'data-liquid-skip': true } : {}),
+            ...(surface === 'liquid' || (isSheet && surface !== 'glass') ? { 'data-liquid-dialog': '' } : {}),
             sx: [{
               borderRadius: fullScreen ? 0 : 'var(--app-radius-dialog)',
               p: 0,
@@ -232,6 +231,15 @@ const AppDialog = ({
                   flex: '1 0 100%',
                   ml: 0,
                 },
+                // A cancel/save pair shares the row, including when it lives
+                // inside the form instead of the dialog footer.
+                '& :where(:has(> .MuiButton-root[data-dialog-action="cancel"]):has(> .MuiButton-root[data-dialog-action="primary"])) > .MuiButton-root[data-dialog-action]': {
+                  width: 'auto',
+                  minWidth: 0,
+                  flex: '1 1 0',
+                  whiteSpace: 'normal',
+                  overflowWrap: 'anywhere',
+                },
               }),
               ...(fullScreen && {
                 height: '100dvh',
@@ -264,7 +272,7 @@ const AppDialog = ({
           },
         }}
       >
-        {isSheet && showSheetHandle && (
+        {isSheet && (
           <Box aria-hidden="true" sx={{ display: 'flex', justifyContent: 'center', pt: 1.5, flexShrink: 0 }}>
             <Box sx={{ width: 36, height: 4, borderRadius: 'var(--app-radius-pill)', bgcolor: 'text.disabled' }} />
           </Box>
@@ -388,6 +396,12 @@ const AppDialog = ({
         aria-describedby={`${descriptionId}-discard`}
         maxWidth="xs"
         fullWidth
+        slotProps={{
+          paper: {
+            ...{ 'data-liquid-skip': true },
+            sx: theme => glassSurface(theme, 'overlay'),
+          },
+        }}
       >
         <DialogTitle component="div" sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5, pt: 3 }}>
           <AppMascot mood="warning" size={112} />
@@ -395,8 +409,19 @@ const AppDialog = ({
         </DialogTitle>
         <DialogContent id={`${descriptionId}-discard`} sx={{ textAlign: 'center', color: 'text.secondary' }}>{t('discardDescription')}</DialogContent>
         <DialogActions disableSpacing sx={{ p: 2, gap: 1, flexWrap: 'wrap', '& > .MuiButton-root': { flex: '1 1 auto', minWidth: 0 } }}>
-          <AppButton intent="secondary" wrapLabel onClick={() => setDiscardOpen(false)}>{t('keepEditing')}</AppButton>
-          <AppButton intent="danger" wrapLabel disabled={closeDisabled} onClick={() => {
+          <AppButton intent="secondary" wrapLabel
+            sx={theme => glassSurface(theme, 'navigation')}
+            onClick={() => setDiscardOpen(false)}>{t('keepEditing')}</AppButton>
+          <AppButton intent="danger" wrapLabel disabled={closeDisabled}
+            sx={theme => {
+              const palette = theme.vars?.palette ?? theme.palette;
+              return {
+                ...glassSurface(theme, 'navigation', { backgroundColor: palette.error.main, opacity: 100 }),
+                color: palette.error.contrastText,
+                '&:hover, &:active': { backgroundColor: palette.error.dark, color: palette.error.contrastText },
+                '@media (forced-colors: active)': { backgroundColor: 'ButtonFace', color: 'ButtonText', borderColor: 'ButtonText' },
+              };
+            }} onClick={() => {
             setDiscardOpen(false);
             onClose();
           }}>{t('discard')}</AppButton>

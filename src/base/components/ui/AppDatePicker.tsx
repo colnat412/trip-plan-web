@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';
 import { Box, Typography } from '@mui/material';
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { MultiSectionDigitalClock } from '@mui/x-date-pickers/MultiSectionDigitalClock';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -210,7 +210,7 @@ const AppDatePicker = (props: AppDatePickerProps) => {
           open={open}
           dialogId={dialogId}
           onOpen={openCalendar}
-          icon={<CalendarMonthRoundedIcon color="action" sx={{ fontSize: 18 }} />}
+          icon={<CalendarTodayOutlinedIcon color="action" sx={{ fontSize: 18 }} />}
         />
       </Box>
       <AppPopover

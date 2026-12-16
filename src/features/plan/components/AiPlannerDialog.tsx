@@ -30,7 +30,7 @@ const AiPlannerDialogContent = ({ open, onClose, tripId, initialDestination = ''
     form.reset();
     onClose();
   };
-  return <AppDialog mobilePresentation="sheet" surface="glass" showSheetHandle titleAlign="left" headerNavigation="close"
+  return <AppDialog mobilePresentation="sheet" surface="glass" titleAlign="left" headerNavigation="close"
     protectChanges hasUnsavedChanges={form.dirty}
     open={open} closeDisabled={form.pending} onClose={handleClose} title={t('title')}
     icon={<AutoAwesomeRoundedIcon />} maxWidth="sm"

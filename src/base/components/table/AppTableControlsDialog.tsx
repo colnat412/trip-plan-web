@@ -38,7 +38,6 @@ const AppTableControlsDialog = <T,>({
       onClose={onClose}
       title={t('mobileControls')}
       maxWidth="xs"
-      showSheetHandle
       actions={
         <>
           <AppButton

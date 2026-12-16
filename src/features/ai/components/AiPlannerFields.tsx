@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { FORM_SPACING } from '@/base/theme/layout';
 import { Box, Stack, Typography, InputAdornment } from '@mui/material';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
-import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import { useTranslations } from 'next-intl';
 import { AppButton, AppFilterChip, AppNumberInput, AppTextArea, AppTextField } from '@/base/components/ui';
 import AppLink from '@/base/components/ui/AppLink';
@@ -69,7 +69,7 @@ const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled =
           disabled
           size="small"
           sx={{ flex: compact ? '0 0 76px' : '0 0 96px', width: compact ? 76 : 96, minWidth: 0 }}
-          slotProps={{ input: { startAdornment: <InputAdornment position="start"><CalendarMonthOutlinedIcon sx={{ fontSize: 18 }} /></InputAdornment> } }}
+          slotProps={{ input: { startAdornment: <InputAdornment position="start"><CalendarTodayOutlinedIcon sx={{ fontSize: 18 }} /></InputAdornment> } }}
         />
         {compact && peopleField}
       </Stack>

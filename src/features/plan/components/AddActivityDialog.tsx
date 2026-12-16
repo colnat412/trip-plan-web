@@ -42,6 +42,7 @@ const AddActivityDialog = ({
   return (
     <AppDialog
       mobilePresentation="screen"
+      surface="liquid"
       protectChanges
       open={open}
       closeDisabled={isLoading || saving}
@@ -54,13 +55,13 @@ const AddActivityDialog = ({
       contentScroll={step.discovering ? 'children' : 'dialog'}
       paperSx={step.discovering ? { height: { sm: 'var(--app-dialog-max-height)' } } : undefined}
       actions={step.discovering ? (
-        <AppButton intent="secondary" fullWidth disabled={isLoading || saving}
+        <AppButton intent="text" fullWidth disabled={isLoading || saving}
           onClick={() => setStep(current => ({ ...current, discovering: false }))}>
           {j('manual')}
         </AppButton>
       ) : (
         <>
-          <AppButton data-dialog-action="cancel" intent="secondary" onClick={onClose} disabled={isLoading || saving}>
+          <AppButton data-dialog-action="cancel" intent="text" onClick={onClose} disabled={isLoading || saving}>
             {t('cancelBtn')}
           </AppButton>
           <AppButton data-dialog-action="primary" type="submit" form={formId} intent="primary" loading={isLoading || saving}>

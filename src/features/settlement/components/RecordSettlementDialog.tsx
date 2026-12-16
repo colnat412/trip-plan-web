@@ -39,7 +39,6 @@ const RecordSettlementDialog = ({
     <AppDialog
       protectChanges
       mobilePresentation="sheet"
-      showSheetHandle
       headerNavigation="close"
       titleAlign="left"
       showCancelAction

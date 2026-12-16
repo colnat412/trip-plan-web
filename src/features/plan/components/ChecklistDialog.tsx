@@ -58,7 +58,6 @@ const ChecklistDialog = ({
       title={t('checklist.title')}
       icon={<ChecklistRoundedIcon />}
       maxWidth="sm"
-      showSheetHandle
     >
       <Stack spacing={1.5}>
         {total > 0 && (

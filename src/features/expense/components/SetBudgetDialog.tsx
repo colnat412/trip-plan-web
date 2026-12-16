@@ -40,7 +40,6 @@ const SetBudgetDialog = ({
       title={t('dialog.setBudgetTitle')}
       paperSx={financeFormPaperSx}
       maxWidth="sm"
-      showSheetHandle
       actions={
         <>
           <AppButton data-dialog-action="cancel" intent="text" onClick={onClose} disabled={isLoading} sx={{ minHeight: 44 }}>

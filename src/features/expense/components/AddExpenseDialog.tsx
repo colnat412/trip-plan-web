@@ -35,7 +35,6 @@ const AddExpenseDialog = ({
   return (
     <AppDialog
       mobilePresentation="sheet"
-      showSheetHandle
       headerNavigation="close"
       showCancelAction
       protectChanges

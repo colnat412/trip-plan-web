@@ -56,7 +56,7 @@ export default function AppSelectSheet(props: AppSelectSheetProps) {
           'aria-controls': open ? listId : undefined,
         },
       })}
-      <AppDialog open={open} onClose={close} title={label} showSheetHandle
+      <AppDialog open={open} onClose={close} title={label}
         actions={multiple ? <AppButton data-dialog-action="primary" onClick={close}>{dialog('confirm')}</AppButton> : undefined}>
         {searchable && <AppTextField value={search} onChange={(event) => { setSearch(event.target.value); props.onSearchChange?.(event.target.value); }}
           placeholder={props.searchPlaceholder ?? label} slotProps={{ htmlInput: { 'aria-label': props.searchPlaceholder ?? label } }} />}

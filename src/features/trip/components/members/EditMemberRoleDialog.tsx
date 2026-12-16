@@ -71,20 +71,18 @@ const EditMemberRoleDialog = ({
       mobilePresentation="sheet"
       open={open}
       onClose={onClose}
+      closeDisabled={isSubmitting}
       title={t('actions.changeRole')}
       maxWidth="xs"
+      paperSx={{
+        '& .MuiDialogActions-root .MuiButton-root[data-dialog-action]': {
+          width: 'auto',
+          flex: { xs: '1 1 0', sm: '0 0 auto' },
+          ml: 0,
+        },
+      }}
       actions={
-        <Stack
-          direction="row"
-          spacing={1.5}
-          useFlexGap
-          sx={{
-            justifyContent: 'flex-end',
-            width: '100%',
-            flexWrap: 'wrap',
-            gap: 1.5,
-          }}
-        >
+        <>
           <AppButton
             data-dialog-action="cancel"
             intent="secondary"
@@ -101,37 +99,33 @@ const EditMemberRoleDialog = ({
           >
             {t('saveChanges')}
           </AppButton>
-        </Stack>
+        </>
       }
     >
-      <Stack spacing={2.5} sx={{ pt: 1 }}>
+      <Stack spacing={2} sx={{ minWidth: 0 }}>
         <Stack spacing={0.5}>
           <Typography
-            sx={{ fontWeight: 700, fontSize: '14px', color: 'text.primary' }}
+            sx={{ fontWeight: 600, fontSize: 14, color: 'text.primary', overflowWrap: 'anywhere' }}
           >
-            {member.name} ({member.email})
+            {member.name}
+          </Typography>
+          <Typography sx={{ fontSize: 12, color: 'text.secondary', overflowWrap: 'anywhere' }}>
+            {member.email}
           </Typography>
         </Stack>
 
         <AppSelect
+          mobilePresentation="dropdown"
           label={t('roleLabel')}
           value={selectedRole}
           options={roleOptions}
+          helperText={t(`roleDescriptions.${selectedRole}`)}
           onChange={(e: SelectChangeEvent<unknown>) =>
             setSelectedRole(e.target.value as TripMemberRole)
           }
           disabled={isSubmitting}
         />
 
-        <Typography
-          sx={{
-            fontSize: '11px',
-            color: 'text.secondary',
-            fontStyle: 'italic',
-          }}
-        >
-          * {t(`roleDescriptions.${selectedRole}`)}
-        </Typography>
       </Stack>
     </AppDialog>
   );

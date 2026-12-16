@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Stack, Typography, useMediaQuery } from "@mui/material";
-import EventAvailableRoundedIcon from "@mui/icons-material/EventAvailableRounded";
+import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import { useTranslations } from "next-intl";
 import { AppCard, AppEmptyState, AppSectionHeader } from "@/base/components/ui";
 import { normalizeActivityCategory } from "@/base/constants";
@@ -175,7 +175,7 @@ const TemplateItinerary = ({
               ) : (
                 <AppEmptyState
                   title={t("restDay")}
-                  icon={<EventAvailableRoundedIcon />}
+                  icon={<CalendarTodayOutlinedIcon />}
                 />
               )}
             </Stack>

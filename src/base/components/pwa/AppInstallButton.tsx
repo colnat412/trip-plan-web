@@ -126,7 +126,6 @@ const AppInstallButton = ({ menuItem = false, divider = false, compact = false, 
       )}
       <AppDialog
         mobilePresentation="sheet"
-        showSheetHandle
         open={guideOpen && opensGuide}
         onClose={() => setGuideOpen(false)}
         title={t('iosTitle')}

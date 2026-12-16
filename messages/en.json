@@ -1907,10 +1907,10 @@
   },
   "passwordRequirements": {
     "label": "Password requirements",
-    "uppercase": "An uppercase letter",
-    "lowercase": "A lowercase letter",
-    "special": "A special character",
-    "number": "A number",
+    "uppercase": "At least an uppercase letter",
+    "lowercase": "At least a lowercase letter",
+    "special": "At least a special character",
+    "number": "At least a number",
     "minLength": "At least 8 characters",
     "met": "Met",
     "notMet": "Not met"

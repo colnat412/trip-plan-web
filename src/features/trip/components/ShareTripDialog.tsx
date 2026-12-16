@@ -108,7 +108,6 @@ const ShareTripDialog = ({
   return (
     <AppDialog
       mobilePresentation="sheet"
-      showSheetHandle
       open={open}
       onClose={handleClose}
       title={t('dialogTitle')}

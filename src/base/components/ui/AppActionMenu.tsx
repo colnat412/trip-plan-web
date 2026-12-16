@@ -166,7 +166,7 @@ const AppActionMenu = ({
       ))}
 
       {isMobile ? (
-        <AppDialog open={open} onClose={handleClose} title={sheetTitle ?? menuLabel} showSheetHandle hideHeader>
+        <AppDialog open={open} onClose={handleClose} title={sheetTitle ?? menuLabel} hideHeader>
           <MenuList id={menuId} autoFocusItem sx={{ p: 0 }}>
             {menuItems}
           </MenuList>

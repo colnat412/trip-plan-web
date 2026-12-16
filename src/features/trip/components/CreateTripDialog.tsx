@@ -180,6 +180,7 @@ const CreateTripDialog = ({
 
       <AppDialog
         mobilePresentation="screen"
+        surface="liquid"
         protectChanges
         hasUnsavedChanges={Boolean(coverFile || name || destination || startDate || endDate || description || baseCurrency !== 'VND')}
         open={open}
@@ -192,7 +193,7 @@ const CreateTripDialog = ({
           <>
             <AppButton
               data-dialog-action={step === 0 ? 'cancel' : undefined}
-              intent="secondary"
+              intent="text"
               size="medium"
               onClick={step === 0 ? handleClose : () => setStep(step - 1)}
               disabled={createMutation.isPending}

@@ -36,8 +36,10 @@ const SuggestedSettlementCard = ({ settlement, onSettle, pending = false }: Sugg
     >
       {onSettle && (
         <Tooltip title={t('settleBtn')}>
-          <IconButton aria-label={actionLabel} onClick={() => onSettle(settlement)}
-            sx={{ width: 44, height: 44, flexShrink: 0, color: 'primary.main', borderRadius: 'var(--app-radius-control)' }}>
+          <IconButton data-liquid-skip aria-label={actionLabel} onClick={() => onSettle(settlement)}
+            sx={{ width: 44, height: 44, flexShrink: 0, color: 'primary.main', borderRadius: 'var(--app-radius-control)',
+              bgcolor: 'transparent', boxShadow: 'none',
+            }}>
             <PaymentRoundedIcon fontSize="small" />
           </IconButton>
         </Tooltip>

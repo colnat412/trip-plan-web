@@ -40,12 +40,13 @@ const TripBudgetCard = ({ trip, now, compact = false }: TripBudgetCardProps) => 
   </Typography>;
 
   return <AppCard component="section" interactive={ready} sx={{
-    width: '100%', minWidth: 0, p: 0, borderRadius: 'var(--app-radius-control)',
+    width: '100%', minWidth: 0, p: isRecap ? { xs: 0, sm: 0 } : 0, borderRadius: 'var(--app-radius-control)',
   }}>
     {ready ? <Box component={AppLink} href={`/expenses?tripId=${encodeURIComponent(String(trip.id))}`}
       title={t('manageBudget')} sx={{
-        display: 'flex', alignItems: 'center', gap: 1, minHeight: 52,
+        display: 'flex', alignItems: 'center', gap: 1, minHeight: isRecap ? 46 : 52,
         px: compact ? 1.25 : 1.5, py: 0.5, minWidth: 0, color: 'text.primary',
+        ...(isRecap && { pl: 1, textAlign: 'left' }),
         borderRadius: 'inherit',
         '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
       }}>

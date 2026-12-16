@@ -51,7 +51,7 @@ const surfaceSelector = [
 ].join(',');
 
 const overlaySelector = '.MuiPopover-paper, .MuiDialog-paper, .MuiAutocomplete-paper';
-const tripOverlaySelector = '[data-liquid-popover="trip-switcher"] .MuiPopover-paper';
+const standaloneOverlaySelector = '[data-liquid-popover="trip-switcher"] .MuiPopover-paper, .MuiDialog-paper[data-liquid-dialog]';
 
 export default function LiquidGlassMaterials({ scope, active, materialTheme }: LiquidGlassMaterialsProps) {
   const [targets, setTargets] = useState<MaterialTarget[]>([]);
@@ -68,9 +68,9 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
       overlayThemes.delete(paper);
     };
     const collect = () => {
-      // MUI portals remain outside the workspace DOM. Scope just their papers
-      // while a workspace is active, leaving the modal/backdrop/layout intact.
-      const overlays = Array.from(body.querySelectorAll<HTMLElement>(active ? overlaySelector : tripOverlaySelector))
+      // MUI portals live outside the workspace DOM. Outside the workspace,
+      // only enhance the trip switcher and dialogs that explicitly opt in.
+      const overlays = Array.from(body.querySelectorAll<HTMLElement>(active ? overlaySelector : standaloneOverlaySelector))
         .filter(paper => !root.contains(paper) && !paper.closest('[data-liquid-skip]'));
       const currentOverlays = new Set(overlays);
       overlayThemes.forEach((_, paper) => { if (!currentOverlays.has(paper)) releaseOverlay(paper); });
@@ -128,7 +128,7 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
     };
   }, [active, scope, materialTheme]);
 
-  return targets.filter(target => active || target.element.closest('[data-liquid-popover="trip-switcher"]'))
+  return targets.filter(target => active || target.element.closest(standaloneOverlaySelector))
     .map(target => <MaterialBinding key={target.id} {...target} />);
 }
 

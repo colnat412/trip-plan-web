@@ -69,7 +69,7 @@ export default function AppLanguageSelect({ value, busy = false, fullLabel = fal
     {dropdownMode ? <Menu {...dropdown.MenuProps} id={id} open={open} anchorEl={anchor} onClose={dropdown.onClose}>
       {items}
     </Menu> : mobile ? <AppDialog open={open} onClose={close} title={t('language')} maxWidth="xs" mobilePresentation="sheet"
-      titleAlign="left" showSheetHandle paperSx={{ '& .MuiDialogContent-root': { pt: 1 } }}>
+      titleAlign="left" paperSx={{ '& .MuiDialogContent-root': { pt: 1 } }}>
       <Box id={id}>{options}</Box>
     </AppDialog> : <AppPopover id={id} open={open} anchorEl={anchor} onClose={close} label={t('language')}
       width={240} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>

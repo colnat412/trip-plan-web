@@ -1907,10 +1907,10 @@
   },
   "passwordRequirements": {
     "label": "Tiêu chí mật khẩu",
-    "uppercase": "Có chữ hoa",
-    "lowercase": "Có chữ thường",
-    "special": "Có ký tự đặc biệt",
-    "number": "Có chữ số",
+    "uppercase": "Có ít nhất 1 chữ hoa",
+    "lowercase": "Có ít nhất 1 chữ thường",
+    "special": "Có ít nhất 1 ký tự đặc biệt",
+    "number": "Có ít nhất 1 chữ số",
     "minLength": "Tối thiểu 8 ký tự",
     "met": "Đã đạt",
     "notMet": "Chưa đạt"

@@ -273,7 +273,7 @@ const AppImageUploader = ({
     <Stack
       spacing={1.5}
       sx={{
-        alignItems: 'flex-start',
+        alignItems: variant === 'avatar' ? 'center' : 'flex-start',
         ...(variant !== 'avatar' ? { width: '100%', minWidth: 0 } : {}),
       }}
     >
@@ -308,7 +308,10 @@ const AppImageUploader = ({
       )}
       {fileInput}
       {sourcePicker}
-      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{
+        flexWrap: 'wrap',
+        justifyContent: variant === 'avatar' ? 'center' : 'flex-start',
+      }}>
         <AppButton
           type="button"
           intent="secondary"

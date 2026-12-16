@@ -2,16 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import AppTripWorkspaceHeader from './AppTripWorkspaceHeader';
-import { Box, IconButton, Tooltip } from '@mui/material';
+import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import AppBrand from './AppBrand';
 import NotificationBell from '@/features/notification/components/NotificationBell';
 import { AppButton } from '@/base/components/ui';
 import AppDesktopNavigation from './AppDesktopNavigation';
-import AppProfileNavigationAvatar from './AppProfileNavigationAvatar';
 import { PAGE_GUTTERS } from '@/base/theme/layout';
-import { isProfilePath } from '@/base/utils/navigation';
 import { navigationGlassSurface } from '@/base/theme/navigation-materials';
 
 interface AppTopBarProps { guest?: boolean }
@@ -24,41 +21,29 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
       component="header"
       data-liquid-region="header"
       data-liquid-skip
-      sx={(theme) => {
-        const tripSurface = {
+      sx={(theme) => ({
+        bgcolor: 'transparent',
+        flexShrink: 0,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        border: 0,
+        boxShadow: 'none',
+        pt: 'env(safe-area-inset-top, 0px)',
+        pl: 'env(safe-area-inset-left, 0px)',
+        pr: 'env(safe-area-inset-right, 0px)',
+        '&&& .MuiIconButton-root': {
           ...navigationGlassSurface(theme),
-          borderRadius: 'var(--app-radius-control)',
-          color: (theme.vars?.palette ?? theme.palette).text.primary,
-        };
-        return {
-          bgcolor: 'transparent',
-          flexShrink: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          border: 0,
-          boxShadow: 'none',
-          pt: 'env(safe-area-inset-top, 0px)',
-          pl: 'env(safe-area-inset-left, 0px)',
-          pr: 'env(safe-area-inset-right, 0px)',
-          '&&& .MuiIconButton-root': {
-            ...navigationGlassSurface(theme),
-            width: 44,
-            height: 44,
-            minHeight: 44,
-            borderRadius: '50%',
-            WebkitTapHighlightColor: 'transparent',
-            '&.Mui-focusVisible': {
-              outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2,
-            },
+          width: 44,
+          height: 44,
+          minHeight: 44,
+          borderRadius: '50%',
+          WebkitTapHighlightColor: 'transparent',
+          '&.Mui-focusVisible': {
+            outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2,
           },
-          '&& [data-liquid-surface="trip"]': {
-            ...tripSurface,
-            WebkitTapHighlightColor: 'transparent',
-            '&:hover, &:active': tripSurface,
-          },
-        };
-      }}
+        },
+      })}
     >
       <Box
         sx={{
@@ -102,24 +87,13 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
           </Box>
         </Box>
         {guest && <AppDesktopNavigation />}
-        {!guest && <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-          <NotificationBell />
-          <Tooltip title={t('account')}>
-            <IconButton component={Link} href="/profile" aria-label={t('account')}
-              sx={{ width: 44, height: 44 }}>
-              <AppProfileNavigationAvatar />
-            </IconButton>
-          </Tooltip>
-        </Box>}
+        {!guest && <NotificationBell />}
         {guest ? (
           <AppButton component={Link} href="/login" intent="secondary" size="small">
             {t('signIn')}
           </AppButton>
         ) : null}
       </Box>
-      {!guest && !isProfilePath(pathname) && <Box sx={{ px: PAGE_GUTTERS, pb: 0.5, minWidth: 0 }}>
-        <AppTripWorkspaceHeader />
-      </Box>}
     </Box>
   );
 };
