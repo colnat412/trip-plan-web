@@ -231,12 +231,14 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
                 px: 1,
                 borderRadius: 'var(--app-radius-control)',
                 bgcolor: 'action.hover',
-                fontSize: '13px',
+                fontSize: { xs: '16px', sm: '13px' },
+                '@media (hover: none) and (pointer: coarse)': { fontSize: '16px' },
               },
               '& .MuiOutlinedInput-input': {
                 py: 0,
                 px: 0,
-                fontSize: '13px',
+                fontSize: { xs: '16px', sm: '13px' },
+                '@media (hover: none) and (pointer: coarse)': { fontSize: '16px' },
                 lineHeight: '20px',
               },
             }}

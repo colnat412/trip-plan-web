@@ -30,7 +30,7 @@ const PlanMapWorkspace = ({ map, navigation, children, revealKey = '' }: PlanMap
     <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: { xs: 0, md: 2 }, flex: '1 1 0', minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
       <Box sx={{
         position: 'relative', isolation: 'isolate', zIndex: 0, overflow: 'hidden',
-        borderRadius: { xs: 0, md: 'var(--app-radius-card)' },
+        borderRadius: { xs: 'var(--app-radius-control)', md: 'var(--app-radius-card)' },
         height: { xs: collapsed ? 'auto' : position === 'expanded' ? 'clamp(72px, 12dvh, 110px)' : 'clamp(120px, 22dvh, 190px)', md: 'auto' },
         flex: { xs: collapsed ? '1 1 0' : '0 0 auto', md: '0.85 1 0' }, minWidth: 0, minHeight: 0,
       }}>{map(MAP_EDGE_INSET)}</Box>
