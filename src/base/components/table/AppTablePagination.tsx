@@ -20,6 +20,7 @@ const AppTablePagination = ({
   const t = useTranslations('table');
 
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  if (totalPages < 2) return null;
 
   const sizeOptions = pageSizeOptions.map((size) => ({
     value: size,
@@ -32,8 +33,8 @@ const AppTablePagination = ({
         display: 'flex',
         flexWrap: 'wrap',
         flexDirection: { xs: 'column', sm: 'row' },
-        alignItems: 'center',
-        justifyContent: onPageSizeChange ? 'space-between' : 'center',
+        alignItems: { xs: 'flex-end', sm: 'center' },
+        justifyContent: onPageSizeChange ? 'space-between' : 'flex-end',
         gap: { xs: 1.25, sm: 2 },
         px: { xs: 1.5, sm: 2 },
         py: 1.25,
@@ -48,7 +49,7 @@ const AppTablePagination = ({
         spacing={0.75}
         sx={{
           alignItems: 'center',
-          justifyContent: { xs: 'center', sm: 'flex-start' },
+          justifyContent: { xs: 'flex-end', sm: 'flex-start' },
           width: { xs: '100%', sm: 'auto' },
           flexWrap: 'wrap',
           gap: 1,
@@ -86,6 +87,7 @@ const AppTablePagination = ({
         color="primary"
         shape="rounded"
         size="small"
+        sx={{ width: { xs: '100%', sm: 'auto' }, flex: { sm: '1 1 auto' } }}
       />
     </Box>
   );

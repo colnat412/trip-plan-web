@@ -1,6 +1,6 @@
 'use client';
 
-import { FORM_SPACING } from '@/base/theme/layout';
+import { financeFormSx } from '@/base/theme/finance-form';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
 import React, { useMemo, useState } from 'react';
@@ -151,11 +151,12 @@ const SetBudgetForm = ({
       id={formId}
       onSubmit={handleSubmit}
       noValidate
-      sx={{ display: 'flex', flexDirection: 'column', gap: FORM_SPACING, flexShrink: 0 }}
+      sx={financeFormSx}
     >
       <Stack spacing={1} sx={{ minWidth: 0 }}>
         <AppNumberInput
           emphasis="primary"
+          size="small"
           label={tDialog('totalBudgetLabel')}
           placeholder="0"
           currencySuffix={tripCurrency}
@@ -255,8 +256,8 @@ const SetBudgetForm = ({
 
       <Typography
         sx={{
-          fontSize: '14px',
-          fontWeight: 700,
+          fontSize: '13px',
+          fontWeight: 600,
           color: 'text.primary',
         }}
       >
@@ -267,20 +268,20 @@ const SetBudgetForm = ({
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
-          gap: 2,
+          gap: 1.5,
         }}
       >
         {categories.map((cat) => (
           <Box
             key={cat.key}
             sx={{
-              flex: '1 1 calc(50% - 8px)',
+              flex: '1 1 calc(50% - 6px)',
               // Two columns when space permits; wrap on very narrow sheets.
               minWidth: 'min(148px, 100%)',
             }}
           >
             <AppNumberInput
-              emphasis="compact"
+              size="small"
               label={cat.label}
               disabled={isLoading}
               currencySuffix={tripCurrency}

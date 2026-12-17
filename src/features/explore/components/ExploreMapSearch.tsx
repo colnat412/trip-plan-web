@@ -18,6 +18,7 @@ import {
 } from "@/base/components/ui";
 import type { MapPlacePrediction } from "@/base/types/maps";
 import type useExploreMapSearch from "../hooks/useExploreMapSearch";
+import { compactSearchFieldSx } from "@/base/theme/control-density";
 interface ExploreMapSearchProps {
   model: ReturnType<typeof useExploreMapSearch>;
   onInput: (text: string) => void;
@@ -115,6 +116,7 @@ export default function ExploreMapSearch({
             error={!!model.error}
             helperText={model.error ? t("mapSearchFailed") : undefined}
             sx={{
+              ...compactSearchFieldSx,
               minWidth: 0,
             }}
             slotProps={{

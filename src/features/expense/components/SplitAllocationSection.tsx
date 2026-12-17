@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Checkbox, Divider, Stack, Typography } from '@mui/material';
+import { Avatar, Box, Checkbox, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
 import { useUserContext } from '@/features/user/context/UserContext';
@@ -9,6 +9,9 @@ import { AppButton, AppNumberInput } from '@/base/components/ui';
 import { formatCurrency } from '@/base/utils';
 import type { SplitItemPayload, EditableSplitType } from '../types';
 import ExpensePayerBadge from './ExpensePayerBadge';
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded';
+import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
 
 export interface SplitMember {
   userId: string | number;
@@ -199,29 +202,12 @@ const SplitAllocationSection = ({
     }));
   };
 
-  const handleAutoFillRemaining = (targetUserId: string | number) => {
-    const key = String(targetUserId);
-    setCustomAllocations((previous) => {
-      const current = memberAllocations.find(item => String(item.member.userId) === key);
-      return {
-        ...previous,
-        [key]: { ...previous[key], amount: Math.max(0, (current?.amount ?? 0) + remaining) },
-      };
-    });
-  };
-
   if (members.length === 0) {
     return null;
   }
 
   const hasAmount = Number.isFinite(totalAmount) && totalAmount > 0;
   const allSelected = selectedCount === members.length;
-  const canFillRemaining = hasAmount && selectedCount > 0 && remaining >= 0.01 && splitType === 'EXACT_AMOUNT';
-  const remainingMember = selectedMembers[selectedMembers.length - 1]?.member;
-  const remainingMemberName = user?.id != null && remainingMember && String(user.id) === String(remainingMember.userId)
-    ? t('form.youInSentence')
-    : remainingMember?.name || remainingMember?.email || String(remainingMember?.userId ?? '');
-
   const toggleAllMembers = () => {
     setCustomAllocations((previous) => {
       const next = { ...previous };
@@ -242,7 +228,7 @@ const SplitAllocationSection = ({
           count: selectedCount,
           amount: formatCurrency(generatedSplits[0]?.allocatedAmount ?? 0, currency),
           highlight: (chunks) => (
-            <Box component="span" sx={{ color: 'primary.main', fontWeight: 700, fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
+            <Box component="span" sx={{ color: 'success.main', fontWeight: 700, fontSize: '13px', fontVariantNumeric: 'tabular-nums' }}>
               {chunks}
             </Box>
           ),
@@ -258,22 +244,22 @@ const SplitAllocationSection = ({
     <Stack spacing={1} sx={{ minWidth: 0 }}>
       <Stack direction="row" spacing={1} useFlexGap sx={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
         <Typography variant="body2" sx={{ fontWeight: 700 }}>
-          {t('form.splitsTitle')} ({selectedCount}/{members.length})
+          {t('form.splitsTitle')} <span aria-hidden="true">*</span> ({selectedCount}/{members.length})
         </Typography>
-        <AppButton type="button" intent="text" size="small" disabled={disabled} onClick={toggleAllMembers} sx={{ minHeight: 44, px: 0.5 }}>
+        <AppButton type="button" intent="text" size="small" disabled={disabled} onClick={toggleAllMembers} sx={{ minHeight: 28, px: 0.5, fontSize: 12 }}>
           {t(allSelected ? 'form.deselectAllMembers' : 'form.selectAllMembers')}
         </AppButton>
       </Stack>
 
       {splitType === 'EQUAL' ? (
-        <Stack direction="row" useFlexGap sx={{ gap: 1, flexWrap: 'wrap', minWidth: 0 }}>
+        <Stack direction="row" useFlexGap sx={{ gap: 0.75, flexWrap: 'nowrap', overflowX: 'auto', py: 0.5, minWidth: 0, overscrollBehaviorX: 'contain' }}>
           {memberAllocations.map(({ member, selected }) => {
             const name = member.name || member.email || String(member.userId);
-            const label = user?.id != null && String(user.id) === String(member.userId) ? t('form.you') : name;
+            const label = user?.id != null && String(user.id) === String(member.userId) ? `${name} (${t('form.you')})` : name;
             return (
               <Box key={String(member.userId)} component="label" sx={(theme) => ({
-                display: 'flex', alignItems: 'center', minHeight: 44, maxWidth: '100%', minWidth: 0,
-                pr: 1.5, border: 1, borderRadius: 'var(--app-radius-control)',
+                display: 'flex', flex: '0 0 auto', gap: 0.5, alignItems: 'center', minHeight: 36, maxWidth: '100%', minWidth: 0, pl: 0.75,
+                pr: 0.5, border: 1, borderRadius: 'var(--app-radius-control)',
                 borderColor: selected ? 'primary.main' : 'divider',
                 bgcolor: selected
                   ? `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).primary.main} 6%, ${(theme.vars?.palette ?? theme.palette).background.paper})`
@@ -281,62 +267,69 @@ const SplitAllocationSection = ({
                 cursor: disabled ? 'default' : 'pointer',
                 '&:focus-within': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
               })}>
+                <Avatar src={member.avatarUrl || undefined} alt="" sx={{ width: 24, height: 24, fontSize: 12 }}>{name.slice(0, 1)}</Avatar>
                 <Checkbox checked={selected} disabled={disabled} onChange={() => handleToggleMember(member.userId)}
-                  slotProps={{ input: { 'aria-label': label } }} sx={{ width: 44, height: 44, p: 1, flexShrink: 0 }} />
+                  icon={<RadioButtonUncheckedRoundedIcon sx={{ fontSize: 16 }} />}
+                  checkedIcon={<CheckCircleRoundedIcon sx={{ fontSize: 16 }} />}
+                  slotProps={{ input: { 'aria-label': label } }} sx={{ width: 28, height: 32, p: 0.25, flexShrink: 0, order: 1 }} />
                 <Stack direction="row" useFlexGap sx={{ alignItems: 'center', gap: 0.75, flexWrap: 'wrap', minWidth: 0 }}>
-                  <Typography variant="body2" title={label} sx={{ fontWeight: 600, overflowWrap: 'anywhere', minWidth: 0 }}>{label}</Typography>
+                  <Typography variant="body2" title={label} sx={{ fontWeight: 600, fontSize: 12, whiteSpace: 'nowrap', minWidth: 0 }}>{label}</Typography>
                   {payerId != null && String(payerId) === String(member.userId) && <ExpensePayerBadge />}
                 </Stack>
               </Box>
             );
           })}
         </Stack>
-      ) : <Stack divider={<Divider />} sx={{ border: 1, borderColor: 'divider', borderRadius: 'var(--app-radius-control)', bgcolor: 'background.paper' }}>
+      ) : <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', py: 0.5, minWidth: 0, overscrollBehaviorX: 'contain' }}>
         {memberAllocations.map(({ member, selected, amount }) => {
           const name = member.name || member.email || String(member.userId);
           const label = user?.id != null && String(user.id) === String(member.userId) ? t('form.you') : name;
           return (
-            <Stack key={String(member.userId)} direction="row" useFlexGap sx={{ py: 0.5, px: 1, minHeight: 52, alignItems: 'center', minWidth: 0, columnGap: 1, rowGap: 0.5, flexWrap: 'wrap' }}>
-              <Box component="label" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flex: '1 1 104px', minWidth: 0, minHeight: 44, cursor: disabled ? 'default' : 'pointer' }}>
+            <Stack key={String(member.userId)} spacing={0.5} sx={{ p: 0.75, width: 176, flex: '0 0 176px', border: 1, borderColor: selected ? 'primary.main' : 'divider', borderRadius: 'var(--app-radius-control)', minWidth: 0 }}>
+              <Box component="label" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0, minHeight: 40, cursor: disabled ? 'default' : 'pointer' }}>
                 <Checkbox checked={selected} disabled={disabled} onChange={() => handleToggleMember(member.userId)}
-                  slotProps={{ input: { 'aria-label': label } }} sx={{ width: 44, height: 44, p: 1, flexShrink: 0 }} />
-                <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography variant="body2" noWrap title={label} sx={{ fontWeight: 600 }}>{label}</Typography>
-                  <Stack direction="row" useFlexGap sx={{ gap: 0.75, alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}>
-                    {payerId != null && String(payerId) === String(member.userId) && (
+                  slotProps={{ input: { 'aria-label': label } }} sx={{ width: 28, height: 32, p: 0.5, flexShrink: 0, '& .MuiSvgIcon-root': { fontSize: 18 } }} />
+                <Avatar src={member.avatarUrl || undefined} alt="" sx={{ width: 24, height: 24, fontSize: 12, flexShrink: 0 }}>{name.slice(0, 1)}</Avatar>
+                <Stack spacing={0.125} sx={{ flex: 1, minWidth: 0, alignItems: 'stretch' }}>
+                  <Typography variant="body2" noWrap title={label} sx={{ fontWeight: 600, fontSize: 12, lineHeight: '18px', minWidth: 0 }}>{label}</Typography>
+                  {payerId != null && String(payerId) === String(member.userId) && (
+                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
                       <ExpensePayerBadge />
-                    )}
-                  </Stack>
+                    </Box>
+                  )}
                 </Stack>
               </Box>
-              {!selected ? (
-                <Typography variant="body2" color="text.disabled" sx={{ flexShrink: 0 }}>
-                  —
-                </Typography>
-              ) : <AppNumberInput data-expense-share-input disabled={disabled} emphasis="compact"
+              <AppNumberInput data-expense-share-input disabled={disabled || !selected} emphasis="compact" required={selected}
                 currencySuffix={currency}
                 value={amount} allowDecimals={currency !== 'VND' || !Number.isInteger(amount)}
                 onValueChange={(value) => handleAmountChange(member.userId, value)}
                 slotProps={{ htmlInput: { 'aria-label': `${t('form.allocatedAmountLabel')} (${currency}) — ${label}` } }}
                 sx={{
-                  width: { xs: 192, sm: 224 }, flex: '1 1 192px', maxWidth: { xs: '100%', sm: 240 }, minWidth: 0,
-                }} />}
+                  width: '100%', minWidth: 0,
+                  '& .MuiInputBase-root': { minHeight: 36 },
+                  '& .MuiInputBase-input': { py: 0.75, fontSize: 14 },
+                }} />
             </Stack>
           );
         })}
       </Stack>}
       <Stack spacing={0.5} sx={{ minWidth: 0 }}>
         <Typography variant="caption" role={selectedCount === 0 ? 'alert' : 'status'}
-          sx={{ color: selectedCount === 0 || (hasAmount && !isValid) ? 'error.main' : 'text.secondary', overflowWrap: 'anywhere' }}>
-          {status}
+          sx={(theme) => {
+            const palette = theme.vars?.palette ?? theme.palette;
+            const invalid = selectedCount === 0 || (hasAmount && !isValid);
+            const color = invalid ? palette.error.main : palette.success.main;
+            return {
+              display: 'flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.75,
+              borderRadius: 'var(--app-radius-control)',
+              bgcolor: `color-mix(in srgb, ${color} 10%, ${palette.background.paper})`,
+              color, fontSize: 13, fontWeight: 600, lineHeight: 1.5, overflowWrap: 'anywhere',
+              '@media (forced-colors: active)': { bgcolor: 'Canvas', color: 'CanvasText' },
+            };
+          }}>
+          <PeopleOutlineRoundedIcon sx={{ fontSize: 18, flexShrink: 0 }} />
+          <Box component="span">{status}</Box>
         </Typography>
-        {canFillRemaining && (
-          <AppButton intent="text" size="small" disabled={disabled}
-            onClick={() => handleAutoFillRemaining(selectedMembers[selectedMembers.length - 1].member.userId)}
-            sx={{ alignSelf: 'flex-end', minHeight: 44 }}>
-            {t('form.fillRemainingFor', { name: remainingMemberName })}
-          </AppButton>
-        )}
       </Stack>
     </Stack>
   );

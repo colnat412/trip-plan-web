@@ -7,6 +7,7 @@ import type { SxProps } from '@mui/system';
 import type { ReactNode } from 'react';
 import { glassSurface } from '@/base/theme/surfaces';
 import { interactionTransition } from '@/base/theme/interactions';
+import { useFinanceStyle } from '@/base/providers/FinanceStyleProvider';
 
 export type AppCardVariant =
   | 'elevated'
@@ -139,12 +140,15 @@ const AppCard = ({
   sx,
   ...cardProps
 }: AppCardProps) => {
+  const finance = useFinanceStyle();
   const resolvedIconSize =
     typeof iconSize === 'number' ? `${iconSize}px` : iconSize;
 
   return (
     <Card
       {...cardProps}
+      // Finance owns its solid card surface; do not opt it into Liquid CSS.
+      data-liquid-card={finance ? undefined : variant}
       sx={[
         getCardStyles(variant, interactive, Boolean(icon), layout),
         ...(Array.isArray(sx) ? sx : sx ? [sx] : []),

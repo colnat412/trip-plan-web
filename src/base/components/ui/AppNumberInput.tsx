@@ -224,7 +224,7 @@ const AppNumberInput = ({
           const palette = theme.vars?.palette ?? theme.palette;
           return {
             '& .MuiInput-root': {
-              minHeight: 72, backgroundColor: palette.background.paper,
+              minHeight: size === 'small' ? 44 : 72, backgroundColor: palette.background.paper,
               border: `1px solid ${palette.divider}`,
               borderRadius: 'var(--app-radius-control)', px: 1.5,
               '&::before, &::after': { display: 'none' },
@@ -232,8 +232,10 @@ const AppNumberInput = ({
               '&.Mui-error': { borderColor: palette.error.main },
             },
             '& .MuiInputBase-input': {
-              fontSize: displayValue.length > 14 ? { xs: '26px', sm: '32px' } : { xs: '34px', sm: '42px' },
-              fontWeight: 700, lineHeight: 1.25, py: 1.5, minWidth: 0,
+              fontSize: size === 'small'
+                ? displayValue.length > 14 ? { xs: '20px', sm: '22px' } : { xs: '24px', sm: '28px' }
+                : displayValue.length > 14 ? { xs: '26px', sm: '32px' } : { xs: '34px', sm: '42px' },
+              fontWeight: 700, lineHeight: 1.25, py: size === 'small' ? 0.75 : 1.5, minWidth: 0,
               letterSpacing: '-0.5px',
             },
           };

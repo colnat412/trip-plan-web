@@ -1,3 +1,4 @@
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
 import ConstructionRoundedIcon from '@mui/icons-material/ConstructionRounded';
 import { Box, Stack, Typography } from '@mui/material';
 import { getTranslations } from 'next-intl/server';
@@ -52,7 +53,7 @@ const TripFeaturePlaceholder = async ({
         </Box>
         <Typography
           component="h1"
-          sx={{ color: 'text.primary', fontSize: '24px', fontWeight: 800 }}
+          sx={{ color: 'text.primary', fontSize: PAGE_TITLE_SIZE, fontWeight: 800 }}
         >
           {t(`${feature}.title`)}
         </Typography>

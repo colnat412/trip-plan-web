@@ -21,10 +21,11 @@ export interface PlanMapPanelProps {
   destination?: string;
   loadingActivities?: boolean;
   bottomInset?: number;
+  onSelectActivity?: (id: string) => void;
 }
 
 const PlanMapPanel = ({
-  activities, destination = '', loadingActivities = false, bottomInset = 0,
+  activities, destination = '', loadingActivities = false, bottomInset = 0, onSelectActivity,
 }: PlanMapPanelProps) => {
   const t = useTranslations('plan.map');
   const locationText = useTranslations('locationMap');
@@ -39,14 +40,14 @@ const PlanMapPanel = ({
   const destinationUnavailable = showDestination && !!destination.trim() && !fallback.loading && !fallback.location;
 
   return (
-      <Box component="section" aria-busy={busy} sx={{
+      <Box component="section" data-liquid-region="map" aria-busy={busy} sx={{
         position: 'relative', width: '100%',
         height: '100%', minWidth: 0,
         bgcolor: 'action.hover', overflow: 'hidden',
       }}>
         {/* Một bản đồ duy nhất luôn mounted: đổi ngày chỉ đổi điểm dừng và tự zoom vừa các điểm. */}
         <AppInteractiveMap coordinates={stops[0]?.coordinates ?? fallback.location?.coordinates ?? DEFAULT_CENTER} title={t('title')}
-          stops={stops} selectedId={selectedId} onSelectStop={setSelectedId} bottomInset={bottomInset} />
+          stops={stops} selectedId={selectedId} onSelectStop={id => { setSelectedId(id); onSelectActivity?.(id); }} bottomInset={bottomInset} />
         {busy ? (
           <Box sx={{
             position: 'absolute', inset: 0, bottom: bottomInset, display: 'flex', alignItems: 'center',

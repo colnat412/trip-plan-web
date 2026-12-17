@@ -54,7 +54,7 @@ const AppTimelineRow = ({
   return <Box sx={{ display: 'flex', width: '100%', alignItems: 'stretch', minWidth: 0, gap: { xs: 'var(--app-timeline-gap, 6px)', sm: 'var(--app-timeline-gap, 8px)' } }}>
     {(icon || railDetails) && <AppTimelineRail marker={icon} details={railDetails} width={railWidth} hasNext={hasNext} />}
     <Box sx={{ flex: 1, minWidth: 0, pb: hasNext ? spacingAfter : 0 }}>
-      <Box data-app-surface="card" sx={theme => ({
+      <Box data-app-surface="card" data-liquid-static="activity-card" sx={theme => ({
         ...glassSurface(theme), display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 0.5,
         p: 1.5, py: compactControls ? 3 : 1.5, minWidth: 0, overflow: 'hidden', border: 1, position: 'relative',
         // Fit the 18px note and 4px gap into the existing 48px vertical padding.

@@ -45,7 +45,7 @@ export default function SettingsView({ account }: SettingsViewProps) {
       {account && <Box sx={{ width: '100%', minWidth: 0 }}>{account}</Box>}
       <Box sx={{ width: '100%', minWidth: 0 }}>
         <AppPreferenceGroup title={t('applicationGroup')}>
-          <AppPreferences menuLayout compact />
+          <AppPreferences menuLayout compact languagePresentation="dropdown" />
           <ButtonBase onClick={() => setAboutOpen(true)} aria-haspopup="dialog"
             sx={{ width: '100%', textAlign: 'left', borderRadius: 'var(--app-radius-small)',
               '&:hover': { bgcolor: 'action.hover' },

@@ -100,6 +100,20 @@ export function formatDateRange(
   return startStr || endStr || '';
 }
 
+/** Compact calendar range; retain both years when the trip crosses New Year. */
+export const formatCompactDateRange = (
+  startDate: string | number | Date | null | undefined,
+  endDate: string | number | Date | null | undefined,
+): string => {
+  const start = parseDate(startDate);
+  const end = parseDate(endDate);
+  if (!start || !end) return formatDate(start) || formatDate(end);
+  if (formatDate(start) === formatDate(end)) return formatDate(start);
+  const sameYear = start.getFullYear() === end.getFullYear();
+  const sameMonth = sameYear && start.getMonth() === end.getMonth();
+  return `${formatDate(start, sameMonth ? 'DD' : sameYear ? 'DD/MM' : 'DD/MM/YYYY')} – ${formatDate(end)}`;
+};
+
 export const formatTimeRange = (
   startTime?: string | null,
   endTime?: string | null,

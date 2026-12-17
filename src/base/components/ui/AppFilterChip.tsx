@@ -40,6 +40,8 @@ export const AppFilterChip = ({
   return (
     <Chip
       {...chipProps}
+      data-app-filter
+      data-liquid-skip
       size={size}
       onClick={onClick}
       aria-pressed={onClick ? selected : undefined}
@@ -106,6 +108,7 @@ export interface AppFilterChipGroupProps<T = string> {
   scrollable?: boolean;
   compact?: boolean;
   sx?: SxProps<Theme>;
+  chipSx?: SxProps<Theme>;
 }
 
 export const AppFilterChipGroup = <T extends string | number>({
@@ -119,6 +122,7 @@ export const AppFilterChipGroup = <T extends string | number>({
   scrollable = true,
   compact = true,
   sx,
+  chipSx,
 }: AppFilterChipGroupProps<T>) => {
   const isAllSelected = value === allValue;
 
@@ -157,6 +161,7 @@ export const AppFilterChipGroup = <T extends string | number>({
       {showAll && (
         <AppFilterChip
           compact={compact}
+          sx={chipSx}
           label={allLabel}
           selected={isAllSelected}
           onClick={() => onChange(allValue)}
@@ -172,6 +177,7 @@ export const AppFilterChipGroup = <T extends string | number>({
           <AppFilterChip
             key={String(opt.value)}
             compact={compact}
+            sx={chipSx}
             label={opt.label}
             title={opt.title}
             aria-label={opt.title ?? opt.label}

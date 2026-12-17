@@ -26,7 +26,6 @@ const TripGridPagination = ({
         color="primary"
         shape="rounded"
         size="small"
-        sx={{ alignSelf: 'center' }}
       />
   );
 };

@@ -1,12 +1,13 @@
 'use client';
 
-import { FORM_SPACING } from '@/base/theme/layout';
+import { financeFormSx } from '@/base/theme/finance-form';
+import { compactDropdownMenuProps } from '@/base/theme/dropdown-select';
 import { hasPendingPayment } from '../utils/pending-payments';
 
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
-import React, { useState } from 'react';
-import { Alert, Box, Stack } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { Alert, Avatar, Box, Stack } from '@mui/material';
 import AccountBalanceRoundedIcon from '@mui/icons-material/AccountBalanceRounded';
 import AttachMoneyRoundedIcon from '@mui/icons-material/AttachMoneyRounded';
 import MoreHorizRoundedIcon from '@mui/icons-material/MoreHorizRounded';
@@ -14,7 +15,6 @@ import { useTranslations } from 'next-intl';
 
 import {
   AppDatePicker,
-  AppButton,
   AppNumberInput,
   AppSelect,
   AppTextField,
@@ -24,14 +24,15 @@ import { useUserContext } from '@/features/user/context/UserContext';
 import { getZonedDateTime } from '@/base/utils';
 
 export interface RecordSettlementFormProps {
-  members: { userId: string; name: string }[];
+  members: { userId: string; name: string; avatarUrl?: string | null }[];
   settlements?: Settlement[];
   initialData?: Partial<CreateSettlementRequest>;
   currency: string;
   fixedPayerId?: string;
   isLoading: boolean;
   onSubmit: (data: CreateSettlementRequest) => void;
-  onCancel: () => void;
+  formId: string;
+  onValidityChange?: (valid: boolean) => void;
 }
 
 const RecordSettlementForm = ({
@@ -42,7 +43,8 @@ const RecordSettlementForm = ({
   fixedPayerId,
   isLoading,
   onSubmit,
-  onCancel,
+  formId,
+  onValidityChange,
 }: RecordSettlementFormProps) => {
   const t = useTranslations('settlement');
   const { user } = useUserContext();
@@ -69,9 +71,13 @@ const RecordSettlementForm = ({
 
   useDialogDraft(() => ({ payerId, payeeId, amount, settledAt, paymentMethod, note }));
 
+  const isFormValid = !pendingPayment && Boolean(payerId && payeeId && payerId !== payeeId && amount && amount > 0 && settledAt.trim());
+  useEffect(() => { onValidityChange?.(isFormValid); }, [isFormValid, onValidityChange]);
+
   const memberOptions = members.map((m) => ({
     value: m.userId,
-    label: user?.id != null && String(user.id) === String(m.userId) ? t('you') : m.name,
+    label: user?.id != null && String(user.id) === String(m.userId) ? `${m.name} (${t('you')})` : m.name,
+    icon: <Avatar src={m.avatarUrl || undefined} alt="" sx={{ width: 28, height: 28, fontSize: 12 }}>{m.name.slice(0, 1)}</Avatar>,
   }));
 
   const methodOptions = [
@@ -135,8 +141,8 @@ const RecordSettlementForm = ({
   };
 
   return (
-    <Box component="form" onSubmit={handleSubmit} noValidate>
-      <Stack spacing={FORM_SPACING}>
+    <Box id={formId} component="form" onSubmit={handleSubmit} noValidate sx={financeFormSx}>
+      <Stack component="fieldset" disabled={isLoading} spacing={1} sx={{ minWidth: 0, border: 0, p: 0, m: 0 }}>
         {error && (
           <Box
             sx={{
@@ -155,7 +161,9 @@ const RecordSettlementForm = ({
         {pendingPayment && <Alert severity="info" role="status">{t('pendingPaymentNotice')}</Alert>}
 
         <AppNumberInput
+          disabled={isLoading}
           emphasis="primary"
+          size="small"
           label={tDialog('amountLabel')}
           value={amount}
           onValueChange={(num) => setAmount(num)}
@@ -168,13 +176,20 @@ const RecordSettlementForm = ({
         <Box
           sx={{
             display: 'flex',
-            flexDirection: { xs: 'column', sm: 'row' },
-            gap: 2,
+            flexDirection: 'row',
+            gap: 1,
           }}
         >
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <AppSelect
+              size="small"
+              autoWidth
+              mobilePresentation="dropdown"
+              showSelectedCheck
+              MenuProps={compactDropdownMenuProps}
+              required
               label={tDialog('payerLabel')}
+              renderValue={(value) => memberOptions.find((item) => String(item.value) === String(value))?.label || ''}
               value={payerId}
               onChange={(e) => setPayerId(String(e.target.value))}
               options={
@@ -182,14 +197,22 @@ const RecordSettlementForm = ({
                   ? memberOptions.filter((item) => item.value === fixedPayerId)
                   : memberOptions
               }
-              disabled={Boolean(fixedPayerId)}
+              disabled={isLoading || Boolean(fixedPayerId)}
               fullWidth
             />
           </Box>
 
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <AppSelect
+              size="small"
+              autoWidth
+              mobilePresentation="dropdown"
+              showSelectedCheck
+              MenuProps={compactDropdownMenuProps}
+              required
               label={tDialog('payeeLabel')}
+              disabled={isLoading}
+              renderValue={(value) => memberOptions.find((item) => String(item.value) === String(value))?.label || ''}
               value={payeeId}
               onChange={(e) => setPayeeId(String(e.target.value))}
               options={memberOptions}
@@ -198,18 +221,18 @@ const RecordSettlementForm = ({
           </Box>
         </Box>
 
-
-
         <Box
           sx={{
             display: 'flex',
-            flexDirection: { xs: 'column', sm: 'row' },
-            gap: 2,
+            flexDirection: 'row',
+            gap: 1,
           }}
         >
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <AppDatePicker
               includeTime
+              required
+              disabled={isLoading}
               label={tDialog('dateLabel')}
               value={settledAt}
               onChange={(value) => setSettledAt(value)}
@@ -218,7 +241,14 @@ const RecordSettlementForm = ({
 
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <AppSelect
+              size="small"
+              autoWidth
+              mobilePresentation="dropdown"
+              showSelectedCheck
+              MenuProps={compactDropdownMenuProps}
+              required
               label={tDialog('methodLabel')}
+              disabled={isLoading}
               value={paymentMethod}
               onChange={(e) =>
                 setPaymentMethod(e.target.value as PaymentMethod)
@@ -230,6 +260,7 @@ const RecordSettlementForm = ({
         </Box>
 
         <AppTextField
+          disabled={isLoading}
           label={tDialog('noteLabel')}
           value={note}
           onChange={(e) => setNote(e.target.value)}
@@ -239,21 +270,6 @@ const RecordSettlementForm = ({
           fullWidth
         />
 
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            gap: 1.5,
-            pt: 1,
-          }}
-        >
-          <AppButton data-dialog-action="cancel" intent="secondary" onClick={onCancel} disabled={isLoading}>
-            {tDialog('cancelBtn')}
-          </AppButton>
-          <AppButton data-dialog-action="primary" type="submit" intent="primary" loading={isLoading} disabled={pendingPayment}>
-            {tDialog('submitBtn')}
-          </AppButton>
-        </Box>
       </Stack>
     </Box>
   );

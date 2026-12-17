@@ -67,18 +67,24 @@ export const brandSurface = (theme: Theme, lightShare = 28): CSSObject => {
 };
 
 /** Shared selected treatment for navigation, choices and filters in both color schemes. */
-export const selectedSurface = (theme: Theme): CSSObject => {
+export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab'): CSSObject => {
+  if (variant === 'dropdown') return dropdownSelectedSurface(theme);
   const palette = theme.vars?.palette ?? theme.palette;
+  const fill = {
+    backgroundColor: palette.primary.main,
+    color: palette.primary.contrastText,
+    borderColor: 'transparent',
+  };
   return {
-    ...brandSurface(theme),
+    ...fill,
     '--app-selected-icon-color': palette.primary.contrastText,
-    backgroundImage: 'none',
+    backgroundImage: 'var(--app-selected-gradient)',
     boxShadow: 'none',
     '& .MuiSvgIcon-root, & .MuiListItemIcon-root': { color: 'inherit' },
-    '&:hover': brandSurface(theme, 20),
-    '&:active': brandSurface(theme, 12),
+    '&:hover': fill,
+    '&:active': fill,
     '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)': {
-      ...brandSurface(theme),
+      ...fill,
       backdropFilter: 'none',
       WebkitBackdropFilter: 'none',
       boxShadow: 'none',
@@ -86,6 +92,7 @@ export const selectedSurface = (theme: Theme): CSSObject => {
     '@media (forced-colors: active)': {
       '--app-selected-icon-color': 'HighlightText',
       backgroundColor: 'Highlight',
+      backgroundImage: 'none',
       color: 'HighlightText',
       borderColor: 'Highlight',
       '&:hover, &:active': { backgroundColor: 'Highlight', color: 'HighlightText' },
@@ -93,8 +100,37 @@ export const selectedSurface = (theme: Theme): CSSObject => {
     '&.Mui-disabled': {
       '--app-selected-icon-color': palette.action.disabled,
       backgroundColor: palette.action.disabledBackground,
+      backgroundImage: 'none',
       color: palette.action.disabled,
       borderColor: 'transparent',
+    },
+  };
+};
+
+/** Quiet option selection shared by Select and Autocomplete, separate from tabs. */
+export const dropdownSelectedSurface = (theme: Theme): CSSObject => {
+  const palette = theme.vars?.palette ?? theme.palette;
+  const fill = {
+    backgroundColor: `color-mix(in srgb, ${palette.primary.main} 10%, ${palette.background.paper})`,
+    color: palette.text.primary,
+    backgroundImage: 'none',
+    boxShadow: 'none',
+  };
+  return {
+    ...fill,
+    fontWeight: 600,
+    '--app-selected-icon-color': palette.primary.main,
+    '& .MuiSvgIcon-root:not([data-selection-icon]), & .MuiListItemIcon-root': { color: palette.primary.main },
+    '&:hover, &:active': fill,
+    '@media (forced-colors: active)': {
+      backgroundColor: 'Highlight', color: 'HighlightText', backgroundImage: 'none',
+      '--app-selected-icon-color': 'HighlightText',
+      '& .MuiSvgIcon-root:not([data-selection-icon]), & .MuiListItemIcon-root': { color: 'HighlightText' },
+      '&:hover, &:active': { backgroundColor: 'Highlight', color: 'HighlightText' },
+    },
+    '&.Mui-disabled, &[aria-disabled="true"]': {
+      color: palette.text.disabled,
+      '& .MuiSvgIcon-root:not([data-selection-icon]), & .MuiListItemIcon-root': { color: palette.text.disabled },
     },
   };
 };

@@ -17,6 +17,7 @@ interface AppNavigationLinkProps {
   onNavigate?: () => void;
   href?: string;
   label?: string;
+  nested?: boolean;
 }
 
 const AppNavigationLink = ({
@@ -26,6 +27,7 @@ const AppNavigationLink = ({
   onNavigate,
   href = item.href,
   label,
+  nested = false,
 }: AppNavigationLinkProps) => {
   const t = useTranslations('navigation');
   const { navigate } = useAppNavigation();
@@ -45,17 +47,20 @@ const AppNavigationLink = ({
         gap: 1,
         minHeight: 44,
         px: 1.5,
-        borderRadius: expanded ? 'var(--app-radius-control)' : 'var(--app-radius-pill)',
+        ...(nested && { pl: 3.5 }),
+        borderRadius: nested ? 'var(--app-radius-small)' : expanded ? 'var(--app-radius-control)' : 'var(--app-radius-pill)',
         width: expanded ? '100%' : 'auto',
         color: 'text.secondary',
         bgcolor: 'transparent',
-        '@media (hover: hover) and (pointer: fine)': {
-          '&:hover': {
-            bgcolor: 'action.hover',
-            color: 'text.primary',
+        ...(!active && {
+          '@media (hover: hover) and (pointer: fine)': {
+            '&:hover': {
+              bgcolor: 'action.hover',
+              color: 'text.primary',
+            },
           },
-        },
-        '&:active': { bgcolor: 'action.selected' },
+          '&:active': { bgcolor: 'action.selected' },
+        }),
         ...(active && selectedSurface(theme)),
         '&.Mui-focusVisible': {
           outline: '2px solid',

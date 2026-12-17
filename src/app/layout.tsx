@@ -19,6 +19,7 @@ import AppStartupHost from '@/base/components/layout/AppStartupHost';
 import AppNavigationProvider from '@/base/providers/AppNavigationProvider';
 
 import './globals.css';
+import '@zakisheriff/liquid-glass/styles.css';
 
 const manrope = Manrope({
   subsets: ['latin', 'latin-ext', 'vietnamese'],

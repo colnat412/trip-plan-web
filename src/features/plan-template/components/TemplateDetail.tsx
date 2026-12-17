@@ -1,4 +1,5 @@
 "use client";
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Stack, Typography } from "@mui/material";
@@ -118,7 +119,7 @@ export default function TemplateDetail({
                 <Typography
                   component="h1"
                   sx={{
-                    fontSize: { xs: 24, sm: 30 },
+                    fontSize: PAGE_TITLE_SIZE,
                     fontWeight: 800,
                     lineHeight: 1.3,
                   }}

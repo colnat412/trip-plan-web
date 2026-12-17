@@ -11,6 +11,7 @@ import ExploreItineraryCard from "./ExploreItineraryCard";
 import { TemplateSaveProvider } from "@/features/plan-template/components/TemplateSaveControls";
 import { compactTouchTarget } from "@/base/theme/interactions";
 import { CATEGORY_CONFIG, type ActivityCategory } from "@/base/constants/category.constants";
+import { compactFilterChipSx, compactSearchFieldSx } from "@/base/theme/control-density";
 
 const PLACE_CATEGORY_MAPPING = {
   SIGHT: 'VISIT',
@@ -38,12 +39,12 @@ const PublishedTripPicker = ({ model, onChoose, onLocate, locating }: PublishedT
               slotProps={{
                 htmlInput: { maxLength: 200, 'aria-label': t('searchPublished') },
                 input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon sx={{ color: "text.secondary", fontSize: 18 }} /></InputAdornment> },
-              }} sx={{ flex: 1, minWidth: 0 }} />
+              }} sx={{ ...compactSearchFieldSx, flex: 1, minWidth: 0 }} />
               <Tooltip title={t(locating ? "locating" : "currentLocation")}>
                 <span style={{ display: "flex" }}><IconButton aria-label={t(locating ? "locating" : "currentLocation")} disabled={locating} onClick={onLocate}
                   aria-busy={locating}
-                  sx={{ ...compactTouchTarget, width: 38, height: 38, minWidth: 38, minHeight: 38, p: 0.5, bgcolor: "background.paper", border: 1, borderColor: "divider", borderRadius: "var(--app-radius-control)",
-                    "&::before": { ...compactTouchTarget["&::before"], top: -3, bottom: -3, insetInline: -3 },
+                  sx={{ ...compactTouchTarget, width: 36, height: 36, minWidth: 36, minHeight: 36, p: 0.5, bgcolor: "background.paper", border: 1, borderColor: "divider", borderRadius: "var(--app-radius-control)",
+                    "&::before": { ...compactTouchTarget["&::before"], top: -4, bottom: -4, insetInline: -4 },
                     "&:hover, &.Mui-disabled": { bgcolor: "background.paper" } }}>{locating ? <AppLoadingIndicator /> : <MyLocationRoundedIcon sx={{ fontSize: 18 }} />}</IconButton></span>
               </Tooltip>
             </Stack>
@@ -52,10 +53,11 @@ const PublishedTripPicker = ({ model, onChoose, onLocate, locating }: PublishedT
             spacing={1}
             useFlexGap
             role="group" aria-label={t("filters")}
-            sx={{ overflowX: "auto", minWidth: 0, py: 0.5, overscrollBehaviorX: "contain" }}
+            sx={{ overflowX: "auto", minWidth: 0, py: 0.75, overscrollBehaviorX: "contain" }}
           >
             <AppFilterChip
-              compact={false}
+              compact
+              sx={{ ...compactFilterChipSx, '& .MuiChip-icon': { fontSize: 16 } }}
               label={t("all")}
               icon={<AppsRoundedIcon />}
               selected={!model.category}
@@ -65,11 +67,11 @@ const PublishedTripPicker = ({ model, onChoose, onLocate, locating }: PublishedT
               const activityCategory = PLACE_CATEGORY_MAPPING[category];
               return (
                 <AppFilterChip
-                  compact={false}
+                  compact
                   key={category}
                   label={tCategory(activityCategory)}
                   icon={CATEGORY_CONFIG[activityCategory].icon}
-                  sx={{ fontWeight: model.category === category ? 700 : 600, '& .MuiChip-icon': { fontSize: 16 } }}
+                  sx={{ ...compactFilterChipSx, fontWeight: model.category === category ? 700 : 600, '& .MuiChip-icon': { fontSize: 16 } }}
                   selected={model.category === category}
                   onClick={() => model.changeCategory(category)}
                 />

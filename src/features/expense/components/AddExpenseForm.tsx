@@ -1,17 +1,16 @@
 'use client';
 
-import { FORM_SPACING } from '@/base/theme/layout';
-import { useUserContext } from '@/features/user/context/UserContext';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, Stack } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Box, Stack } from '@mui/material';
+import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
+import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import { useTranslations } from 'next-intl';
 import {
   AppDatePicker,
   AppNumberInput,
   AppTextField,
-  AppSelect,
   AppSegmentedControl,
 } from '@/base/components/ui';
 import { normalizeTripCategory } from '@/base/constants';
@@ -26,6 +25,7 @@ import type {
 } from '../types';
 import ReceiptImageField from './ReceiptImageField';
 import ExpenseCategoryPicker from './ExpenseCategoryPicker';
+import ExpensePayerSelect from './ExpensePayerSelect';
 import { expenseFormSx } from './expense-form.styles';
 import SplitAllocationSection from './SplitAllocationSection';
 
@@ -49,7 +49,6 @@ const AddExpenseForm = ({
   initialData,
 }: AddExpenseFormProps) => {
   const tForm = useTranslations('expense.form');
-  const { user } = useUserContext();
   const tSplits = useTranslations('expense.splits.options');
 
   const [title, setTitle] = useState(initialData?.title || '');
@@ -164,14 +163,15 @@ const AddExpenseForm = ({
       sx={expenseFormSx}
     >
 
-
-      <Stack component="fieldset" disabled={isLoading} spacing={FORM_SPACING}
+      <Stack component="fieldset" disabled={isLoading} spacing={1} useFlexGap
         sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}>
-        <Stack component="section" aria-label={tForm('detailsSection')} spacing={FORM_SPACING}>
+        <Stack component="section" aria-label={tForm('detailsSection')} spacing={1}>
           <Box data-expense-amount sx={{ minWidth: 0 }}>
             <AppNumberInput
               emphasis="primary"
+              size="small"
               disabled={isLoading}
+              required
               label={tForm('amountLabel')}
               placeholder="0"
               currencySuffix={tripCurrency}
@@ -188,6 +188,7 @@ const AddExpenseForm = ({
 
           <AppTextField
             disabled={isLoading}
+            required
             label={tForm('titleLabel')}
             placeholder={tForm('titlePlaceholder')}
             value={title}
@@ -200,59 +201,48 @@ const AddExpenseForm = ({
             helperText={errors.title}
           />
 
-          <Stack spacing={FORM_SPACING}>
+          <Stack spacing={1}>
             <ExpenseCategoryPicker value={category} onChange={setCategory} disabled={isLoading} />
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <AppDatePicker
-                includeTime
-                disabled={isLoading}
-                label={tForm('dateLabel')}
-                value={expenseTime}
-                onChange={(value) => {
-                  setExpenseTime(value);
-                  if (errors.expenseTime) {
-                    setErrors((prev) => ({ ...prev, expenseTime: undefined }));
-                  }
-                }}
-                error={Boolean(errors.expenseTime)}
-                helperText={errors.expenseTime}
-              />
-            </Box>
+            <Stack direction="row" spacing={1} sx={{ minWidth: 0, '& > *': { flex: '1 1 0', minWidth: 0 } }}>
+              <Box sx={{ flex: 1, minWidth: 0 }}>
+                <AppDatePicker
+                  includeTime
+                  disabled={isLoading}
+                  required
+                  label={tForm('dateLabel')}
+                  value={expenseTime}
+                  onChange={(value) => {
+                    setExpenseTime(value);
+                    if (errors.expenseTime) {
+                      setErrors((prev) => ({ ...prev, expenseTime: undefined }));
+                    }
+                  }}
+                  error={Boolean(errors.expenseTime)}
+                  helperText={errors.expenseTime}
+                />
+              </Box>
+              {members && members.length > 0 && (
+                <ExpensePayerSelect
+                  members={members}
+                  disabled={isLoading}
+                  value={selectedPayerId}
+                  onChange={(e) => {
+                    setPayerId(e.target.value as string | number);
+                    if (errors.payerId) {
+                      setErrors((prev) => ({ ...prev, payerId: undefined }));
+                    }
+                  }}
+                  error={Boolean(errors.payerId)}
+                  helperText={errors.payerId}
+                />
+              )}
+            </Stack>
 
           </Stack>
         </Stack>
 
-        <Stack component="section" aria-label={tForm('sharingSection')} spacing={2}
+        <Stack component="section" aria-label={tForm('sharingSection')} spacing={1}
           sx={{ minWidth: 0 }}>
-
-          {members && members.length > 1 && (
-            <AppSelect
-              disabled={isLoading}
-              label={tForm('payerLabel')}
-              renderValue={(value) => {
-                const member = members.find((item) => String(item.userId) === String(value));
-                const email = member?.email || user?.email;
-                return user?.id != null && String(user.id) === String(value)
-                  ? email ? `${tForm('iPay')} (${email})` : tForm('iPay')
-                  : member?.name || member?.email || String(value);
-              }}
-              value={selectedPayerId}
-              options={members.map((m) => ({
-                value: m.userId,
-                label: user?.id != null && String(user.id) === String(m.userId)
-                  ? (m.email || user.email) ? `${tForm('iPay')} (${m.email || user.email})` : tForm('iPay')
-                  : m.name && m.email ? `${m.name} (${m.email})` : m.name || m.email || String(m.userId),
-              }))}
-              onChange={(e) => {
-                setPayerId(e.target.value as string | number);
-                if (errors.payerId) {
-                  setErrors((prev) => ({ ...prev, payerId: undefined }));
-                }
-              }}
-              error={Boolean(errors.payerId)}
-              helperText={errors.payerId}
-            />
-          )}
 
           <AppSegmentedControl<EditableSplitType>
             label={tForm('splitTypeLabel')}
@@ -278,20 +268,26 @@ const AddExpenseForm = ({
           )}
         </Stack>
 
-        <Stack component="section" aria-label={tForm('extrasSection')} spacing={FORM_SPACING}
-          sx={{ minWidth: 0 }}>
-          <AppTextField
-            disabled={isLoading}
-            label={tForm('noteLabel')}
-            placeholder={tForm('notePlaceholder')}
-            multiline
-            rows={2}
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-          />
+        <Accordion disableGutters elevation={0} sx={{ minWidth: 0, border: 1, borderColor: 'divider', borderRadius: 'var(--app-radius-control)', '&::before': { display: 'none' } }}>
+          <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />} sx={{ minHeight: 40, px: 1.25, '& .MuiAccordionSummary-content': { my: 1, gap: 1, alignItems: 'center', fontSize: 13, fontWeight: 600 } }}>
+            <ReceiptLongRoundedIcon fontSize="small" />{tForm('extrasSection')}
+          </AccordionSummary>
+          <AccordionDetails sx={{ p: 1.25 }}>
+            <Stack spacing={1}>
+              <AppTextField
+                disabled={isLoading}
+                label={tForm('noteLabel')}
+                placeholder={tForm('notePlaceholder')}
+                multiline
+                rows={2}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
 
-          <ReceiptImageField file={receiptFile} disabled={isLoading} onChange={setReceiptFile} />
-        </Stack>
+              <ReceiptImageField file={receiptFile} disabled={isLoading} onChange={setReceiptFile} />
+            </Stack>
+          </AccordionDetails>
+        </Accordion>
       </Stack>
     </Box>
   );

@@ -58,9 +58,9 @@ const ChecklistDialog = ({
       title={t('checklist.title')}
       icon={<ChecklistRoundedIcon />}
       maxWidth="sm"
-      showSheetHandle
+      surface="liquid"
     >
-      <Stack spacing={1.5}>
+      <Stack spacing={1.5} data-liquid-list="checklist">
         {total > 0 && (
           <Stack spacing={1}>
             <Box

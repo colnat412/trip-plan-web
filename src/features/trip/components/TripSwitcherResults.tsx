@@ -7,13 +7,14 @@ import { AppLoadingIndicator, AppEmptyState, AppButton, AppInfiniteScrollTrigger
 
 import { Avatar, Box, Stack, Typography } from '@mui/material';
 import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import AppSelectedIndicator from '@/base/components/ui/AppSelectedIndicator';
 import { useTranslations } from 'next-intl';
 
 import { formatDateRange } from '@/base/utils';
 import useTripSwitcherSearch from '../hooks/useTripSwitcherSearch';
 import type { Trip } from '../types';
 import { getTripCoverUrl } from '../utils/trip-cover';
+import { dropdownSelectedSurface } from '@/base/theme/surfaces';
 
 interface TripSwitcherResultsProps {
   search: string;
@@ -58,7 +59,7 @@ const TripSwitcherResults = ({
       </Box>
     );
   return (
-    <Box aria-busy={isFetching || isFetchingNextPage}>
+    <Box data-liquid-list aria-busy={isFetching || isFetchingNextPage}>
       <Stack spacing={0.5}>
         {trips.map((trip) => {
           const selected = String(trip.id) === String(selectedTripId);
@@ -66,14 +67,15 @@ const TripSwitcherResults = ({
             <AppButton
               key={trip.id}
               intent="text"
-              selected={selected}
+              data-liquid-skip
+              aria-pressed={selected}
               size="small"
               onClick={() => {
                 onSelect(trip);
               }}
               aria-label={t('selectTrip', { name: trip.name })}
               aria-current={selected ? 'true' : undefined}
-              sx={{
+              sx={theme => ({
                 width: '100%',
                 minWidth: 0,
                 minHeight: 64,
@@ -82,13 +84,13 @@ const TripSwitcherResults = ({
                 py: 0.5,
                 border: 1,
                 borderColor: 'transparent',
-                ...(selected ? {} : { bgcolor: 'transparent', color: 'text.primary' }),
+                ...(selected ? dropdownSelectedSurface(theme) : { bgcolor: 'transparent', color: 'text.primary' }),
                 '&.Mui-focusVisible': {
                   outline: '2px solid',
                   outlineColor: 'primary.main',
                   outlineOffset: -2,
                 },
-              }}
+              })}
             >
               <Stack
                 direction="row"
@@ -120,13 +122,13 @@ const TripSwitcherResults = ({
                   <Typography
                     noWrap
                     title={trip.destination}
-                    sx={{ fontSize: '11px', color: selected ? 'inherit' : 'text.secondary' }}
+                    sx={{ fontSize: '11px', color: 'text.secondary' }}
                   >
                     {trip.destination}
                   </Typography>
                   <Typography
                     noWrap
-                    sx={{ fontSize: '11px', color: selected ? 'inherit' : 'text.secondary' }}
+                    sx={{ fontSize: '11px', color: 'text.secondary' }}
                   >
                     {formatDateRange(
                       trip.startDate,
@@ -136,9 +138,7 @@ const TripSwitcherResults = ({
                   </Typography>
                 </Box>
                 {selected && (
-                  <CheckRoundedIcon
-                    sx={{ color: 'inherit', flexShrink: 0 }}
-                  />
+                  <AppSelectedIndicator />
                 )}
               </Stack>
             </AppButton>

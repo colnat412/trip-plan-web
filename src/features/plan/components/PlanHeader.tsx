@@ -36,7 +36,6 @@ export interface PlanHeaderProps {
 const PlanHeader = ({
   totalDays,
   totalActivities,
-  completedActivities,
   totalEstimatedCost,
   currency,
   onOpenChecklist,
@@ -55,7 +54,7 @@ const PlanHeader = ({
   return (
     <AppPageHeader
       sx={{ alignItems: { xs: 'stretch', md: 'center' } }}
-      title={<Typography component="h1" sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: 17, sm: 19 }, fontWeight: 600 }}>{t('pageTitle')}</Typography>}
+      title={<Typography component="h1" sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: 16, sm: 18 }, fontWeight: 600 }}>{t('pageTitle')}</Typography>}
       subtitle={
         <Box
           sx={{
@@ -67,10 +66,9 @@ const PlanHeader = ({
           }}
         >
           <Typography sx={{ fontSize: '12px', color: 'text.secondary' }}>
-            {t(completedActivities > 0 ? 'itinerarySummary' : 'itinerarySummaryCompact', {
+            {t('itinerarySummaryCompact', {
               days: totalDays,
               activities: totalActivities,
-              completed: completedActivities,
             })}
           </Typography>
           {totalEstimatedCost > 0 && (
@@ -98,6 +96,7 @@ const PlanHeader = ({
       }
       titleActions={
         <Box
+          data-liquid-region="plan-actions"
           sx={{
             display: 'flex',
             alignItems: 'center',
@@ -108,15 +107,15 @@ const PlanHeader = ({
         >
           {!readOnly && onOpenAiPlanner && (
             <Tooltip title={t('aiPlannerBtn')}>
-              <IconButton color="primary" aria-label={t('aiPlannerBtn')} onClick={onOpenAiPlanner} sx={{ width: 44, height: 44 }}>
-                <AutoAwesomeRoundedIcon />
+              <IconButton color="primary" aria-label={t('aiPlannerBtn')} onClick={onOpenAiPlanner} sx={{ width: 36, height: 36 }}>
+                <AutoAwesomeRoundedIcon sx={{ fontSize: 20 }} />
               </IconButton>
             </Tooltip>
           )}
           <AppActionMenu
             ariaLabel={t('actionsLabel')}
-            triggerIcon={<MoreHorizRoundedIcon />}
-            minTouchTarget
+            triggerIcon={<MoreHorizRoundedIcon sx={{ fontSize: 20 }} />}
+            triggerSx={{ width: 36, height: 36 }}
             items={[
               {
                 id: 'templates',

@@ -37,9 +37,9 @@ const ACTION_CONFIGS = {
   },
   UPDATED: {
     label: 'Chỉnh sửa',
-    bg: 'rgba(14, 165, 233, 0.1)',
-    color: '#0284C7',
-    borderColor: 'rgba(14, 165, 233, 0.25)',
+    bg: 'color-mix(in srgb, var(--mui-palette-primary-main) 10%, transparent)',
+    color: 'var(--mui-palette-primary-main)',
+    borderColor: 'color-mix(in srgb, var(--mui-palette-primary-main) 25%, transparent)',
     icon: <AppEditIcon sx={{ fontSize: '13px' }} />,
   },
   STATUS_CHANGED: {
@@ -58,9 +58,9 @@ const ACTION_CONFIGS = {
   },
   REORDERED: {
     label: 'Sắp xếp',
-    bg: 'rgba(30, 58, 138, 0.08)',
-    color: '#1E3A8A',
-    borderColor: 'rgba(30, 58, 138, 0.2)',
+    bg: 'color-mix(in srgb, var(--mui-palette-primary-main) 8%, transparent)',
+    color: 'var(--mui-palette-primary-main)',
+    borderColor: 'color-mix(in srgb, var(--mui-palette-primary-main) 20%, transparent)',
     icon: <SwapVertRoundedIcon sx={{ fontSize: '13px' }} />,
   },
   DEFAULT: {
@@ -209,10 +209,10 @@ const ActivityLogDialog = ({
                           height: 34,
                           fontSize: '13px',
                           fontWeight: 700,
-                          bgcolor: 'rgba(30, 58, 138, 0.08)',
+                          bgcolor: 'color-mix(in srgb, var(--mui-palette-primary-main) 8%, transparent)',
                           color: 'primary.main',
                           border: '1px solid',
-                          borderColor: 'rgba(30, 58, 138, 0.18)',
+                          borderColor: 'color-mix(in srgb, var(--mui-palette-primary-main) 18%, transparent)',
                           flexShrink: 0,
                         }}
                       >

@@ -4,7 +4,7 @@ import type { MapsSource } from '@/base/types/maps';
 import { Box, Typography } from '@mui/material';
 import RouteRoundedIcon from '@mui/icons-material/RouteRounded';
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
-import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
+import DirectionsRoundedIcon from '@mui/icons-material/DirectionsRounded';
 import { useTranslations } from 'next-intl';
 import { AppTimelineRail, AppIconText } from '@/base/components/ui';
 import type { DistanceInfo, DurationInfo } from '../types';
@@ -44,6 +44,7 @@ const ActivityDistanceConnector = ({
       <AppTimelineRail />
       <Box
         component={directionsUrl ? 'a' : 'div'}
+        data-liquid-static="connector"
         href={directionsUrl}
         target={directionsUrl ? '_blank' : undefined}
         rel={directionsUrl ? 'noopener noreferrer' : undefined}
@@ -63,9 +64,13 @@ const ActivityDistanceConnector = ({
           alignItems: 'center',
           color: 'text.secondary',
           textDecoration: 'none',
+          bgcolor: 'transparent',
+          backgroundImage: 'none',
+          border: 0,
+          boxShadow: 'none',
           borderRadius: 'var(--app-radius-small)',
           ...(directionsUrl && {
-            '&:hover': { color: 'primary.main', bgcolor: 'action.hover' },
+            '&:hover': { color: 'primary.main' },
             '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
           }),
         }}
@@ -78,7 +83,7 @@ const ActivityDistanceConnector = ({
             {duration.text}
           </AppIconText>
         )}
-        {directionsUrl && <OpenInNewRoundedIcon aria-hidden="true" sx={{ fontSize: 15, flexShrink: 0 }} />}
+        {directionsUrl && <DirectionsRoundedIcon aria-hidden="true" sx={{ fontSize: 15, flexShrink: 0 }} />}
         {isEstimated && (
           <Typography
             component="span"

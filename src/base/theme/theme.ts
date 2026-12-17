@@ -2,17 +2,12 @@
 
 import { createTheme } from '@mui/material/styles';
 import { dialogPaperLayout } from './dialog-layout';
-import { glassSurface, selectedSurface } from './surfaces';
+import { dropdownSelectedSurface, glassSurface, selectedSurface } from './surfaces';
 import { interactionTransition } from './interactions';
-import { APP_THEME_COLORS } from '@/base/constants/brand';
+import { APP_PRIMARY_COLORS, APP_THEME_COLORS } from '@/base/constants/brand';
 
 const brandPalette = {
-  primary: {
-    main: '#1E3A8A',
-    light: '#0EA5E9',
-    dark: '#172554',
-    contrastText: '#FFFFFF',
-  },
+  primary: APP_PRIMARY_COLORS,
   secondary: {
     main: '#F59E0B',
     light: '#FCD34D',
@@ -54,7 +49,7 @@ const appTheme = createTheme({
         mode: 'light',
         background: { default: '#EFF6FF', paper: APP_THEME_COLORS.light },
         text: { primary: '#0F172A', secondary: '#475569' },
-        divider: 'rgba(30, 58, 138, 0.12)',
+        divider: 'rgba(16, 71, 185, 0.12)',
       },
     },
     dark: {
@@ -63,9 +58,9 @@ const appTheme = createTheme({
         mode: 'dark',
         primary: {
           ...brandPalette.primary,
-          main: '#60A5FA',
-          light: '#38BDF8',
-          dark: '#1E3A8A',
+          main: '#80B4FF',
+          light: '#B2D2FF',
+          dark: APP_PRIMARY_COLORS.main,
           contrastText: '#0F172A',
         },
         info: {
@@ -128,18 +123,24 @@ const appTheme = createTheme({
   },
   components: {
     MuiCssBaseline: {
-      styleOverrides: {
+      styleOverrides: (theme) => ({
         html: { minHeight: '100%' },
-        body: { minHeight: '100%', margin: 0, fontFamily: 'var(--font-body)' },
+        body: { minHeight: '100%', margin: 0, fontFamily: 'var(--font-body)',
+          '--app-selected-fill': (theme.vars?.palette ?? theme.palette).primary.main,
+          '--app-selected-gradient': `linear-gradient(180deg, ${(theme.vars?.palette ?? theme.palette).primary.light}, ${(theme.vars?.palette ?? theme.palette).primary.dark})`,
+          ...theme.applyStyles('dark', {
+            '--app-selected-gradient': `linear-gradient(180deg, ${(theme.vars?.palette ?? theme.palette).primary.light}, ${(theme.vars?.palette ?? theme.palette).primary.main})`,
+          }),
+        },
         '*': { boxSizing: 'border-box' },
         a: { color: 'inherit', textDecoration: 'none' },
-      },
+      }),
     },
     MuiMenuItem: {
       styleOverrides: {
         root: ({ theme }) => ({
           borderRadius: 'var(--app-radius-small)',
-          '&.Mui-selected, &.Mui-selected.Mui-focusVisible': selectedSurface(theme),
+          '&.Mui-selected, &.Mui-selected.Mui-focusVisible': dropdownSelectedSurface(theme),
         }),
       },
     },
@@ -308,8 +309,19 @@ const appTheme = createTheme({
     },
     MuiAutocomplete: {
       styleOverrides: {
+        root: ({ ownerState }) => ownerState.multiple || ownerState.size === 'small' ? {} : {
+          // Single-value form fields share the outlined text input's vertical padding.
+          '& .MuiOutlinedInput-root.MuiAutocomplete-inputRoot': {
+            paddingTop: 0,
+            paddingBottom: 0,
+            '& .MuiAutocomplete-input': {
+              paddingTop: '11px',
+              paddingBottom: '11px',
+            },
+          },
+        },
         listbox: ({ theme }) => ({
-          '& .MuiAutocomplete-option[aria-selected="true"], & .MuiAutocomplete-option[aria-selected="true"].Mui-focused, & .MuiAutocomplete-option[aria-selected="true"].Mui-focusVisible': selectedSurface(theme),
+          '& .MuiAutocomplete-option[aria-selected="true"], & .MuiAutocomplete-option[aria-selected="true"].Mui-focused, & .MuiAutocomplete-option[aria-selected="true"].Mui-focusVisible': dropdownSelectedSurface(theme),
         }),
         paper: ({ theme }) => ({
           ...glassSurface(theme, 'overlay'),

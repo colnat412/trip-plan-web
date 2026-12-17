@@ -28,3 +28,17 @@ export const getTripTiming = (
   if (untilStart === 0) return { phase: 'today' as TripPhase, count: 0 };
   return { phase: 'active' as TripPhase, count: untilEnd + 1 };
 };
+
+export type TripBudgetMode = 'budget' | 'remaining' | 'recap';
+
+/** Departure day is already part of the trip; cancelled/unknown trips keep budget context. */
+export const getTripBudgetMode = (
+  trip: Pick<Trip, 'startDate' | 'endDate' | 'status'>,
+  now: Date | null,
+): TripBudgetMode | null => {
+  if (!now) return null;
+  const { phase } = getTripTiming(trip, now);
+  if (phase === 'today' || phase === 'active') return 'remaining';
+  if (phase === 'completed') return 'recap';
+  return 'budget';
+};

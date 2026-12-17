@@ -236,7 +236,6 @@ const TripMembersDialog = ({
         title={!isLoading && !isStale && !error
           ? t('dialogTitleWithCount', { count: members.length })
           : t('dialogTitle')}
-        showSheetHandle
         maxWidth="sm"
         fullWidth
         actions={canManageMembers ? (

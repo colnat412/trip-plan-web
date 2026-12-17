@@ -280,7 +280,7 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
       }
       actions={
         hasActions || dragHandle ? (
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <Box data-activity-actions data-liquid-skip sx={{ display: 'flex', alignItems: 'center' }}>
           {dragHandle}
           {hasActions && (
           <AppActionMenu

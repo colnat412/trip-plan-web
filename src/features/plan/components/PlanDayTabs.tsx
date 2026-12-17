@@ -24,6 +24,7 @@ const PlanDayTabs = ({
   return (
     <Box
       role="group"
+      data-liquid-region="days"
       aria-label={t('chooseDay')}
       sx={{
         width: '100%',

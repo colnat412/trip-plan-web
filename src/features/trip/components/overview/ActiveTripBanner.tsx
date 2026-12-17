@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
-import CalendarTodayRoundedIcon from '@mui/icons-material/CalendarTodayRounded';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
 import { useTranslations } from 'next-intl';
 
@@ -13,6 +13,7 @@ import { useActiveTripMembers } from '../../hooks/useTripMembers';
 import type { Trip } from '../../types';
 import TripWeatherText from './TripWeatherText';
 import TripCover from './TripCover';
+import TripTicketDivider from './TripTicketDivider';
 
 interface ActiveTripBannerProps {
   trip: Trip;
@@ -51,6 +52,7 @@ const ActiveTripBanner = ({
           onClick={() => openMembers(false)}
         />
       } />
+      <TripTicketDivider />
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         useFlexGap
@@ -105,7 +107,7 @@ const ActiveTripBanner = ({
             useFlexGap
             sx={{ alignItems: 'center', gap: '6px', minWidth: 0 }}
           >
-            <CalendarTodayRoundedIcon
+            <CalendarTodayOutlinedIcon
               sx={{ fontSize: '16px', flexShrink: 0 }}
             />
             <Typography

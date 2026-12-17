@@ -30,7 +30,7 @@ export default function SortableActivity({ id, label, disabled, showHandle, chil
     </IconButton>
   );
   return (
-    <Box ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} sx={{ minWidth: 0, opacity: isDragging ? 0.3 : 1 }}>
+    <Box ref={setNodeRef} data-plan-activity={id} style={{ transform: CSS.Transform.toString(transform), transition }} sx={{ minWidth: 0, opacity: isDragging ? 0.3 : 1 }}>
       {children(handle)}
     </Box>
   );

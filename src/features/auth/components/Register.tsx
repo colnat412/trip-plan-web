@@ -1,5 +1,7 @@
 'use client';
 
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
+
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -257,7 +259,7 @@ const Register = () => {
             sx={{
               color: 'text.primary',
               fontFamily: 'var(--font-display)',
-              fontSize: { xs: '24px', sm: '28px' },
+              fontSize: PAGE_TITLE_SIZE,
               textAlign: 'center',
               fontWeight: 600,
             }}
@@ -450,7 +452,7 @@ const Register = () => {
             </IconButton>
           </Stack>
           <Stack spacing={1}>
-            <Typography component="h1" sx={{ fontSize: { xs: 22, sm: 24 }, fontWeight: 600, color: 'text.primary' }}>
+            <Typography component="h1" sx={{ fontSize: PAGE_TITLE_SIZE, fontWeight: 600, color: 'text.primary' }}>
               {t('register.verifyTitle')}
             </Typography>
             <Typography sx={{ fontSize: 14, color: 'text.secondary', lineHeight: 1.6 }}>

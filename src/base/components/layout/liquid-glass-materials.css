@@ -1,0 +1,303 @@
+/* Material only: no dimensions, spacing, fonts, radii or layout overrides. */
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) {
+  --lg-accent: var(--mui-palette-primary-main, #1047b9);
+  --lg-ring: rgb(16 71 185 / .5);
+  --lg-font: var(--font-body), -apple-system, 'SF Pro Text', system-ui, sans-serif;
+  --lg-fill: rgb(255 255 255 / .42);
+  --lg-panel-fill: rgb(255 255 255 / .9);
+  --app-liquid-selected-fill: var(--app-selected-fill, var(--mui-palette-primary-main, #1047b9));
+  --app-liquid-selected-gradient: var(--app-selected-gradient);
+  --app-liquid-selected-text: var(--mui-palette-primary-contrastText, #fff);
+  --app-page-surface: #eef2f8;
+
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .vivu-liquid-material,
+[data-vivu-liquid-overlay].vivu-liquid-material {
+  position: var(--app-liquid-position, relative);
+  background-color: var(--lg-fill);
+  background-image: none;
+  border-color: rgb(255 255 255 / .72);
+  box-shadow: var(--lg-shadow), inset 0 0 0 .5px var(--lg-edge);
+}
+[data-vivu-liquid-overlay][data-liquid-dialog].MuiDialog-paperFullScreen {
+  background-color: var(--mui-palette-background-paper);
+  background-image: none;
+  box-shadow: none;
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-canvas] { background-color: transparent; background-image: none; }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-surface='notification'] {
+  --lg-rim-opacity: 1;
+  --lg-glass-blur: 8px;
+  background-color: rgb(255 255 255 / .12);
+  background-image: radial-gradient(ellipse at 28% 12%, rgb(255 255 255 / .65), transparent 58%), linear-gradient(155deg, rgb(255 255 255 / .24), rgb(129 157 194 / .24) 72%, rgb(255 255 255 / .36));
+  box-shadow: 0 8px 14px rgb(30 50 85 / .23), 0 2px 4px rgb(30 50 85 / .15), inset 0 1px 2px rgb(255 255 255 / .95), inset 0 0 0 1px rgb(255 255 255 / .7), inset 0 -3px 5px rgb(61 88 128 / .2);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-activity-time] {
+  --lg-rim-opacity: 1;
+  --lg-glass-blur: 6px;
+  background-color: rgb(255 255 255 / .28);
+  background-image: linear-gradient(160deg, rgb(255 255 255 / .7), rgb(193 208 230 / .2) 65%, rgb(255 255 255 / .38));
+  box-shadow: 0 3px 7px rgb(36 57 92 / .17), 0 1px 2px rgb(36 57 92 / .1), inset 0 1px 1px rgb(255 255 255 / .95), inset 0 0 0 .5px rgb(255 255 255 / .85), inset 0 -1px 2px rgb(74 100 140 / .2);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-app-surface='card'][data-liquid-static='activity-card']:not(:has([data-timeline-select][aria-pressed='true'])) {
+  background-color: rgb(255 255 255 / .82);
+  background-image: linear-gradient(155deg, rgb(255 255 255 / .55), rgb(255 255 255 / .02) 62%);
+  border-color: rgb(255 255 255 / .7);
+  box-shadow: 0 9px 22px rgb(41 59 92 / .13), 0 2px 5px rgb(41 59 92 / .09), inset 0 1px 1px rgb(255 255 255 / .95), inset 0 0 0 .5px rgb(255 255 255 / .65), inset 0 -1px 2px rgb(84 110 148 / .1);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-surface='navigation'] {
+  --lg-glass-fill: rgb(255 255 255 / .2);
+  --lg-glass-blur: 10px;
+  --lg-rim-opacity: 1;
+  background-color: var(--lg-glass-fill);
+  background-image: radial-gradient(ellipse at 28% 0%, rgb(190 222 189 / .25), transparent 45%), linear-gradient(125deg, rgb(255 255 255 / .4), rgb(255 255 255 / .03) 38%, rgb(255 255 255 / .12) 70%, rgb(255 255 255 / .34));
+  border-color: rgb(255 255 255 / .85);
+  box-shadow: 0 12px 28px rgb(30 55 100 / .23), 0 3px 8px rgb(30 55 100 / .12), inset 0 2px 3px rgb(255 255 255 / .95), inset 1px 0 2px rgb(255 255 255 / .8), inset 0 -2px 4px rgb(88 130 190 / .2), inset 0 0 0 1px rgb(255 255 255 / .65);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-region='map'] .maplibregl-ctrl-group { --lg-glass-fill: rgb(255 255 255 / .4); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-region='map'] .maplibregl-ctrl-group > button { background-color: transparent; }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-region='days'] [aria-pressed='true'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-surface='fab'] {
+  color: var(--app-liquid-selected-text);
+  background-color: var(--app-liquid-selected-fill);
+  background-image: var(--app-liquid-selected-gradient);
+  border-color: rgb(255 255 255 / .55);
+  box-shadow: 0 8px 20px rgb(16 71 185 / .28), inset 0 1px 1px rgb(255 255 255 / .55);
+}
+/* One persistent fill slides between segments; buttons only supply labels.
+   Segments are excluded from individual refraction to preserve the blue. */
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment-indicator] {
+  background-color: var(--app-liquid-selected-fill);
+  background-image: var(--app-liquid-selected-gradient);
+  box-shadow: 0 1px 3px rgb(16 71 185 / .08), inset 0 1px 1px rgb(255 255 255 / .38);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment][aria-current='page'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment][aria-pressed='true'] {
+  color: var(--app-liquid-selected-text);
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment-indicator] {
+    background-color: Highlight;
+    background-image: none;
+    box-shadow: none;
+  }
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment][aria-current='page'],
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment][aria-pressed='true'] { color: HighlightText; }
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-app-surface='card']:not(:has([data-timeline-select][aria-pressed='true'])) {
+  background-color: var(--lg-panel-fill);
+  border-color: var(--lg-edge);
+  box-shadow: var(--lg-shadow);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-surface='navigation'] [aria-current='page'] { color: var(--lg-accent); background-color: rgb(16 71 185 / .07); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-surface='fab'] {
+  color: white;
+  --lg-rim-opacity: 1;
+  background-image: radial-gradient(circle at 28% 12%, rgb(255 255 255 / .42), transparent 40%), linear-gradient(160deg, #1465d8, #1047b9 58%, #0a3596);
+  border-color: rgb(255 255 255 / .85);
+  box-shadow: 0 10px 22px rgb(16 71 185 / .38), 0 2px 5px rgb(11 49 128 / .22), inset 0 0 0 1px rgb(255 255 255 / .7), inset 2px 3px 4px rgb(255 255 255 / .62), inset -2px -3px 5px rgb(0 40 128 / .35);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] {
+  --lg-accent: #80b4ff;
+  --lg-ring: rgb(128 180 255 / .5);
+  --lg-fill: rgb(30 40 59 / .6);
+  --lg-panel-fill: rgb(24 36 54 / .94);
+  --app-page-surface: #101c2e;
+
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] .vivu-liquid-material { border-color: rgb(255 255 255 / .16); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-liquid-surface='notification'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-activity-time] {
+  background-color: rgb(30 40 59 / .4);
+  background-image: linear-gradient(155deg, rgb(255 255 255 / .18), rgb(8 16 30 / .18) 70%, rgb(255 255 255 / .06));
+  box-shadow: 0 8px 14px rgb(0 0 0 / .35), inset 0 1px 2px rgb(255 255 255 / .4), inset 0 0 0 .5px rgb(255 255 255 / .25), inset 0 -2px 4px rgb(0 0 0 / .25);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-app-surface='card'][data-liquid-static='activity-card']:not(:has([data-timeline-select][aria-pressed='true'])) {
+  background-color: var(--lg-panel-fill);
+  background-image: linear-gradient(155deg, rgb(255 255 255 / .08), transparent 62%);
+  border-color: rgb(255 255 255 / .13);
+  box-shadow: 0 9px 22px rgb(0 0 0 / .3), inset 0 1px 1px rgb(255 255 255 / .18), inset 0 0 0 .5px rgb(255 255 255 / .08);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-liquid-surface='navigation'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-liquid-region='map'] .maplibregl-ctrl-group { --lg-glass-fill: rgb(30 40 59 / .6); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-liquid-surface='navigation'] {
+  background-image: linear-gradient(125deg, rgb(255 255 255 / .16), transparent 42%, rgb(255 255 255 / .06));
+  box-shadow: 0 12px 28px rgb(0 0 0 / .4), inset 0 2px 3px rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .2);
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) .vivu-liquid-material,
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-app-surface='card'] { background-color: Canvas; }
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme] [data-liquid-surface='notification'],
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme] [data-activity-time],
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme] [data-app-surface='card'][data-liquid-static='activity-card']:not(:has([data-timeline-select][aria-pressed='true'])) { background-color: Canvas; background-image: none; box-shadow: none; }
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-surface='navigation'] { background-image: none; box-shadow: none; }
+}
+
+/* Workspace canvas and portal panels share tokens, while each keeps its layout. */
+[data-vivu-liquid] {
+  background-image: radial-gradient(ellipse at 90% 8%, rgb(170 207 181 / .18), transparent 40%), linear-gradient(145deg, #eef2f8, #f6f8fc);
+}
+[data-vivu-liquid][data-theme='dark'] {
+  background-image: radial-gradient(ellipse at 90% 8%, rgb(62 106 125 / .18), transparent 40%), linear-gradient(145deg, #101c2e, #142239);
+}
+[data-vivu-liquid-overlay] {
+  background-color: var(--lg-panel-fill);
+  background-image: linear-gradient(150deg, rgb(255 255 255 / .3), transparent 65%);
+  border-color: var(--lg-edge);
+  box-shadow: var(--lg-lens-shadow), inset 0 1px 2px rgb(255 255 255 / .75), inset 0 0 0 .5px rgb(255 255 255 / .6);
+}
+[data-vivu-liquid-overlay].vivu-liquid-material {
+  background-color: var(--lg-panel-fill);
+  background-image: linear-gradient(150deg, rgb(255 255 255 / .3), transparent 65%);
+  box-shadow: var(--lg-lens-shadow), inset 0 1px 2px rgb(255 255 255 / .75), inset 0 0 0 .5px rgb(255 255 255 / .6);
+}
+[data-vivu-liquid-overlay] .MuiDialogTitle-root,
+[data-vivu-liquid-overlay] .MuiDialogContent-root,
+[data-vivu-liquid-overlay] .MuiDialogActions-root { background-color: transparent; background-image: none; }
+/* Library rims must not move MUI's absolutely positioned field/loader parts. */
+.vivu-liquid-material > .MuiOutlinedInput-notchedOutline,
+.vivu-liquid-material > .MuiSelect-icon,
+.vivu-liquid-material > .MuiSelect-nativeInput,
+.vivu-liquid-material > .MuiNativeSelect-icon,
+.vivu-liquid-material > .MuiAutocomplete-endAdornment,
+.vivu-liquid-material > .MuiButton-loadingIndicator { position: absolute; }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiInputBase-root.vivu-liquid-material {
+  background-color: var(--lg-fill);
+  background-image: linear-gradient(160deg, rgb(255 255 255 / .35), transparent 70%);
+  box-shadow: 0 3px 8px rgb(36 57 92 / .11), inset 0 1px 1px rgb(255 255 255 / .8), inset 0 0 0 .5px var(--lg-edge);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiInputBase-root.vivu-liquid-material:not(.Mui-focused):not(.Mui-error) > fieldset { border-color: var(--lg-edge); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiInputBase-root.Mui-focused > fieldset { border-color: var(--lg-accent); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiInputBase-root.Mui-error > fieldset { border-color: var(--mui-palette-error-main); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-button='primary']:not([data-liquid-surface='fab']),
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-selected='true'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiChip-clickable[aria-pressed='true']:not([data-app-filter]),
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiToggleButton-root.Mui-selected {
+  color: var(--app-liquid-selected-text);
+  background-color: var(--app-liquid-selected-fill);
+  background-image: var(--app-liquid-selected-gradient);
+  border-color: rgb(255 255 255 / .55);
+  box-shadow: 0 5px 12px rgb(16 71 185 / .22), inset 0 1px 1px rgb(255 255 255 / .6);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-button='success'] { background-color: var(--mui-palette-success-main); color: var(--mui-palette-success-contrastText); }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-button='danger'] { background-color: var(--mui-palette-error-main); color: var(--mui-palette-error-contrastText); }
+[data-vivu-liquid-overlay][data-liquid-dialog] [data-dialog-action='cancel'][data-liquid-button='secondary']:not(.Mui-disabled) {
+  color: var(--mui-palette-primary-main);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .vivu-liquid-material.Mui-disabled,
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) .vivu-liquid-material[aria-disabled='true'] {
+  background-color: var(--mui-palette-action-disabledBackground);
+  background-image: none;
+  color: var(--mui-palette-action-disabled);
+  box-shadow: none;
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-card='elevated'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-card='outlined'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-static='notes-panel'],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-static='note-bubble']:not([data-note-own='true']) {
+  background-color: var(--lg-panel-fill);
+  background-image: linear-gradient(155deg, rgb(255 255 255 / .25), transparent 62%);
+  border-color: var(--lg-edge);
+  box-shadow: 0 7px 18px rgb(41 59 92 / .12), inset 0 1px 1px rgb(255 255 255 / .8), inset 0 0 0 .5px var(--lg-edge);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-static='note-bubble'][data-note-own='true'] {
+  background-color: var(--app-liquid-selected-fill);
+  background-image: var(--app-liquid-selected-gradient);
+  color: var(--app-liquid-selected-text);
+  box-shadow: 0 5px 12px rgb(16 71 185 / .2), inset 0 1px 1px rgb(255 255 255 / .55);
+}
+[data-vivu-liquid-overlay][data-theme='dark'] { box-shadow: var(--lg-lens-shadow), inset 0 1px 1px rgb(255 255 255 / .2), inset 0 0 0 .5px rgb(255 255 255 / .15); }
+/* Rounded tab lenses, preserving the current theme blue and control sizes. */
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-region='days'] button {
+  --lg-rim-opacity: .24;
+  --lg-saturate: 1.1;
+  --lg-brightness: 1;
+  --lg-glass-blur: 10px;
+  border-radius: var(--app-radius-pill);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-segment-surface] {
+  background-color: var(--lg-fill);
+  background-image: linear-gradient(145deg, rgb(255 255 255 / .4), transparent 65%);
+  border-color: rgb(255 255 255 / .4);
+  box-shadow: 0 1px 3px rgb(41 59 92 / .05), inset 0 1px 1px rgb(255 255 255 / .45);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-region='days'] [aria-pressed='true'] {
+  border-color: rgb(255 255 255 / .32);
+  box-shadow: 0 1px 3px rgb(16 71 185 / .08), inset 0 1px 1px rgb(255 255 255 / .38);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-expense-category-icon] {
+  background-color: var(--lg-fill);
+  background-image: linear-gradient(155deg, rgb(255 255 255 / .55), transparent 70%);
+  box-shadow: 0 4px 9px rgb(41 59 92 / .12), inset 0 1px 1px rgb(255 255 255 / .85), inset 0 0 0 .5px var(--lg-edge);
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-expense-category-icon] { background-color: Canvas; background-image: none; box-shadow: none; }
+}
+
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] .MuiInputBase-root.vivu-liquid-material,
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-expense-category-icon],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme='dark'] [data-segment-surface] {
+  background-image: linear-gradient(145deg, rgb(255 255 255 / .08), transparent 65%);
+  box-shadow: var(--lg-shadow), inset 0 1px 1px rgb(255 255 255 / .2), inset 0 0 0 .5px var(--lg-edge);
+}
+[data-vivu-liquid-overlay][data-theme='dark'], [data-vivu-liquid-overlay][data-theme='dark'].vivu-liquid-material {
+  background-image: linear-gradient(150deg, rgb(255 255 255 / .08), transparent 65%);
+  box-shadow: var(--lg-lens-shadow), inset 0 1px 1px rgb(255 255 255 / .2), inset 0 0 0 .5px rgb(255 255 255 / .15);
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-vivu-liquid-overlay], [data-vivu-liquid-overlay].vivu-liquid-material,
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiInputBase-root.vivu-liquid-material,
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-card],
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-static='notes-panel'],
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-static='note-bubble']:not([data-note-own='true']) { background-color: Canvas; background-image: none; box-shadow: none; }
+}
+@media (forced-colors: active) {
+  [data-vivu-liquid-overlay], [data-vivu-liquid-overlay].vivu-liquid-material,
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) .vivu-liquid-material,
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-card],
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-static='notes-panel'] { background-color: Canvas; background-image: none; box-shadow: none; }
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-selected='true'],
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay]) .MuiChip-clickable[aria-pressed='true'] { background-color: Highlight; color: HighlightText; }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-vivu-liquid-overlay][data-theme].vivu-liquid-material,
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme] .MuiInputBase-root.vivu-liquid-material,
+  :is([data-vivu-liquid], [data-vivu-liquid-overlay])[data-theme] [data-expense-category-icon] { background-color: Canvas; background-image: none; box-shadow: none; }
+}
+
+/* Keep soft tab shadows inside scroll padding instead of clipping them into a band. */
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-region='days'] button {
+  border-radius: var(--app-radius-control);
+}
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-tab-navigation],
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-liquid-region='days'] { background-color: transparent; background-image: none; box-shadow: none; }
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-activity-actions] .MuiButtonBase-root,
+:is([data-vivu-liquid], [data-vivu-liquid-overlay]) [data-activity-actions] .MuiButtonBase-root:hover { background-color: transparent; background-image: none; border-color: transparent; box-shadow: none; }
+
+/* Checklist content uses a quiet material; refraction stays on the controls. */
+[data-vivu-liquid-overlay] :is([data-liquid-static='checklist-row'], [data-liquid-list='checklist'] > [role='status']) {
+  background-color: var(--lg-fill);
+  background-image: linear-gradient(155deg, rgb(255 255 255 / .35), transparent 70%);
+  border-color: var(--lg-edge);
+  box-shadow: 0 3px 8px rgb(36 57 92 / .08), inset 0 1px 1px rgb(255 255 255 / .65);
+}
+[data-vivu-liquid-overlay] [data-liquid-static='checklist-row'][data-completed='true'],
+[data-vivu-liquid-overlay] [data-liquid-static='checklist-row']:hover {
+  background-color: var(--mui-palette-action-hover);
+}
+[data-vivu-liquid-overlay][data-theme='dark'] :is([data-liquid-static='checklist-row'], [data-liquid-list='checklist'] > [role='status']) {
+  background-image: linear-gradient(155deg, rgb(255 255 255 / .06), transparent 70%);
+  box-shadow: var(--lg-shadow), inset 0 1px 1px rgb(255 255 255 / .15);
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-vivu-liquid-overlay][data-theme] :is([data-liquid-static='checklist-row'], [data-liquid-list='checklist'] > [role='status']) {
+    background-color: Canvas;
+    background-image: none;
+    box-shadow: none;
+  }
+}

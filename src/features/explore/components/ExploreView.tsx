@@ -207,8 +207,8 @@ export default function ExploreView() {
             <Tooltip title={t(location.locating ? "locating" : "currentLocation")}>
               <span style={{ display: "flex" }}><IconButton aria-label={t(location.locating ? "locating" : "currentLocation")}
                 aria-busy={location.locating} disabled={location.locating} onClick={location.locate}
-                sx={{ ...compactTouchTarget, width: 38, height: 38, minWidth: 38, minHeight: 38, p: 0.5, bgcolor: "background.paper", border: 1, borderColor: "divider",
-                  "&::before": { ...compactTouchTarget["&::before"], top: -3, bottom: -3, insetInline: -3 },
+                sx={{ ...compactTouchTarget, width: 36, height: 36, minWidth: 36, minHeight: 36, p: 0.5, bgcolor: "background.paper", border: 1, borderColor: "divider",
+                  "&::before": { ...compactTouchTarget["&::before"], top: -4, bottom: -4, insetInline: -4 },
                   borderRadius: "var(--app-radius-control)", "&:hover, &.Mui-disabled": { bgcolor: "background.paper" } }}>
                 {location.locating ? <AppLoadingIndicator /> : <MyLocationRoundedIcon sx={{ fontSize: 18 }} />}
               </IconButton></span>

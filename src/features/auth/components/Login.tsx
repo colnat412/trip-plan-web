@@ -1,5 +1,7 @@
 'use client';
 
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
+
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { type FormEvent, useRef, useState } from 'react';
@@ -123,7 +125,7 @@ const Login = () => {
         sx={{
           color: 'text.primary',
           fontFamily: 'var(--font-display)',
-          fontSize: { xs: '24px', sm: '28px' },
+          fontSize: PAGE_TITLE_SIZE,
           fontWeight: 700,
           textAlign: { xs: 'center', lg: 'left' },
         }}

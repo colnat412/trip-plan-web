@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useId, useState } from 'react';
-import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import { useTranslations } from 'next-intl';
 import { AppButton, AppDialog } from '@/base/components/ui';
 import { useActiveTripMembers } from '@/features/trip/hooks/useTripMembers';
@@ -36,7 +35,9 @@ const EditExpenseDialog = ({
 
   return (
     <AppDialog
-      mobilePresentation="screen"
+      mobilePresentation="sheet"
+      headerNavigation="close"
+      showCancelAction
       protectChanges
       open={open}
       onClose={onClose}
@@ -44,16 +45,15 @@ const EditExpenseDialog = ({
       title={t('dialog.editTitle')}
       titleAlign="left"
       paperSx={expenseFormPaperSx}
-      icon={<AppEditIcon color="primary" />}
       maxWidth="sm"
       actions={
         <>
-          <AppButton data-dialog-action="cancel" intent="secondary"
+          <AppButton data-dialog-action="cancel" intent="text"
             onClick={onClose} disabled={isLoading} sx={{ minHeight: 44 }}>
             {t('form.cancel')}
           </AppButton>
           <AppButton data-dialog-action="primary" intent="primary" type="submit"
-            form={formId} loading={isLoading} disabled={!isFormValid} sx={{ minHeight: 48 }}>
+            form={formId} loading={isLoading} disabled={!isFormValid} sx={{ minHeight: 40 }}>
             {t('form.submitEdit')}
           </AppButton>
         </>

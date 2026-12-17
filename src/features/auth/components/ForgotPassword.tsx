@@ -1,5 +1,7 @@
 'use client';
 
+import { PAGE_TITLE_SIZE } from '@/base/theme/layout';
+
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -98,7 +100,7 @@ export default function ForgotPassword({ stage = 'EMAIL' }: ForgotPasswordProps)
 
   if (!ready) return <AuthLayout desktopFormWidth={600} desktopCard showMascot={false} inlinePreferences mobileShowMascot={false}><AppLoadingState local /></AuthLayout>;
   return <AuthLayout desktopFormWidth={600} desktopCard showMascot={false} inlinePreferences>
-    <Typography component="h1" sx={{ fontSize: { xs: 24, sm: 28 }, fontWeight: 600, textAlign: 'center' }}>
+    <Typography component="h1" sx={{ fontSize: PAGE_TITLE_SIZE, fontWeight: 600, textAlign: 'center' }}>
       {t(done ? 'successTitle' : stage === 'EMAIL' ? 'title' : stage === 'OTP' ? 'otpTitle' : 'resetTitle')}
     </Typography>
     <Typography sx={{ fontSize: 14, textAlign: 'center', color: 'text.secondary' }}>

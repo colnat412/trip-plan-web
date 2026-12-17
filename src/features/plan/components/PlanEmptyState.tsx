@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import EventAvailableRoundedIcon from '@mui/icons-material/EventAvailableRounded';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import { useTranslations } from 'next-intl';
 
@@ -21,7 +21,7 @@ const PlanEmptyState = ({
   return (
     <AppCard component="section" sx={{ p: { xs: 2, md: 3 }, borderRadius: 'var(--app-radius-card)' }}>
       <AppEmptyState
-        icon={<EventAvailableRoundedIcon />}
+        icon={<CalendarTodayOutlinedIcon />}
         title={t('emptyActivities')}
         action={!readOnly && onAddActivity ? (
         <AppButton

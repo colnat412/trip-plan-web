@@ -28,7 +28,7 @@ const OverviewDetails = ({ trip, now }: OverviewDetailsProps) => {
         <TripWorkspaceLinks tripId={trip.id} />
       </Stack>
       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', flex: '1 1 0', minWidth: 0 }}>
-        <TripBudgetCard key={`budget-${trip.id}`} trip={trip} compact />
+        <TripBudgetCard key={`budget-${trip.id}`} trip={trip} now={now} compact />
       </Box>
     </Box>
     <PreparationCard key={`preparation-${trip.id}`} trip={trip} />

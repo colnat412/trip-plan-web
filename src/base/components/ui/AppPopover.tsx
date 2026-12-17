@@ -14,6 +14,8 @@ export interface AppPopoverProps extends Omit<
   width?: number;
   children: ReactNode;
   contentMaxHeight?: number | string;
+  maxHeight?: number | string;
+  density?: 'normal' | 'compact';
   contentRef?: Ref<HTMLDivElement>;
   surface?: 'glass' | 'solid';
 }
@@ -26,6 +28,8 @@ const AppPopover = ({
   width = 400,
   children,
   contentMaxHeight,
+  maxHeight = 'min(560px, calc(100dvh - 32px))',
+  density = 'normal',
   contentRef,
   surface = 'glass',
   anchorOrigin = { vertical: 'bottom', horizontal: 'left' },
@@ -43,7 +47,7 @@ const AppPopover = ({
         sx: {
           width,
           maxWidth: 'calc(100vw - 32px)',
-          maxHeight: 'min(560px, calc(100dvh - 32px))',
+          maxHeight,
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
@@ -92,7 +96,7 @@ const AppPopover = ({
     <Box
       ref={contentRef}
       sx={{
-        p: 1.5,
+        p: density === 'compact' ? 1 : 1.5,
         minHeight: 0,
         maxHeight: contentMaxHeight,
         overflowY: 'auto',
@@ -102,7 +106,7 @@ const AppPopover = ({
       {children}
     </Box>
     {actions && (
-      <Box sx={{ p: 1.5, flexShrink: 0, borderTop: 1, borderColor: 'divider' }}>
+      <Box sx={{ p: density === 'compact' ? 1 : 1.5, flexShrink: 0, borderTop: 1, borderColor: 'divider' }}>
         {actions}
       </Box>
     )}

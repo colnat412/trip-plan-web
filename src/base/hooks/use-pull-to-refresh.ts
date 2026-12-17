@@ -10,18 +10,19 @@ const IGNORE_TARGETS = 'a, button, input, textarea, select, form, [contenteditab
 
 /** Only take over a downward, single-finger gesture that starts at the main scroll's top. */
 export default function usePullToRefresh(
-  scroller: HTMLElement | null,
+  root: HTMLElement | null,
   routeKey: string,
   onRefresh: () => void | Promise<unknown> = refreshActiveData,
   enabled = true,
 ) {
-  const context = useMemo(() => ({ scroller, routeKey, enabled }), [scroller, routeKey, enabled]);
+  const context = useMemo(() => ({ root, routeKey, enabled }), [root, routeKey, enabled]);
   const [feedback, setFeedback] = useState({ context, distance: 0, refreshing: false });
   const refreshRef = useRef(onRefresh);
   useEffect(() => { refreshRef.current = onRefresh; }, [onRefresh]);
 
   useEffect(() => {
-    if (!scroller || !enabled) return;
+    if (!root || !enabled) return;
+    let scroller = root;
     const updateFeedback = (distance: number, refreshing = false) => setFeedback(previous =>
       previous.context === context && previous.distance === distance && previous.refreshing === refreshing
         ? previous : { context, distance, refreshing },
@@ -39,10 +40,12 @@ export default function usePullToRefresh(
     };
     const blocked = () => Boolean(
       document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"]') ||
-      scroller.querySelector('[aria-busy="true"]'),
+      root.querySelector('[aria-busy="true"]'),
     );
     const start = (event: TouchEvent) => {
       reset();
+      // Resolve on each gesture because navigation/loading may remount the body.
+      scroller = root.querySelector<HTMLElement>('[data-tab-scroll-body]') ?? root;
       if (pending || event.touches.length !== 1 || scroller.scrollTop > 0 || blocked()) return;
       const target = event.target;
       if (!(target instanceof Element) || target.closest(IGNORE_TARGETS)) return;
@@ -83,19 +86,19 @@ export default function usePullToRefresh(
         });
       }, 180);
     };
-    scroller.addEventListener('touchstart', start, { passive: true });
-    scroller.addEventListener('touchmove', move, { passive: false });
-    scroller.addEventListener('touchend', end, { passive: true });
-    scroller.addEventListener('touchcancel', reset, { passive: true });
+    root.addEventListener('touchstart', start, { passive: true });
+    root.addEventListener('touchmove', move, { passive: false });
+    root.addEventListener('touchend', end, { passive: true });
+    root.addEventListener('touchcancel', reset, { passive: true });
     return () => {
       disposed = true;
       clearTimeout(refreshTimer);
-      scroller.removeEventListener('touchstart', start);
-      scroller.removeEventListener('touchmove', move);
-      scroller.removeEventListener('touchend', end);
-      scroller.removeEventListener('touchcancel', reset);
+      root.removeEventListener('touchstart', start);
+      root.removeEventListener('touchmove', move);
+      root.removeEventListener('touchend', end);
+      root.removeEventListener('touchcancel', reset);
     };
-  }, [scroller, routeKey, enabled, context]);
+  }, [root, routeKey, enabled, context]);
 
   const { distance, refreshing } = feedback.context === context && enabled
     ? feedback : { distance: 0, refreshing: false };

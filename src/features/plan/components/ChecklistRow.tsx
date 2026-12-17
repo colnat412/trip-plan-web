@@ -28,6 +28,8 @@ const ChecklistRow = ({
 
   return (
     <Box
+      data-liquid-static="checklist-row"
+      data-completed={item.isCompleted ? 'true' : 'false'}
       sx={{
         display: 'flex',
         alignItems: 'center',

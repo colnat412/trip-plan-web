@@ -300,6 +300,7 @@ const TripPlaceSuggestions = ({
           <Typography sx={{ fontWeight: 700 }}>{selected?.title}</Typography>
           <AppSelect
             label={t('day')}
+            mobilePresentation="dropdown"
             value={dayId}
             onChange={(event) => setDayId(String(event.target.value))}
             options={days.map((day) => ({

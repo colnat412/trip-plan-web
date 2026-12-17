@@ -6,7 +6,7 @@ import { hasPendingPayment } from '../utils/pending-payments';
 
 import AppErrorState from '@/base/components/ui/AppErrorState';
 
-import { AppLoadingState, AppLoadingIndicator, AppEmptyState, AppButton, AppFloatingActionButton, AppCard, AppPageContainer, AppPageHeader, AppSectionHeader, AppFilterChipGroup, AppToast, type AppToastSeverity } from '@/base/components/ui';
+import { AppLoadingState, AppEmptyState, AppButton, AppFloatingActionButton, AppCard, AppPageContainer, AppPageHeader, AppSectionHeader, AppFilterChipGroup, AppToast, type AppToastSeverity } from '@/base/components/ui';
 
 
 import { useState } from 'react';
@@ -199,6 +199,7 @@ const SettlementOverview = () => {
   const memberOptions = (summary?.memberBalances || []).map((m) => ({
     userId: m.userId,
     name: m.name,
+    avatarUrl: m.avatarUrl,
   }));
 
   const viewBusy = isStale || isFetching;
@@ -215,18 +216,18 @@ const SettlementOverview = () => {
         />
       ) : undefined}
     >
-      <AppPageHeader title={t('pageTitle')} actions={viewBusy ? <AppLoadingIndicator /> : undefined} />
+      <AppPageHeader title={t('pageTitle')} />
       {summaryError && <AppErrorState compact status={summaryError.status} onRetry={() => refetch()} />}
 
-      <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: PAGE_SPACING, opacity: viewBusy ? 0.65 : 1 }}>
-      <Stack sx={{ minWidth: 0, gap: PAGE_SPACING, flex: { xs: '1 1 100%', xl: '1 1 calc(50% - 10px)' } }}>
+      <Box inert={viewBusy} aria-busy={viewBusy} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', minWidth: 0, gap: PAGE_SPACING, opacity: viewBusy ? 0.65 : 1 }}>
+      <Stack sx={{ minWidth: 0, gap: PAGE_SPACING, flex: { xs: '1 1 100%', xl: '1 1 0' } }}>
         <MyBalanceCard
           myBalance={summary?.myBalance ?? 0}
           myStatus={summary?.myStatus ?? 'SETTLED'}
           currency={currency}
         />
-      <AppCard component="section" sx={{ p: 2, minWidth: 0, flex: 1 }}>
-      <Stack spacing={1}>
+      <AppCard component="section" sx={{ p: { xs: '12px 8px', sm: 2 }, minWidth: 0 }}>
+      <Stack spacing={0.5}>
         <AppSectionHeader title={t('suggestedTitle')} count={workspace?.suggestedSettlements.pagination.totalElements ?? 0} />
 
         <SuggestedSettlementsList
@@ -245,7 +246,7 @@ const SettlementOverview = () => {
       </AppCard>
       </Stack>
 
-      <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: { xs: '1 1 100%', xl: '1 1 calc(50% - 10px)' } }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: { xs: '1 1 100%', xl: '1 1 0' } }}>
       <MemberBalancesTable
         key={tripId}
         memberBalances={workspace?.memberBalances.items ?? []}
@@ -257,8 +258,8 @@ const SettlementOverview = () => {
       />
       </Box>
 
-      <AppCard component="section" sx={{ p: 2, minWidth: 0, flex: '1 1 100%' }}>
-      <Stack spacing={2} sx={{ width: '100%', minWidth: 0 }}>
+      <AppCard component="section" sx={{ p: { xs: '12px 8px', sm: 2 }, minWidth: 0, flex: '1 1 100%' }}>
+      <Stack spacing={0.75} sx={{ width: '100%', minWidth: 0 }}>
         <AppSectionHeader
           title={t('historyTitle')}
           count={workspace?.settlementHistory.pagination.totalElements ?? 0}

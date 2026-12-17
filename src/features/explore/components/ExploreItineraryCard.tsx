@@ -2,7 +2,7 @@
 import { Box, ButtonBase, Stack, Typography } from "@mui/material";
 import RouteRoundedIcon from "@mui/icons-material/RouteRounded";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
-import CalendarTodayRoundedIcon from "@mui/icons-material/CalendarTodayRounded";
+import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import { AppStatusChip } from "@/base/components/ui";
 import { useTranslations } from "next-intl";
 import type { ExploreItinerary } from "../types";
@@ -57,7 +57,7 @@ const ExploreItineraryCard = ({ trip, selected, onChoose }: Props) => {
       <Stack direction="row" spacing={0.5} useFlexGap sx={{ alignItems: "center", px: { xs: 1, md: 1.5 }, minWidth: 0 }}>
         <Stack direction="row" spacing={0.5} useFlexGap sx={{ flex: 1, minWidth: 0, alignItems: "center" }}>
           <AppStatusChip label={t("duration", { days: trip.durationDays, nights: Math.max(0, trip.durationDays - 1) })}
-            icon={<CalendarTodayRoundedIcon />} sx={{ flexShrink: 0, alignSelf: "center", "& .MuiChip-label": { whiteSpace: "nowrap" } }} />
+            icon={<CalendarTodayOutlinedIcon />} sx={{ flexShrink: 0, alignSelf: "center", "& .MuiChip-label": { whiteSpace: "nowrap" } }} />
           {trip.destination && <AppStatusChip label={trip.destination} title={trip.destination} icon={<PlaceOutlinedIcon />}
             sx={{ minWidth: 0, alignSelf: "center", "& .MuiChip-label": { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }} />}
         </Stack>

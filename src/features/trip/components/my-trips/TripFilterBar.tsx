@@ -23,6 +23,7 @@ import {
   type TableSortState,
 } from '@/base/components/ui';
 import { getDestinationFilterOptions } from '../../utils/destination-filter-options';
+import { compactFilterChipSx, compactSearchFieldSx } from '@/base/theme/control-density';
 
 export interface TripFilterValues {
   search: string;
@@ -132,10 +133,14 @@ const TripFilterBar = ({
               ) : null,
             },
           }}
-          sx={{ flex: 1, minWidth: 0 }}
+          sx={{
+            flex: 1, minWidth: 0,
+            ...compactSearchFieldSx,
+          }}
         />
 
         <AppSelect
+          mobilePresentation="dropdown"
           variantType="filter"
           label={t('allCurrencies')}
           value={currency}
@@ -143,7 +148,12 @@ const TripFilterBar = ({
           onChange={(e) =>
             onFilterChange({ currency: String(e.target.value ?? '') })
           }
-          sx={{ width: { xs: 112, sm: 144, md: 160 }, minWidth: 0, flexShrink: 0 }}
+          sx={{
+            width: { xs: 104, sm: 128, md: 144 }, minWidth: 0, flexShrink: 0,
+            height: 36, minHeight: 36, fontSize: 12,
+            '& .MuiSelect-select': { fontSize: 12 },
+            '& .MuiSelect-icon': { fontSize: 16 },
+          }}
         />
       </Box>
 
@@ -154,7 +164,9 @@ const TripFilterBar = ({
         onChange={(dest) => onFilterChange({ destination: dest })}
         allLabel={t('all') || 'Tất cả'}
         showAll
+        chipSx={compactFilterChipSx}
         sx={{
+          py: 0.75,
           minWidth: 0,
           width: '100%', order: { xs: 0, md: 2 },
           '& .MuiChip-root': { maxWidth: 160 },
@@ -193,6 +205,7 @@ const TripFilterBar = ({
               {t('sortBy')}
             </Typography>
             <AppSelect
+              mobilePresentation="dropdown"
               variantType="compact"
               label={t('sortBy')}
               value={getSortSelectValue()}
