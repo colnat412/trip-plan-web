@@ -73,6 +73,7 @@ const ExpenseOverview = () => {
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
   const [deletingExpense, setDeletingExpense] = useState<Expense | null>(null);
   const [setBudgetOpen, setSetBudgetOpen] = useState(false);
+  const [loadedTripId, setLoadedTripId] = useState<string | null>(null);
 
   const activeFilters = SHOW_EXPENSE_FILTERS ? filters : {};
   const search = typeof activeFilters.title === 'string' ? activeFilters.title : undefined;
@@ -134,6 +135,7 @@ const ExpenseOverview = () => {
     pagination,
     isLoading: isExpensesLoading,
     isFetching: isExpensesFetching,
+    isStale: isExpensesStale,
     refetch: refetchExpenses,
   } = useTripExpenses({
     tripId,
@@ -233,6 +235,15 @@ const ExpenseOverview = () => {
     await setBudgetAsync(payload);
   };
 
+  // The first render precedes the query effects, so isLoading alone misses it.
+  // Remember readiness for this trip so pagination/refetch stays local afterwards.
+  const tripKey = tripId == null ? null : String(tripId);
+  const currentDataReady = Boolean(summary) && !isExpensesStale;
+  if (tripKey && currentDataReady && loadedTripId !== tripKey) {
+    setLoadedTripId(tripKey);
+  }
+  const initialLoading = Boolean(activeTrip) && loadedTripId !== tripKey && !currentDataReady;
+
   if (tripError || summaryError || expensesError) {
     return (
       <AppPageContainer embedded>
@@ -248,7 +259,7 @@ const ExpenseOverview = () => {
       </AppPageContainer>
     );
   }
-  if (isTripLoading) {
+  if ((isTripLoading && !activeTrip) || initialLoading) {
     return (
       <AppPageContainer embedded>
         <AppLoadingState />
@@ -347,7 +358,7 @@ const ExpenseOverview = () => {
         <ExpenseTable
           expenses={expenses}
           dailyTotals={summary?.dailyTotals}
-          isLoading={isExpensesLoading || isSummaryLoading}
+          isLoading={isExpensesLoading || isExpensesStale}
           isFetching={isExpensesFetching}
           pagination={pagination}
           onPageChange={(newPage) => setPage(newPage)}

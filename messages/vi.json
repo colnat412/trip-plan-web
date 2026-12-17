@@ -1124,6 +1124,8 @@
     "chooseDay": "Chọn ngày trong chuyến đi",
     "mapView": "Bản đồ",
     "timelineView": "Lịch trình",
+    "expandTimeline": "Mở danh sách lịch trình",
+    "collapseTimeline": "Thu gọn danh sách lịch trình",
     "pageTitle": "Lịch trình",
     "pageSubtitle": "Lên lịch trình theo từng ngày và chuẩn bị hành lý cho chuyến đi",
     "noActiveTrip": "Vui lòng chọn một chuyến đi để xem và lập kế hoạch.",

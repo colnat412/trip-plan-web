@@ -68,8 +68,9 @@ export const brandSurface = (theme: Theme, lightShare = 28): CSSObject => {
 
 /** Shared selected treatment for navigation, choices and filters in both color schemes. */
 export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab'): CSSObject => {
+  if (variant === 'dropdown') return dropdownSelectedSurface(theme);
   const palette = theme.vars?.palette ?? theme.palette;
-  const fill = variant === 'dropdown' ? brandSurface(theme) : {
+  const fill = {
     backgroundColor: palette.primary.main,
     color: palette.primary.contrastText,
     borderColor: 'transparent',
@@ -80,8 +81,8 @@ export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab
     backgroundImage: 'var(--app-selected-gradient)',
     boxShadow: 'none',
     '& .MuiSvgIcon-root, & .MuiListItemIcon-root': { color: 'inherit' },
-    '&:hover': variant === 'dropdown' ? brandSurface(theme, 20) : fill,
-    '&:active': variant === 'dropdown' ? brandSurface(theme, 12) : fill,
+    '&:hover': fill,
+    '&:active': fill,
     '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)': {
       ...fill,
       backdropFilter: 'none',
@@ -106,5 +107,30 @@ export const selectedSurface = (theme: Theme, variant: 'tab' | 'dropdown' = 'tab
   };
 };
 
-/** Dropdown choices retain their existing tint independently of tabs and filters. */
-export const dropdownSelectedSurface = (theme: Theme): CSSObject => selectedSurface(theme, 'dropdown');
+/** Quiet option selection shared by Select and Autocomplete, separate from tabs. */
+export const dropdownSelectedSurface = (theme: Theme): CSSObject => {
+  const palette = theme.vars?.palette ?? theme.palette;
+  const fill = {
+    backgroundColor: `color-mix(in srgb, ${palette.primary.main} 10%, ${palette.background.paper})`,
+    color: palette.text.primary,
+    backgroundImage: 'none',
+    boxShadow: 'none',
+  };
+  return {
+    ...fill,
+    fontWeight: 600,
+    '--app-selected-icon-color': palette.primary.main,
+    '& .MuiSvgIcon-root:not([data-selection-icon]), & .MuiListItemIcon-root': { color: palette.primary.main },
+    '&:hover, &:active': fill,
+    '@media (forced-colors: active)': {
+      backgroundColor: 'Highlight', color: 'HighlightText', backgroundImage: 'none',
+      '--app-selected-icon-color': 'HighlightText',
+      '& .MuiSvgIcon-root:not([data-selection-icon]), & .MuiListItemIcon-root': { color: 'HighlightText' },
+      '&:hover, &:active': { backgroundColor: 'Highlight', color: 'HighlightText' },
+    },
+    '&.Mui-disabled, &[aria-disabled="true"]': {
+      color: palette.text.disabled,
+      '& .MuiSvgIcon-root:not([data-selection-icon]), & .MuiListItemIcon-root': { color: palette.text.disabled },
+    },
+  };
+};

@@ -3,6 +3,13 @@
 import React, { useMemo, useState } from 'react';
 import { Box } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import BadgeRoundedIcon from '@mui/icons-material/BadgeRounded';
+import CheckroomRoundedIcon from '@mui/icons-material/CheckroomRounded';
+import DevicesRoundedIcon from '@mui/icons-material/DevicesRounded';
+import MedicalServicesRoundedIcon from '@mui/icons-material/MedicalServicesRounded';
+import TaskAltRoundedIcon from '@mui/icons-material/TaskAltRounded';
+import Inventory2RoundedIcon from '@mui/icons-material/Inventory2Rounded';
+import CategoryRoundedIcon from '@mui/icons-material/CategoryRounded';
 import { useTranslations } from 'next-intl';
 
 import {
@@ -30,12 +37,12 @@ const AddChecklistForm = ({
 
   const categoryOptions: AppSelectOption[] = useMemo(
     () => [
-      { value: 'DOCUMENTS', label: tCat('DOCUMENTS') },
-      { value: 'CLOTHING', label: tCat('CLOTHING') },
-      { value: 'ELECTRONICS', label: tCat('ELECTRONICS') },
-      { value: 'MEDICAL', label: tCat('MEDICAL') },
-      { value: 'TASKS', label: tCat('TASKS') },
-      { value: 'OTHER', label: tCat('OTHER') },
+      { value: 'DOCUMENTS', label: tCat('DOCUMENTS'), icon: <BadgeRoundedIcon fontSize="small" /> },
+      { value: 'CLOTHING', label: tCat('CLOTHING'), icon: <CheckroomRoundedIcon fontSize="small" /> },
+      { value: 'ELECTRONICS', label: tCat('ELECTRONICS'), icon: <DevicesRoundedIcon fontSize="small" /> },
+      { value: 'MEDICAL', label: tCat('MEDICAL'), icon: <MedicalServicesRoundedIcon fontSize="small" /> },
+      { value: 'TASKS', label: tCat('TASKS'), icon: <TaskAltRoundedIcon fontSize="small" /> },
+      { value: 'OTHER', label: tCat('OTHER'), icon: <Inventory2RoundedIcon fontSize="small" /> },
     ],
     [tCat],
   );
@@ -66,7 +73,9 @@ const AddChecklistForm = ({
         label={t('checklist.categorySelect')}
         value={category}
         onChange={(e) => setCategory(e.target.value as ChecklistCategory | '')}
-        options={[{ value: '', label: t('checklist.chooseCategory') }, ...categoryOptions]}
+        options={[{ value: '', label: t('checklist.chooseCategory'), icon: <CategoryRoundedIcon fontSize="small" /> }, ...categoryOptions]}
+        mobilePresentation="dropdown"
+        showSelectedCheck
         disabled={isLoading}
         size="small"
         fullWidth

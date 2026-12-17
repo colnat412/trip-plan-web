@@ -1,10 +1,8 @@
 'use client';
 
-import { selectedSurface } from '@/base/theme/surfaces';
-
 import { Box, ButtonBase, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import AppSelectedIndicator from '@/base/components/ui/AppSelectedIndicator';
 import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
@@ -70,7 +68,7 @@ const TripCompactCard = ({ trip, isActive = false, isOwner, onSelect, onEdit, on
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
-          {isActive && <Box component="span" sx={(theme) => ({ ...selectedSurface(theme), display: 'inline-flex', p: 0.25, borderRadius: 'var(--app-radius-badge)' })}><StarRoundedIcon sx={{ fontSize: 16, flexShrink: 0 }} /></Box>}
+          {isActive && <AppSelectedIndicator />}
           <Typography noWrap title={trip.name} sx={{ fontSize: '14px', fontWeight: 700, minWidth: 0, flex: 1 }}>
             {trip.name}
           </Typography>

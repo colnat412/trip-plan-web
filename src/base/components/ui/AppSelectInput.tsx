@@ -178,9 +178,7 @@ const AppSelectInput = ({
               {option.label}
             </Box>
             {!multiple && state.selected && (
-              <CheckRoundedIcon
-                sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }}
-              />
+              <CheckRoundedIcon sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }} />
             )}
           </Box>
         );

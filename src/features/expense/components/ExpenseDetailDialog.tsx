@@ -1,12 +1,12 @@
 'use client';
 
-import { Avatar, Box, Stack, Typography, IconButton, Tooltip } from '@mui/material';
+import { Avatar, Box, Stack, Typography } from '@mui/material';
 import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   AppDialog, AppCard, AppCategoryIcon, AppFinanceRow,
-  AppMetricValue, AppSectionHeader,
+  AppMetricValue, AppSectionHeader, AppButton,
 } from '@/base/components/ui';
 import FinanceStyleProvider from '@/base/providers/FinanceStyleProvider';
 import { formatCurrency, formatDateTime, getUserInitials } from '@/base/utils';
@@ -38,51 +38,30 @@ const ExpenseDetailDialog = ({ open, expense, onClose, onEdit, onDelete, isDelet
   const payerInSplits = expense.splits?.some(split => String(split.userId) === String(expense.payerId));
 
   return (
-    <FinanceStyleProvider surface={false}>
+    <FinanceStyleProvider surface={false} enabled={false}>
       <AppDialog
-        mobilePresentation="screen"
+        mobilePresentation="sheet"
+        headerNavigation="close"
+        surface="liquid"
         open={open}
         onClose={onClose}
         closeDisabled={isDeleting}
         title={expense.title}
         titleAlign="left"
         maxWidth="sm"
-        paperSx={(theme) => {
-          const palette = theme.vars?.palette ?? theme.palette;
-          const canvas = `color-mix(in srgb, ${palette.primary.main} 6%, ${palette.background.default})`;
-          return {
-            '--app-finance-background': canvas,
-            backgroundColor: canvas,
-            '& .MuiDialogTitle-root': { minHeight: 64, py: 0, backgroundColor: canvas },
-            '& .MuiCard-root[data-expense-summary]': {
-              backgroundColor: `color-mix(in srgb, ${palette.primary.main} 5%, ${palette.background.paper})`,
-            },
-            '@media (forced-colors: active)': {
-              '--app-finance-background': 'Canvas',
-              backgroundColor: 'Canvas',
-              '& .MuiDialogTitle-root': { backgroundColor: 'Canvas' },
-              '& .MuiCard-root[data-expense-summary]': { backgroundColor: 'Canvas' },
-            },
-          };
-        }}
-        headerActions={!readOnly && (onEdit || onDelete) ? (
-          <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexShrink: 0 }}>
+        actions={!readOnly && (onEdit || onDelete) ? (
+          <Stack spacing={1.5} sx={{ width: '100%', minWidth: 0 }}>
             {onEdit && (
-              <Tooltip title={t('row.edit')}>
-                <IconButton disabled={isDeleting} aria-label={t('row.edit')} onClick={() => { onClose(); onEdit(expense); }}
-                  sx={{ width: 44, height: 44, flexShrink: 0, color: 'primary.main' }}>
-                  <AppEditIcon fontSize="small" />
-                </IconButton>
-              </Tooltip>
+              <AppButton intent="primary" startIcon={<AppEditIcon />} wrapLabel fullWidth data-dialog-action="primary"
+                disabled={isDeleting} onClick={() => { onClose(); onEdit(expense); }} sx={{ minHeight: 44 }}>
+                {t('row.edit')}
+              </AppButton>
             )}
             {onDelete && (
-              <Tooltip title={t('row.delete')}>
-                <IconButton disabled={isDeleting} aria-label={t('row.delete')} aria-busy={isDeleting || undefined}
-                  onClick={() => onDelete(expense)}
-                  sx={{ width: 44, height: 44, flexShrink: 0, color: 'error.main' }}>
-                  <DeleteOutlineRoundedIcon fontSize="small" />
-                </IconButton>
-              </Tooltip>
+              <AppButton intent="danger" startIcon={<DeleteOutlineRoundedIcon />} wrapLabel fullWidth
+                disabled={isDeleting} loading={isDeleting} onClick={() => onDelete(expense)} sx={{ minHeight: 44 }}>
+                {t('row.delete')}
+              </AppButton>
             )}
           </Stack>
         ) : undefined}

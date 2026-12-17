@@ -73,8 +73,8 @@ const useTripExpenses = ({
 
   return {
     ...query,
-    expenses: query.data?.data?.items ?? [],
-    pagination: query.data?.data?.pagination ?? null,
+    expenses: !query.isStale ? query.data?.data?.items ?? [] : [],
+    pagination: !query.isStale ? query.data?.data?.pagination ?? null : null,
   };
 };
 

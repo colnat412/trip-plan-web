@@ -13,6 +13,7 @@ import PlanEmptyState from './PlanEmptyState';
 import useDayRouteDistances from '../hooks/useDayRouteDistances';
 import SortableActivity from './SortableActivity';
 import { applyActivityOrder, moveActivity } from '../utils/activity-order';
+import useTimelineMapHighlight from '../hooks/useTimelineMapHighlight';
 
 interface DayTimelineListTimeParams { startTime: string; endTime: string }
 
@@ -34,6 +35,8 @@ export interface DayTimelineListProps {
   readOnly?: boolean;
   canDeleteActivity?: (activity: PlanActivity) => boolean;
   onReorder?: (activeId: string, overId: string) => Promise<void>;
+  highlightedActivityId?: string;
+  highlightSequence?: number;
 }
 
 const DayTimelineList = ({
@@ -51,6 +54,8 @@ const DayTimelineList = ({
   readOnly = false,
   canDeleteActivity,
   onReorder,
+  highlightedActivityId,
+  highlightSequence,
 }: DayTimelineListProps) => {
   const locale = useLocale();
   const t = useTranslations('plan.reorder');
@@ -59,6 +64,8 @@ const DayTimelineList = ({
   const [pendingOrder, setPendingOrder] = useState<string[] | null>(null);
   const [saving, setSaving] = useState(false);
   const inFlight = useRef(false);
+  const listRef = useRef<HTMLElement>(null);
+  useTimelineMapHighlight({ listRef, activityId: highlightedActivityId, sequence: highlightSequence });
   const displayed = applyActivityOrder(activities, pendingOrder);
   const enabled = !readOnly && Boolean(onReorder) && !saving && activities.length > 1;
   const sensors = useSensors(
@@ -119,6 +126,7 @@ const DayTimelineList = ({
       }}
     >
     <Box
+      ref={listRef}
       component="section"
       aria-busy={saving || undefined}
       sx={{

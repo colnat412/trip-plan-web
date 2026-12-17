@@ -62,7 +62,7 @@ const AppSelectControl = ({
   size = 'medium',
   value,
   variantType = 'form',
-  showSelectedCheck = false,
+  showSelectedCheck = true,
   onChange,
   sx,
   ...selectProps
@@ -252,9 +252,7 @@ const AppSelectControl = ({
                 <Box component="span" sx={{ minWidth: 0, whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{option.label}</Box>
               </Box>
               {!multiple && isSelected && (
-                <CheckRoundedIcon
-                  sx={{ fontSize: 16, color: 'primary.main', flexShrink: 0 }}
-                />
+                <CheckRoundedIcon sx={{ fontSize: 16, color: 'primary.main', flexShrink: 0 }} />
               )}
             </MenuItem>
           );
@@ -358,9 +356,7 @@ const AppSelectControl = ({
                 <Box component="span" sx={{ minWidth: 0, whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{option.label}</Box>
               </Box>
               {!multiple && isSelected && (
-                <CheckRoundedIcon
-                  sx={{ fontSize: 15, color: 'primary.main', flexShrink: 0 }}
-                />
+                <CheckRoundedIcon sx={{ fontSize: 15, color: 'primary.main', flexShrink: 0 }} />
               )}
             </MenuItem>
           );

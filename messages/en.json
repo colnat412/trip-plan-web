@@ -1124,6 +1124,8 @@
     "chooseDay": "Choose a trip day",
     "mapView": "Map",
     "timelineView": "Itinerary",
+    "expandTimeline": "Expand itinerary list",
+    "collapseTimeline": "Collapse itinerary list",
     "pageTitle": "Itinerary",
     "pageSubtitle": "Plan day-by-day activities and manage pre-trip preparation checklist",
     "noActiveTrip": "Please select a trip to view and manage its plan.",

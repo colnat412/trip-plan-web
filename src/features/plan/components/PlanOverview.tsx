@@ -106,6 +106,7 @@ const PlanOverview = ({
 
   const [timelineRoot, setTimelineRoot] = useState<HTMLDivElement | null>(null);
   const [selectedDayId, setSelectedDayId] = useState<string>(initialDayId);
+  const [mapSelection, setMapSelection] = useState({ id: '', sequence: 0, context: '' });
   const [addActivityOpen, setAddActivityOpen] = useState(false);
   const [aiPlannerOpen, setAiPlannerOpen] = useState(initialAiOpen);
   const [checklistOpen, setChecklistOpen] = useState(initialChecklistOpen);
@@ -428,9 +429,11 @@ const PlanOverview = ({
       <AppFloatingActionButton label={t('addActivity')} onClick={() => setAddActivityOpen(true)} />
     ) : undefined}>
       <PlanMapWorkspace
+        revealKey={`${tripId}:${activeDayId}:${mapSelection.sequence}`}
         map={(bottomInset) => !isLoading && !isStale && !planError && !activitiesError && selectedDay ? (
           <PlanMapPanel key={`plan-map:${tripId}`} activities={dayActivities}
-            loadingActivities={isLoadingActivities} destination={activeTrip.destination} bottomInset={bottomInset} />
+            loadingActivities={isLoadingActivities} destination={activeTrip.destination} bottomInset={bottomInset}
+            onSelectActivity={id => setMapSelection(previous => ({ id, sequence: previous.sequence + 1, context: `${tripId}:${activeDayId}` }))} />
         ) : null}
         navigation={!isLoading && !isStale && !planError && days.length > 0 ? (
           <PlanDayTabs days={days} selectedDayId={activeDayId}
@@ -438,7 +441,7 @@ const PlanOverview = ({
             onSelectDay={(dayId) => setSelectedDayId(dayId)} />
         ) : null}
       >
-      <Box key={`${tripId}:${activeDayId}`} ref={setTimelineRoot} role="region" aria-label={t('pageTitle')} tabIndex={0}
+      <Box key={`${tripId}:${activeDayId}`} ref={setTimelineRoot} data-plan-timeline-scroll role="region" aria-label={t('pageTitle')} tabIndex={0}
         sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, minWidth: 0,
           overflowY: 'auto', overflowX: 'hidden', overscrollBehaviorY: 'contain', scrollbarGutter: 'stable',
           gap: 1.5, px: 1, pb: theme => ({
@@ -513,6 +516,8 @@ const PlanOverview = ({
               <DayTimelineList
                 key={`${tripId}:${selectedDay?.id}`}
                 activities={dayActivities}
+                highlightedActivityId={mapSelection.context === `${tripId}:${activeDayId}` ? mapSelection.id : ''}
+                highlightSequence={mapSelection.sequence}
                 onReorder={canWrite && !isLoadingRoute && !optimizeDialogOpen && !planError ? handleReorderActivities : undefined}
                 currency={
                   overview?.baseCurrency ?? activeTrip?.baseCurrency ?? 'VND'

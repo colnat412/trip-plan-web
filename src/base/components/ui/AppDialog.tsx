@@ -24,6 +24,7 @@ import AppPageLoadingProvider from '@/base/providers/AppPageLoadingProvider';
 import { contentColumn } from '@/base/theme/content-layout';
 import AppMascot from './AppMascot';
 import AppDialogSlide from './AppDialogSlide';
+import AppSheetHandle from './AppSheetHandle';
 import AppBackHeader from './AppBackHeader';
 import { useFinanceStyle } from '@/base/providers/FinanceStyleProvider';
 import { financeStyles } from '@/base/theme/finance';
@@ -35,6 +36,7 @@ export interface AppDialogProps {
   onClose: () => void;
   onBack?: () => void;
   title: string;
+  titleAdornment?: ReactNode;
   description?: string;
   icon?: ReactNode;
   children: ReactNode;
@@ -67,6 +69,7 @@ const AppDialog = ({
   onClose,
   onBack,
   title,
+  titleAdornment,
   description,
   icon,
   children,
@@ -101,6 +104,7 @@ const AppDialog = ({
   const isSheet = isMobile && !fullScreen && mobilePresentation === 'sheet';
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const draftChecks = useRef(new Set<() => boolean>());
+  const paperRef = useRef<HTMLDivElement>(null);
   const [discardOpen, setDiscardOpen] = useState(false);
   const registerDraft = useCallback((check: () => boolean) => {
     draftChecks.current.add(check);
@@ -176,12 +180,13 @@ const AppDialog = ({
             } : undefined,
           },
           paper: {
+            ref: paperRef,
             ...(surface === 'glass' ? { 'data-liquid-skip': true } : {}),
             ...(surface === 'liquid' || (isSheet && surface !== 'glass') ? { 'data-liquid-dialog': '' } : {}),
             sx: [{
               borderRadius: fullScreen ? 0 : 'var(--app-radius-dialog)',
               p: 0,
-              ...(finance && {
+              ...(finance && surface !== 'liquid' && {
                 ...financeStyles(theme),
                 backgroundImage: 'none',
                 backdropFilter: 'none',
@@ -208,13 +213,16 @@ const AppDialog = ({
                 },
               }),
               ...(isSheet && {
-                backgroundColor: (theme.vars?.palette ?? theme.palette).background.paper,
-                backgroundImage: 'none',
-                backdropFilter: 'none', WebkitBackdropFilter: 'none',
-                '@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': {
+                '--app-dialog-header-height': '36px',
+                ...(surface !== 'liquid' && {
                   backgroundColor: (theme.vars?.palette ?? theme.palette).background.paper,
+                  backgroundImage: 'none',
                   backdropFilter: 'none', WebkitBackdropFilter: 'none',
-                },
+                  '@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': {
+                    backgroundColor: (theme.vars?.palette ?? theme.palette).background.paper,
+                    backdropFilter: 'none', WebkitBackdropFilter: 'none',
+                  },
+                }),
                 // Fit content from the bottom; long sheets leave the page visible above.
                 m: 0,
                 width: '100%',
@@ -260,7 +268,14 @@ const AppDialog = ({
                   ml: 0,
                 },
               }),
-            }, ...(surface === 'glass' && !fullScreen ? [{
+            }, ...(surface === 'liquid' && !fullScreen ? [{
+              ...glassSurface(theme, 'overlay', { opacity: 82, blur: 18 }),
+              '--lg-panel-fill': `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).background.paper} 82%, transparent)`,
+              '--lg-glass-blur': '18px',
+              '& .MuiDialogTitle-root, & .MuiDialogContent-root, & .MuiDialogActions-root': {
+                backgroundColor: 'transparent', backgroundImage: 'none',
+              },
+            }] : []), ...(surface === 'glass' && !fullScreen ? [{
               ...glassSurface(theme, 'overlay'),
               '& .MuiDialogTitle-root, & .MuiDialogContent-root, & .MuiDialogActions-root': {
                 backgroundColor: 'transparent', backgroundImage: 'none',
@@ -273,9 +288,7 @@ const AppDialog = ({
         }}
       >
         {isSheet && (
-          <Box aria-hidden="true" sx={{ display: 'flex', justifyContent: 'center', pt: 1.5, flexShrink: 0 }}>
-            <Box sx={{ width: 36, height: 4, borderRadius: 'var(--app-radius-pill)', bgcolor: 'text.disabled' }} />
-          </Box>
+          <AppSheetHandle targetRef={paperRef} onDismiss={requestClose} label={closeLabel ?? t('close')} disabled={closeDisabled || hideCloseButton} />
         )}
         {hideHeader ? (
           <Box sx={visuallyHidden}>
@@ -286,14 +299,15 @@ const AppDialog = ({
           component="div"
           sx={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            gap: 1, px: 2, py: fullScreen || titleAlign === 'left' || onBack ? 0 : 0.75,
+            gap: 1, px: 2, py: isSheet || fullScreen || titleAlign === 'left' || onBack ? 0 : 0.75,
             minHeight: 'var(--app-dialog-header-height)', flexShrink: 0,
-            ...(isSheet && { backgroundColor: 'background.paper', borderBottom: 0 }),
+            ...(isSheet && { backgroundColor: surface === 'liquid' ? 'transparent' : 'background.paper', borderBottom: 0 }),
           }}
         >
           {headerNavigation === 'back' && (fullScreen || titleAlign === 'left' || onBack) ? (
             <AppBackHeader
               title={title}
+              titleAdornment={titleAdornment}
               titleAlign={titleAlign}
               actions={headerActions}
               description={description}
@@ -316,10 +330,14 @@ const AppDialog = ({
                   }}>{icon}</Box>
                 )}
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Typography id={titleId} component="h2" noWrap title={title} sx={{
-                    fontFamily: 'var(--font-display)', fontSize: { xs: '17px', sm: '18px' },
-                    fontWeight: 600, color: 'text.primary',
-                  }}>{title}</Typography>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
+                    <Typography id={titleId} component="h2" noWrap title={title} sx={{
+                      minWidth: 0,
+                      fontFamily: 'var(--font-display)', fontSize: { xs: '17px', sm: '18px' },
+                      fontWeight: 600, color: 'text.primary',
+                    }}>{title}</Typography>
+                    {titleAdornment && <Box sx={{ display: 'inline-flex', flexShrink: 0 }}>{titleAdornment}</Box>}
+                  </Stack>
                   {description && (
                     <Typography id={descriptionId} variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.4, overflowWrap: 'anywhere' }}>
                       {description}
@@ -348,7 +366,7 @@ const AppDialog = ({
           sx={{
             p: 2,
             // MUI removes top padding immediately after DialogTitle; keep one shared inset.
-            '.MuiDialogTitle-root + &': { pt: 2 },
+            '.MuiDialogTitle-root + &': { pt: isSheet ? 1 : 2 },
             display: 'flex',
             flexDirection: 'column',
             gap: FORM_SPACING,

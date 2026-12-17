@@ -35,7 +35,9 @@ const EditActivityDialog = ({
 
   return (
     <AppDialog
-      mobilePresentation="screen"
+      mobilePresentation="sheet"
+      headerNavigation="close"
+      surface="liquid"
       protectChanges
       open={open}
       closeDisabled={isLoading || saving}

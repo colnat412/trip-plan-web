@@ -113,33 +113,36 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                 </text>
               </svg>
             </Box>
-            <Box component="ul" sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75,
+            <Box component="ul" sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 0.75,
               p: 0, m: 0, listStyle: 'none', width: '100%', minWidth: 0 }}>
               {categories.map(item => {
                 const selected = selectedItem?.category === item.category;
+                const categoryConfig = CATEGORY_CONFIG[item.category] || CATEGORY_CONFIG.OTHER;
                 const overAmount = item.limitAmount > 0 ? Math.max(0, item.spentAmount - item.limitAmount) : 0;
                 const details = t('categorySummary', { category: label(item.category), spent: money(item.spentAmount),
                   budget: item.limitAmount > 0 ? money(item.limitAmount) : t('notSet') });
                 const accessibleLabel = `${details}${overAmount > 0 ? `. ${t('overBudget', { amount: money(overAmount) })}` : ''}`;
                 return (
-                  <Box component="li" key={item.category} sx={{ flex: '0 1 calc(50% - 3px)', minWidth: 0 }}>
-                    <AppButton data-liquid-skip intent="text" fullWidth disableRipple aria-pressed={selected} aria-label={accessibleLabel} title={accessibleLabel}
+                  <Box component="li" key={item.category} sx={{ display: 'flex', minWidth: 0 }}>
+                    <AppButton data-liquid-skip intent="text" selected={selected} fullWidth disableRipple aria-pressed={selected} aria-label={accessibleLabel} title={accessibleLabel}
                       onClick={() => toggleCategory(item.category)}
-                      sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 0.5, minHeight: 44,
-                        px: 1, py: 0.5, color: 'text.primary', bgcolor: selected ? 'action.selected' : 'action.hover',
-                        border: 1, borderColor: 'divider', boxShadow: 'none',
-                        borderRadius: 'var(--app-radius-control)',
-                        '&:hover': { bgcolor: 'action.selected', borderColor: 'divider', boxShadow: 'none' },
-                        '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 } }}>
-                      <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flex: '1 1 56px', minWidth: 0 }}>
-                        <Box component="span" sx={{ width: 8, height: 8, borderRadius: 'var(--app-radius-detail)', flexShrink: 0,
-                          bgcolor: (CATEGORY_CONFIG[item.category] || CATEGORY_CONFIG.OTHER).color }} />
-                        <Box component="span" sx={{ flex: 1, minWidth: 0, fontSize: '12px', color: 'text.primary', textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label(item.category)}</Box>
+                      sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center',
+                        gap: 0.5, minHeight: 44, minWidth: 0, px: 1, py: 0.5,
+                        borderWidth: 1, borderStyle: 'solid', borderRadius: 'var(--app-radius-control)',
+                        ...(!selected && { color: 'text.primary', bgcolor: 'background.paper', borderColor: 'divider',
+                          '&:hover': { bgcolor: 'action.hover', borderColor: 'divider' } }),
+                      }}>
+                      <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
+                        <Box component="span" aria-hidden="true" sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                          width: 20, height: 20, flexShrink: 0, color: selected ? 'inherit' : categoryConfig.color,
+                          '& .MuiSvgIcon-root': { fontSize: 18 } }}>{categoryConfig.icon}</Box>
+                        <Box component="span" sx={{ flex: 1, minWidth: 0, fontSize: '12px', fontWeight: selected ? 700 : 600,
+                          color: 'inherit', textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label(item.category)}</Box>
                       </Box>
                       <Box component="span" sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 0.75,
                         minWidth: 0, maxWidth: '100%', fontVariantNumeric: 'tabular-nums' }}>
-                        <Box component="span" sx={[{ fontSize: '12px', fontWeight: 700, textAlign: 'right', whiteSpace: 'normal', overflowWrap: 'anywhere' },
-                          amountTextSx(overAmount > 0)]}>{compactMoney(item.spentAmount)}</Box>
+                        <Box component="span" sx={[{ fontSize: '12px', fontWeight: 700, textAlign: 'right', whiteSpace: 'nowrap' },
+                          selected ? { color: 'inherit' } : amountTextSx(overAmount > 0)]}>{compactMoney(item.spentAmount)}</Box>
                       </Box>
                     </AppButton>
                   </Box>

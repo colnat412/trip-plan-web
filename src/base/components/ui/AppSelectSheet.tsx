@@ -83,7 +83,7 @@ export default function AppSelectSheet(props: AppSelectSheetProps) {
               {multiple && <AppSelectOptionCheckbox checked={selected} disabled={props.disabled || props.readOnly} />}
               {option.icon}
               <Box component="span" sx={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{option.label}</Box>
-              {!multiple && selected && <CheckRoundedIcon sx={{ color: 'primary.main', fontSize: 20, flexShrink: 0 }} />}
+              {!multiple && selected && <CheckRoundedIcon sx={{ fontSize: 20, color: 'primary.main', flexShrink: 0 }} />}
             </MenuItem>;
           })}
         </MenuList>

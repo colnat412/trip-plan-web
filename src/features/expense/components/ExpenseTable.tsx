@@ -350,7 +350,7 @@ const ExpenseTable = ({
       header={
         <AppSectionHeader
           title={tTable('titleLabel')}
-          count={totalElements}
+          count={isLoading ? undefined : totalElements}
           stackActionsOnMobile
           sx={{
             px: 0,

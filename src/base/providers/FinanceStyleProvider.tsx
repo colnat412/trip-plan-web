@@ -8,12 +8,12 @@ import { financeStyles } from '@/base/theme/finance';
 const FinanceStyleContext = createContext(false);
 export const useFinanceStyle = () => useContext(FinanceStyleContext);
 
-interface FinanceStyleProviderProps { children: ReactNode; surface?: boolean }
+interface FinanceStyleProviderProps { children: ReactNode; surface?: boolean; enabled?: boolean }
 
-export default function FinanceStyleProvider({ children, surface = true }: FinanceStyleProviderProps) {
+export default function FinanceStyleProvider({ children, surface = true, enabled = true }: FinanceStyleProviderProps) {
   return (
-    <FinanceStyleContext.Provider value={true}>
-      {surface ? (
+    <FinanceStyleContext.Provider value={enabled}>
+      {surface && enabled ? (
         <Box data-finance-surface sx={(theme) => ({ ...financeStyles(theme, false), ...contentColumn, width: '100%' })}>
           {children}
         </Box>

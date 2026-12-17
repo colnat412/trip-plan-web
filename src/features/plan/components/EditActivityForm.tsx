@@ -185,7 +185,7 @@ const EditActivityForm = ({
         <Box
           sx={{
             display: 'flex',
-            flexDirection: { xs: 'column', sm: 'row' },
+            flexDirection: 'row',
             gap: 2,
           }}
         >
@@ -193,6 +193,7 @@ const EditActivityForm = ({
             <AppSelect
               disabled={busy}
               label={tDialog('categoryLabel')}
+              mobilePresentation="dropdown"
               value={category}
               onChange={(e) => setCategory(e.target.value as ActivityCategory)}
               options={categoryOptions}
@@ -203,6 +204,7 @@ const EditActivityForm = ({
             <AppSelect
               disabled={busy}
               label={tDialog('statusLabel')}
+              mobilePresentation="dropdown"
               value={status}
               onChange={(e) => setStatus(e.target.value as ActivityStatus)}
               options={statusOptions}
@@ -211,28 +213,23 @@ const EditActivityForm = ({
           </Box>
         </Box>
 
-        <AppTimePicker
-          mode="range"
-          label={tDialog('timeRangeLabel')}
-          value={[startTime, endTime]}
-          disabled={busy}
-          error={!!timeError}
-          helperText={timeError}
-          onChange={([start, end]) => {
-            setStartTime(start);
-            setEndTime(end);
-            if (timeError) setTimeError('');
-          }}
-        />
-
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 2,
-          }}
-        >
-          <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={{ display: 'flex', gap: 2, minWidth: 0, alignItems: 'flex-start' }}>
+          <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
+            <AppTimePicker
+              mode="range"
+              label={tDialog('timeRangeLabel')}
+              value={[startTime, endTime]}
+              disabled={busy}
+              error={!!timeError}
+              helperText={timeError}
+              onChange={([start, end]) => {
+                setStartTime(start);
+                setEndTime(end);
+                if (timeError) setTimeError('');
+              }}
+            />
+          </Box>
+          <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
             <LocationAutocompleteInput
               destination={destination}
               disabled={busy}
@@ -243,18 +240,18 @@ const EditActivityForm = ({
               fullWidth
             />
           </Box>
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <AppNumberInput
-              emphasis="primary"
-              disabled={busy}
-              label={tDialog('estimatedCostLabel')}
-              value={estimatedCost}
-              onValueChange={(val) => setEstimatedCost(val)}
-              currencySuffix={tripCurrency}
-              fullWidth
-            />
-          </Box>
         </Box>
+        <AppNumberInput
+          emphasis="primary"
+          size="small"
+          disabled={busy}
+          label={tDialog('estimatedCostLabel')}
+          value={estimatedCost}
+          onValueChange={(val) => setEstimatedCost(val)}
+          currencySuffix={tripCurrency}
+          fullWidth
+          sx={{ gap: 0.5, '& .MuiInputLabel-root': { fontSize: 13, fontWeight: 500 } }}
+        />
 
         <AppTextArea
           disabled={busy}
