@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { Box, ButtonBase, Tooltip } from '@mui/material';
+import { Box, ButtonBase, Tooltip, Typography } from '@mui/material';
 import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 import { useTranslations } from 'next-intl';
-import { isAppNavigationActive, MOBILE_PRIMARY_NAVIGATION_ITEMS, DESKTOP_NAV_BREAKPOINT } from './navigation/config';
+import { isMobileNavigationActive, MOBILE_PRIMARY_NAVIGATION_ITEMS, DESKTOP_NAV_BREAKPOINT } from './navigation/config';
 import { navigationGlassSurface, bottomNavigationAction } from '@/base/theme/navigation-materials';
 import AppCreateTripButton from './AppCreateTripButton';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
@@ -17,6 +17,7 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
   const t = useTranslations('navigation');
   const workspaceAction = ['/plan', '/expenses', '/settlement'].includes(pathname);
   const items = MOBILE_PRIMARY_NAVIGATION_ITEMS.filter(item => !guest || item.id !== 'profile');
+  const activeIndex = items.findIndex(item => isMobileNavigationActive(pathname, item));
   return <Box component="nav" data-liquid-skip aria-label={t('main')} sx={(theme) => ({
     position: 'fixed', insetInline: 0, bottom: 0, zIndex: theme.zIndex.appBar,
     display: 'flex', justifyContent: 'center', pointerEvents: 'none',
@@ -25,26 +26,44 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
   })}>
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, width: '100%', minWidth: 0, maxWidth: 400, pointerEvents: 'auto' }}>
       <Box sx={(theme) => ({ ...navigationGlassSurface(theme),
-        display: 'flex', alignItems: 'stretch',
+        position: 'relative', isolation: 'isolate', display: 'flex', alignItems: 'stretch',
         flex: 1, minWidth: 0, height: 56, boxSizing: 'border-box', p: 0.5 })}>
-        {items.map(item => {
+        <Box aria-hidden="true" data-bottom-navigation-indicator sx={theme => ({
+          position: 'absolute', left: 4, top: 4, bottom: 4, pointerEvents: 'none',
+          width: `calc((100% - 8px) / ${items.length + 1} * 2)`,
+          transform: `translateX(${Math.max(0, activeIndex) * 50}%)`, opacity: activeIndex >= 0 ? 1 : 0,
+          borderRadius: 'var(--app-radius-pill)',
+          backgroundColor: `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).background.paper} 55%, transparent)`,
+          boxShadow: `inset 0 1px 2px color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).common.white} 60%, transparent)`,
+          transition: 'transform 320ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease',
+          '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+          '@media (forced-colors: active)': { backgroundColor: 'Highlight', boxShadow: 'none' },
+        })} />
+        {items.map((item, index) => {
           const label = t(`mobile.${item.id === 'profile' ? 'settings' : item.id}`);
-          const active = isAppNavigationActive(pathname, item);
+          const active = index === activeIndex;
           return <Tooltip key={item.id} title={label}><ButtonBase component={Link} href={item.href} disableRipple
             onNavigate={(event: Parameters<NonNullable<import('next/link').LinkProps['onNavigate']>>[0]) => { if (navigate) { event.preventDefault(); navigate(item.href); } }}
-            data-guide={`nav-${item.id}`} aria-label={label} aria-current={active ? 'page' : undefined}
-            sx={(theme) => ({ flex: '1 1 0', minWidth: 44, minHeight: 44,
+            data-guide={`nav-${item.id}`} aria-label={label} aria-current={active ? pathname === item.href ? 'page' : 'location' : undefined}
+            sx={{ position: 'relative', zIndex: 1, flex: active ? '2 1 0' : '1 1 0', minWidth: 44, minHeight: 44,
+              gap: active ? 0.5 : 0,
               borderRadius: 'var(--app-radius-pill)', cornerShape: 'round',
               color: active ? 'primary.main' : 'text.secondary',
-              bgcolor: active ? `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).background.paper} 55%, transparent)` : 'transparent',
-              boxShadow: active ? `inset 0 1px 2px color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).common.white} 60%, transparent)` : 'none',
+              bgcolor: 'transparent',
               WebkitTapHighlightColor: 'transparent',
               '& > svg': { flexShrink: 0, fontSize: 24 },
-              transition: 'color 180ms ease, background-color 180ms ease',
+              transition: 'flex-grow 320ms cubic-bezier(0.2, 0, 0, 1), gap 320ms cubic-bezier(0.2, 0, 0, 1), color 180ms ease',
               '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
               '&:hover': { bgcolor: 'action.hover' }, '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
-              '@media (forced-colors: active)': { bgcolor: active ? 'Highlight' : 'Canvas', color: active ? 'HighlightText' : 'CanvasText' },
-            })}>{item.id === 'profile' ? <SettingsOutlinedIcon /> : item.icon}</ButtonBase></Tooltip>;
+              '@media (forced-colors: active)': { color: active ? 'HighlightText' : 'CanvasText' },
+            }}>{item.id === 'profile' ? <SettingsOutlinedIcon /> : item.icon}
+              <Typography component="span" aria-hidden={!active} noWrap sx={{
+                maxWidth: active ? 104 : 0, minWidth: 0, overflow: 'hidden', opacity: active ? 1 : 0,
+                fontSize: 12, fontWeight: 600, lineHeight: 1.4,
+                transition: 'max-width 320ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease',
+                '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+              }}>{label}</Typography>
+            </ButtonBase></Tooltip>;
         })}
       </Box>
       {!guest && <Box sx={theme => ({ display: 'flex', flexShrink: 0, ...bottomNavigationAction(theme) })}>

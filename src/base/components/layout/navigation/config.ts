@@ -61,3 +61,9 @@ export const isAppNavigationActive = (pathname: string, item: AppNavigationItem)
   (item.id === 'overview' && pathname === '/') ||
   (item.id === 'templates' && (pathname === '/templates' || pathname.startsWith('/templates/'))) ||
   (item.id === 'profile' && isProfilePath(pathname));
+
+export const isMobileNavigationActive = (pathname: string, item: AppNavigationItem): boolean =>
+  isAppNavigationActive(pathname, item) ||
+  (item.id === 'trips' && ['/plan', '/expenses', '/settlement', '/notes', '/export/plan'].some(
+    route => pathname === route || pathname.startsWith(`${route}/`),
+  ));
