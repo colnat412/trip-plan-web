@@ -315,6 +315,7 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
         </Box>}
       {hasAmount && (
         <AppAmountRatio
+          inheritColor={selected}
           amount={Number(activity.actualSpent ?? 0)}
           total={activity.estimatedCost > 0 ? activity.estimatedCost : null}
           currency={currency}

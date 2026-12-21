@@ -17,7 +17,6 @@ import type { TripNote } from '../types';
 import TripNoteForm from './TripNoteForm';
 import TripNoteImage from './TripNoteImage';
 import TripNoteHistoryDialog from './TripNoteHistoryDialog';
-import { DETAIL_CONTENT_WIDTH } from '@/base/theme/layout';
 
 interface TripNotesPanelProps { tripId: string }
 
@@ -92,9 +91,9 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
         setAtBottom(near);
         if (near || atBottom) setLastSeenId(newestId);
       }}
-      sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: '1 1 0', minHeight: 0,
+      sx={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0,
         overflowY: 'auto', overscrollBehaviorY: 'contain', scrollbarGutter: 'stable', p: { xs: 1.5, md: 2 } }}>
-      <Stack spacing={1.5} sx={{ width: '100%', maxWidth: DETAIL_CONTENT_WIDTH, flex: query.items.length === 0 ? '1 0 auto' : '0 0 auto' }}>
+      <Stack spacing={1.5} sx={{ width: '100%', flex: query.items.length === 0 ? '1 0 auto' : '0 0 auto' }}>
         {query.hasNextPage && <AppButton intent="text" disabled={query.busy} loading={query.isFetchingNextPage}
           onClick={() => {
             const list = listRef.current;
@@ -145,8 +144,8 @@ function TripNotesPanel({ tripId }: TripNotesPanelProps) {
       </Stack>
     </Box>
     {!atBottom && newestId !== lastSeenId && <AppButton intent="secondary" size="small" onClick={scrollToLatest} sx={{ alignSelf: 'center', flexShrink: 0 }}>{t('newMessages')}</AppButton>}
-    <Box sx={{ display: 'flex', justifyContent: 'center', flexShrink: 0, borderTop: 1, borderColor: 'divider', p: { xs: 1, md: 1.5 } }}>
-    <Box sx={{ width: '100%', maxWidth: DETAIL_CONTENT_WIDTH, minWidth: 0 }}>
+    <Box sx={{ display: 'flex', flexShrink: 0, borderTop: 1, borderColor: 'divider', p: { xs: 1, md: 1.5 } }}>
+    <Box sx={{ width: '100%', minWidth: 0 }}>
       <TripNoteForm busy={query.busy} onSubmit={async draft => {
         try { await query.create.mutateAsync(draft); }
         catch (error) { setFailure(true); throw error; }

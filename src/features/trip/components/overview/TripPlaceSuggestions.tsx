@@ -84,13 +84,13 @@ const TripPlaceSuggestions = ({
 
   if (!suggestions.length && !discovery.loading && !discovery.error) return null;
 
+  const sectionTitle = t('title', { destination: trip.destination });
+
   return (
     <>
       <Box component="section" sx={{ minWidth: 0 }}>
         <Stack spacing={2}>
-          <AppSectionHeader
-            title={t('title', { destination: trip.destination })}
-          />
+          <AppSectionHeader title={sectionTitle} truncateTitle />
           {!suggestions.length ? (
             discovery.loading ? (
               <AppLoadingState local />
@@ -104,7 +104,7 @@ const TripPlaceSuggestions = ({
           ) : (
             <Box
               role="region"
-              aria-label={t('title', { destination: trip.destination })}
+              aria-label={sectionTitle}
               tabIndex={0}
               sx={{
                 display: 'flex',

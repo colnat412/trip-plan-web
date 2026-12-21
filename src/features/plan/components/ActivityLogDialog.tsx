@@ -36,7 +36,6 @@ const ACTION_CONFIGS = {
     icon: <AddCircleRoundedIcon sx={{ fontSize: '13px' }} />,
   },
   UPDATED: {
-    label: 'Chỉnh sửa',
     bg: 'color-mix(in srgb, var(--mui-palette-primary-main) 10%, transparent)',
     color: 'var(--mui-palette-primary-main)',
     borderColor: 'color-mix(in srgb, var(--mui-palette-primary-main) 25%, transparent)',
@@ -265,7 +264,7 @@ const ActivityLogDialog = ({
                       <Chip
                         size="small"
                         icon={actionCfg.icon}
-                        label={actionCfg.label}
+                        label={'label' in actionCfg ? actionCfg.label : t('activityLog.updated')}
                         sx={{
                           height: 24,
                           fontSize: '11px',

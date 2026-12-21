@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { Avatar, Box, Stack, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
@@ -22,6 +22,7 @@ import ExpenseMobileRow from './ExpenseMobileRow';
 
 export interface ExpenseTableProps {
   expenses: Expense[];
+  pageCurrency?: string;
   dailyTotals?: DailySpending[];
   isLoading?: boolean;
   isFetching?: boolean;
@@ -39,6 +40,7 @@ export interface ExpenseTableProps {
 
 const ExpenseTable = ({
   expenses,
+  pageCurrency,
   dailyTotals,
   isLoading,
   isFetching = false,
@@ -57,6 +59,10 @@ const ExpenseTable = ({
   const locale = useLocale();
   const { user } = useUserContext();
   const tTable = useTranslations('expense.table');
+  const money = useCallback((amount: number, currency: string) => {
+    const code = currency?.trim().toUpperCase() || 'VND';
+    return formatCurrency(amount, code, locale, code !== pageCurrency);
+  }, [locale, pageCurrency]);
 
   const page = pagination?.page ?? 0;
   const size = pagination?.size ?? 10;
@@ -94,7 +100,7 @@ const ExpenseTable = ({
                     fontVariantNumeric: 'tabular-nums',
                   }}
                 >
-                  {formatCurrency(day.amount, day.currency, locale)}
+                  {money(day.amount, day.currency)}
                 </Box>
               ))}
           </Typography>
@@ -263,12 +269,12 @@ const ExpenseTable = ({
               fontFamily: 'var(--font-mono)',
             }}
           >
-            {formatCurrency(expense.amount, expense.currency)}
+            {money(expense.amount, expense.currency)}
           </Typography>
         ),
       },
     ],
-    [t, tTable, onViewDetail, user, dailyTotals, locale],
+    [t, tTable, onViewDetail, user, dailyTotals, money],
   );
 
   return (
@@ -330,12 +336,12 @@ const ExpenseTable = ({
                       fontVariantNumeric: 'tabular-nums',
                     }}
                   >
-                    {formatCurrency(day.amount, day.currency, locale)}
+                    {money(day.amount, day.currency)}
                   </Typography>
                 ))}
             </Stack>
           )}
-          <ExpenseMobileRow expense={expense} onViewDetail={onViewDetail} />
+          <ExpenseMobileRow expense={expense} amountText={money(expense.amount, expense.currency)} onViewDetail={onViewDetail} />
         </Box>
       )}
       data={expenses}

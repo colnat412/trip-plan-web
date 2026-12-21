@@ -2,9 +2,11 @@
 
 import AppErrorState from '@/base/components/ui/AppErrorState';
 import AppLoadingState from '@/base/components/ui/AppLoadingState';
+import AttachMoneyRoundedIcon from '@mui/icons-material/AttachMoneyRounded';
+import NorthEastRoundedIcon from '@mui/icons-material/NorthEastRounded';
 
 import { useState } from 'react';
-import { Box, Typography, Stack } from '@mui/material';
+import { Box, SvgIcon, Stack, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -12,6 +14,7 @@ import {
   AppCard,
   AppEmptyState,
   AppFloatingActionButton,
+  AppMetricValue,
   AppPageContainer,
   AppPageHeader,
   AppToast,
@@ -277,9 +280,12 @@ const ExpenseOverview = () => {
     );
   }
 
-  const budgetLabel = !summary ? '—' : summary.totalBudget > 0
-    ? formatCurrency(summary.totalBudget, summary.currency || activeTrip.baseCurrency, locale)
-    : t('metrics.noLimit');
+  const currency = (summary?.currency || activeTrip.baseCurrency).trim().toUpperCase() || 'VND';
+  const budgetMetrics = summary ? [
+    { id: 'budget', label: t('spendingChart.budget'),
+      amount: summary.totalBudget > 0 ? summary.totalBudget : null },
+    { id: 'spent', label: t('metrics.actualSpent'), amount: summary.actualSpent },
+  ] : [];
 
   return (
     <AppPageContainer
@@ -291,30 +297,75 @@ const ExpenseOverview = () => {
         />
       ) : undefined}
     >
-      <AppPageHeader
-        title={t('pageTitle')}
-        titleActions={canManage ? (
-          <AppButton
-            intent="text"
-            aria-label={t('setBudget')}
-            title={t('setBudget')}
-            onClick={() => setSetBudgetOpen(true)}
-            disabled={!summary || isSummaryLoading || isSummaryStale || isSettingBudget}
-            sx={{ minHeight: 44, minWidth: 0, maxWidth: '60vw', fontSize: { xs: 14, sm: 18 }, fontWeight: 700, overflowWrap: 'anywhere' }}
-          >
-            {t('budgetTotal', { amount: budgetLabel })}
-          </AppButton>
-        ) : (
-          <Typography title={t('metrics.totalBudget')} sx={{ color: 'primary.main', fontSize: { xs: 14, sm: 18 }, fontWeight: 700, maxWidth: '60vw', overflowWrap: 'anywhere' }}>
-            {t('budgetTotal', { amount: budgetLabel })}
-          </Typography>
-        )}
-      />
+      <AppPageHeader title={t('pageTitle')} titleActions={
+        <Typography component="span" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 600 }}>
+          {currency}
+        </Typography>
+      } />
 
       <AppCard component="section"
         sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: 2 }}
-        contentSx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+        contentSx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}
       >
+        {summary && (
+          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 1,
+            width: '100%', maxWidth: { sm: 440 }, alignSelf: 'center' }}>
+            {budgetMetrics.map(({ id, label, amount }) => {
+              const isBudget = id === 'budget';
+              const editable = isBudget && canManage;
+              const fullValue = amount == null ? t('metrics.noLimit') : formatCurrency(amount, currency, locale);
+              const amountText = amount == null ? fullValue : formatCurrency(amount, currency, locale, false);
+              const MetricIcon = isBudget ? AttachMoneyRoundedIcon : NorthEastRoundedIcon;
+              const content = (
+                <Stack component="span" sx={{ width: '100%', minWidth: 0, gap: 1,
+                  paddingInlineStart: 0.25, paddingInlineEnd: 1, py: 0,
+                  alignItems: 'flex-start', justifyContent: 'center', textAlign: 'start' }}>
+                  <Stack component="span" direction="row" useFlexGap spacing={0.5}
+                    sx={{ alignItems: 'center', width: '100%', minHeight: 14, minWidth: 0 }}>
+                    <MetricIcon aria-hidden="true" sx={{ fontSize: 12, flexShrink: 0, color: isBudget ? 'primary.main' : 'text.secondary' }} />
+                    <Typography component="span" noWrap title={label}
+                      sx={{ color: 'text.secondary', fontSize: 11, fontWeight: 500, lineHeight: '14px', minWidth: 0 }}>
+                      {label}
+                    </Typography>
+                    {editable && <SvgIcon aria-hidden="true" sx={{ fontSize: 14, color: 'primary.main', flexShrink: 0 }}>
+                      <path d="M13 21h8M4 16l-1 5 5-1L20 8a2.8 2.8 0 0 0-4-4L4 16Zm10-10 4 4"
+                        fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </SvgIcon>}
+                  </Stack>
+                  <AppMetricValue sx={{ color: isBudget ? 'primary.main' : 'text.primary',
+                    fontSize: 14, fontWeight: 700, lineHeight: '18px' }}>{amountText}</AppMetricValue>
+                </Stack>
+              );
+              return (
+                <AppCard key={id} variant="outlined" data-finance-custom-surface
+                  sx={theme => {
+                    const palette = theme.vars?.palette ?? theme.palette;
+                    return { minWidth: 0, minHeight: 46, display: 'flex', p: 0, ...(isBudget && {
+                      borderColor: `color-mix(in srgb, ${palette.primary.main} 34%, ${palette.divider})`,
+                    }) };
+                  }}
+                  contentSx={{ display: 'flex', alignItems: 'stretch', borderRadius: 'inherit' }}>
+                  {editable ? (
+                    <AppButton data-liquid-skip intent="text" size="small" fullWidth wrapLabel disableRipple
+                      aria-label={`${label}: ${fullValue}. ${t('setBudget')}`}
+                      title={t('setBudget')} onClick={() => setSetBudgetOpen(true)}
+                      disabled={isSummaryLoading || isSummaryStale || isSettingBudget}
+                      sx={{ minWidth: 0, p: 0, paddingInline: 0, border: 0, borderRadius: 'inherit',
+                        '&.Mui-focusVisible': { outlineOffset: -2 },
+                        '&:hover': { backgroundColor: 'transparent' },
+                        '&:active': {
+                          backdropFilter: 'blur(8px)',
+                          '@media (prefers-reduced-transparency: reduce), (forced-colors: active)': { backdropFilter: 'none' },
+                        },
+                      }}>
+                      {content}
+                    </AppButton>
+                  ) : content}
+                </AppCard>
+              );
+            })}
+          </Box>
+        )}
         {summary?.categoryBreakdown && (
           <Stack spacing={1.5} sx={{ minWidth: 0, flex: { xl: '1 1 0' },
             py: { xl: 1 }, justifyContent: 'center' }}>
@@ -322,7 +373,7 @@ const ExpenseOverview = () => {
               compact
               key={String(tripId)}
               breakdown={summary.categoryBreakdown}
-              currency={summary.currency || activeTrip.baseCurrency}
+              currency={currency}
               totalBudget={summary.totalBudget}
             />
             {SHOW_CATEGORY_BUDGET_DETAILS && summary.categoryBreakdown.some(
@@ -343,7 +394,8 @@ const ExpenseOverview = () => {
                 </Box>
                 <CategorySpendingList
                   breakdown={summary.categoryBreakdown}
-                  currency={summary.currency || activeTrip.baseCurrency}
+                  currency={currency}
+                  showCurrency={false}
                   onOpenSetBudget={
                     canManage ? () => setSetBudgetOpen(true) : undefined
                   }
@@ -357,6 +409,7 @@ const ExpenseOverview = () => {
       <AppCard component="section" sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: { xs: 1, sm: 2 } }}>
         <ExpenseTable
           expenses={expenses}
+          pageCurrency={currency}
           dailyTotals={summary?.dailyTotals}
           isLoading={isExpensesLoading || isExpensesStale}
           isFetching={isExpensesFetching}

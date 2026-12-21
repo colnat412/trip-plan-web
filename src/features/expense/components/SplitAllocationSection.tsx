@@ -9,6 +9,7 @@ import { AppButton, AppNumberInput } from '@/base/components/ui';
 import { formatCurrency } from '@/base/utils';
 import type { SplitItemPayload, EditableSplitType } from '../types';
 import ExpensePayerBadge from './ExpensePayerBadge';
+import { expenseSelectedOptionSx } from './expense-form.styles';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded';
 import PeopleOutlineRoundedIcon from '@mui/icons-material/PeopleOutlineRounded';
@@ -260,10 +261,7 @@ const SplitAllocationSection = ({
               <Box key={String(member.userId)} component="label" sx={(theme) => ({
                 display: 'flex', flex: '0 0 auto', gap: 0.5, alignItems: 'center', minHeight: 36, maxWidth: '100%', minWidth: 0, pl: 0.75,
                 pr: 0.5, border: 1, borderRadius: 'var(--app-radius-control)',
-                borderColor: selected ? 'primary.main' : 'divider',
-                bgcolor: selected
-                  ? `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).primary.main} 6%, ${(theme.vars?.palette ?? theme.palette).background.paper})`
-                  : 'background.paper',
+                ...(selected ? expenseSelectedOptionSx(theme) : { borderColor: 'divider', bgcolor: 'background.paper' }),
                 cursor: disabled ? 'default' : 'pointer',
                 '&:focus-within': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
               })}>

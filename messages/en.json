@@ -683,6 +683,7 @@
       "warningOverBudget": "Trip spending is above the planned budget."
     },
     "spendingChart": {
+      "categoryDetails": "Category details ({count})",
       "allCategories": "All categories",
       "spentVsBudget": "Spending / Budget",
       "notSet": "Not set",
@@ -1136,6 +1137,7 @@
     "shareBtn": "Share",
     "activityLogBtn": "History",
     "activityLog": {
+      "updated": "Updated",
       "you": "You",
       "title": "Itinerary Change History",
       "subtitle": "Log of activities created, updated, or deleted by trip members",

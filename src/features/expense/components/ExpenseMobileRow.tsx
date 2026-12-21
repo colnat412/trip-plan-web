@@ -1,20 +1,19 @@
 'use client';
 
 import { Box, ButtonBase, Typography } from '@mui/material';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { AppCategoryIcon } from '@/base/components/ui';
-import { formatCurrency } from '@/base/utils';
 import { useUserContext } from '@/features/user/context/UserContext';
 import type { Expense } from '../types';
 
 interface ExpenseMobileRowProps {
   expense: Expense;
+  amountText: string;
   onViewDetail?: (expense: Expense) => void;
 }
 
-const ExpenseMobileRow = ({ expense, onViewDetail }: ExpenseMobileRowProps) => {
+const ExpenseMobileRow = ({ expense, amountText, onViewDetail }: ExpenseMobileRowProps) => {
   const t = useTranslations('expense');
-  const locale = useLocale();
   const { user } = useUserContext();
   const payer = user?.id != null && String(user.id) === String(expense.payerId)
     ? t('row.youPaid') : expense.payerName || '—';
@@ -44,7 +43,7 @@ const ExpenseMobileRow = ({ expense, onViewDetail }: ExpenseMobileRowProps) => {
       </Box>
       <Typography sx={{ flex: '0 1 auto', maxWidth: '44%', minWidth: 0, fontSize: 14, fontWeight: 700,
         fontVariantNumeric: 'tabular-nums', textAlign: 'right', overflowWrap: 'anywhere' }}>
-        {formatCurrency(expense.amount, expense.currency, locale)}
+        {amountText}
       </Typography>
     </Box>
   );

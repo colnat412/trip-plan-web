@@ -6,6 +6,7 @@ import { SECTION_TITLE_SIZE } from '@/base/theme/layout';
 
 export interface AppSectionHeaderProps {
   title: ReactNode;
+  truncateTitle?: boolean;
   count?: number;
   subtitle?: ReactNode;
   actions?: ReactNode;
@@ -15,6 +16,7 @@ export interface AppSectionHeaderProps {
 
 const AppSectionHeader = ({
   title,
+  truncateTitle = false,
   count,
   subtitle,
   actions,
@@ -64,6 +66,8 @@ const AppSectionHeader = ({
       >
         <Typography
           component="h2"
+          noWrap={truncateTitle}
+          title={truncateTitle && typeof title === 'string' ? title : undefined}
           sx={{
             fontFamily: 'var(--font-display)',
             fontSize: SECTION_TITLE_SIZE,

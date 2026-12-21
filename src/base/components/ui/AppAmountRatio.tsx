@@ -11,6 +11,7 @@ export interface AppAmountRatioProps {
   label: string;
   tone?: AppMetricValueProps['tone'];
   highlighted?: boolean;
+  inheritColor?: boolean;
   compact?: boolean;
   notation?: 'standard' | 'compact';
 }
@@ -22,6 +23,7 @@ const AppAmountRatio = ({
   label,
   tone = 'primary',
   highlighted = false,
+  inheritColor = false,
   compact = false,
   notation = compact ? 'compact' : 'standard',
 }: AppAmountRatioProps) => {
@@ -61,6 +63,7 @@ const AppAmountRatio = ({
           whiteSpace: 'nowrap',
           fontSize: compact ? '12px' : highlighted ? '13px' : '20px',
           ...(highlighted && !compact && { color: 'text.primary' }),
+          ...(inheritColor && { color: 'inherit' }),
         }}
       />
       <Box
@@ -69,7 +72,7 @@ const AppAmountRatio = ({
           display: 'inline-flex',
           gap: 0.5,
           alignItems: 'baseline',
-          color: 'text.secondary',
+          color: inheritColor ? 'inherit' : 'text.secondary',
           whiteSpace: 'nowrap',
           fontSize: compact ? '12px' : highlighted ? '13px' : '14px',
           fontVariantNumeric: 'tabular-nums',

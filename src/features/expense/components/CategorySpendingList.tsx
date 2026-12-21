@@ -15,17 +15,21 @@ import type { CategoryBreakdown } from '../types';
 export interface CategorySpendingListProps {
   breakdown: CategoryBreakdown[];
   currency?: string;
+  showCurrency?: boolean;
   onOpenSetBudget?: () => void;
 }
 
 const CategorySpendingList = ({
   breakdown,
   currency = 'VND',
+  showCurrency = true,
   onOpenSetBudget,
 }: CategorySpendingListProps) => {
   const locale = useLocale();
   const t = useTranslations('expense.categoriesList');
   const tCategories = useTranslations('expense.categories');
+  const money = (amount: number) => formatCurrency(amount, currency, locale, showCurrency);
+  const compactMoney = (amount: number) => formatCompactCurrency(amount, currency, locale, showCurrency);
 
   const activeItems = breakdown.filter(
     (item) =>
@@ -254,7 +258,7 @@ const CategorySpendingList = ({
                       const name =
                         tCategories(item.category as 'OTHER') || item.category;
                       const diff = item.spentAmount - item.limitAmount;
-                      return `${name} (vượt +${formatCurrency(diff, currency, locale)})`;
+                      return `${name} (vượt +${money(diff)})`;
                     })
                     .join(' · ')}
                 </Typography>
@@ -405,11 +409,7 @@ const CategorySpendingList = ({
                         />
                       }
                       label={t('overBudgetBadge', {
-                        amount: formatCompactCurrency(
-                          overAmount,
-                          currency,
-                          locale,
-                        ),
+                        amount: compactMoney(overAmount),
                       })}
                       color="error"
                       sx={{
@@ -481,7 +481,7 @@ const CategorySpendingList = ({
                       fontFamily: 'var(--font-mono)',
                     }}
                   >
-                    {formatCurrency(item.spentAmount, currency, locale)}
+                    {money(item.spentAmount)}
                   </Typography>
 
                   {hasLimit ? (
@@ -494,11 +494,7 @@ const CategorySpendingList = ({
                       }}
                     >
                       /{' '}
-                      {formatCompactCurrency(
-                        item.limitAmount,
-                        currency,
-                        locale,
-                      )}
+                      {compactMoney(item.limitAmount)}
                     </Typography>
                   ) : (
                     <Typography
@@ -583,13 +579,9 @@ const CategorySpendingList = ({
                         }}
                       >
                         {isOver
-                          ? `+${formatCompactCurrency(overAmount, currency, locale)}`
+                          ? `+${compactMoney(overAmount)}`
                           : t('remaining', {
-                              amount: formatCompactCurrency(
-                                remainingAmount,
-                                currency,
-                                locale,
-                              ),
+                              amount: compactMoney(remainingAmount),
                             })}
                       </Typography>
                     </Stack>

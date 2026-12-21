@@ -17,6 +17,7 @@ export function formatMoney(
   amount: number | string | null | undefined,
   currency = 'VND',
   locale?: string,
+  showCurrency = true,
 ): string {
   const numericAmount = Number.isFinite(Number(amount)) ? Number(amount) : 0;
   const code = currency.trim().toUpperCase() || 'VND';
@@ -26,30 +27,33 @@ export function formatMoney(
     digits = new Intl.NumberFormat(targetLocale, { style: 'currency', currency: code })
       .resolvedOptions().maximumFractionDigits ?? 2;
   } catch { /* Unknown currency codes still get a readable numeric label. */ }
-  return `${new Intl.NumberFormat(targetLocale, { maximumFractionDigits: digits }).format(numericAmount)} ${code}`;
+  const value = new Intl.NumberFormat(targetLocale, { maximumFractionDigits: digits }).format(numericAmount);
+  return showCurrency ? `${value} ${code}` : value;
 }
 
 export function formatMoneyCompact(
   amount: number | string | null | undefined,
   currency = 'VND',
   locale?: string,
+  showCurrency = true,
 ): string {
   const numericAmount = Number.isFinite(Number(amount)) ? Number(amount) : 0;
   const code = currency.trim().toUpperCase() || 'VND';
   const english = resolveLocale(locale).toLowerCase().startsWith('en');
   const targetLocale = english ? 'en-US' : 'vi-VN';
   if (code !== 'VND') {
-    return `${new Intl.NumberFormat(targetLocale, { notation: 'compact', maximumFractionDigits: 1 }).format(numericAmount)} ${code}`;
+    const value = new Intl.NumberFormat(targetLocale, { notation: 'compact', maximumFractionDigits: 1 }).format(numericAmount);
+    return showCurrency ? `${value} ${code}` : value;
   }
   // Choose the unit after rounding, so 999,999 does not become "1.000 k".
   const rounded = Math.round(Math.abs(numericAmount) / 100) * 100;
   const unit = rounded >= 1_000_000_000 ? 1_000_000_000
     : rounded >= 1_000_000 ? 1_000_000 : rounded >= 1_000 ? 1_000 : 1;
-  if (unit === 1) return formatMoney(numericAmount, code, locale);
+  if (unit === 1) return formatMoney(numericAmount, code, locale, showCurrency);
   const suffix = unit === 1_000_000_000 ? (english ? 'B' : 'tỷ')
     : unit === 1_000_000 ? (english ? 'M' : 'tr') : (english ? 'K' : 'k');
   const value = new Intl.NumberFormat(targetLocale, { maximumFractionDigits: 1 }).format(numericAmount / unit);
-  return `${value} ${suffix} ${code}`;
+  return showCurrency ? `${value} ${suffix} ${code}` : `${value} ${suffix}`;
 }
 
 // Existing screens, notifications and exports share the same implementation.

@@ -10,7 +10,7 @@ export const financeStyles = (theme: Theme, surface = true) => {
     '--app-finance-background': backdrop.backgroundColor,
     ...(surface ? { '--app-page-surface': 'var(--app-finance-background)', backgroundColor: 'var(--app-finance-background)' } : {}),
     color: palette.text.primary,
-    '& .MuiCard-root': {
+    '& .MuiCard-root:where(:not([data-finance-custom-surface]))': {
       backgroundColor: palette.background.paper,
       backgroundImage: 'none',
       border: 0,

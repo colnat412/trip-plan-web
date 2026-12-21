@@ -15,6 +15,7 @@ import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
 import { useTranslations } from 'next-intl';
 
 import { AppActionMenu, AppButton } from '@/base/components/ui';
+import { selectedSurface } from '@/base/theme/surfaces';
 import { formatDateRange } from '@/base/utils';
 import { useUserContext } from '@/features/user/context/UserContext';
 import TripCompactCard from './TripCompactCard';
@@ -88,9 +89,13 @@ const TripCardItem = ({
               {isActive && <Typography sx={{ fontSize: 11, fontWeight: 600, color: 'primary.main' }}>{t('selected')}</Typography>}
             </Stack>
             <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }} onClick={event => event.stopPropagation()}>
-              <AppButton size="small" intent={isActive ? 'primary' : 'secondary'} onClick={event => {
+              <AppButton size="small" intent="secondary" selected={isActive} data-liquid-skip onClick={event => {
                 event.stopPropagation(); onSelect(trip);
-              }} startIcon={<FlightTakeoffRoundedIcon sx={{ fontSize: 16 }} />} sx={{ flex: 1, minWidth: 0, fontSize: 13 }}>
+              }} startIcon={<FlightTakeoffRoundedIcon sx={{ fontSize: 16 }} />} sx={theme => ({
+                flex: 1, minWidth: 0, fontSize: 13,
+                // Match filters even when the surrounding workspace applies Liquid selected styles.
+                ...(isActive && { '&&&': selectedSurface(theme) }),
+              })}>
                 {t('viewTrip')}
               </AppButton>
               {isOwner && (onEdit || onDelete) && <AppActionMenu sheetTitle={trip.name} ariaLabel={`${t('colActions')}: ${trip.name}`} minTouchTarget items={[
