@@ -2,6 +2,7 @@
 
 import type { ReactNode, Ref } from 'react';
 import { Box, Popover, Typography, type PopoverProps } from '@mui/material';
+import { glassSurface } from '@/base/theme/surfaces';
 
 export interface AppPopoverProps extends Omit<
   PopoverProps,
@@ -17,7 +18,7 @@ export interface AppPopoverProps extends Omit<
   maxHeight?: number | string;
   density?: 'normal' | 'compact';
   contentRef?: Ref<HTMLDivElement>;
-  surface?: 'glass' | 'solid';
+  surface?: 'glass' | 'solid' | 'liquid';
 }
 
 const AppPopover = ({
@@ -44,7 +45,13 @@ const AppPopover = ({
       paper: {
         role: 'dialog',
         'aria-label': label,
-        sx: {
+        ...(surface === 'liquid' ? { 'data-liquid-popover': 'liquid' } : {}),
+        sx: (theme) => ({
+          ...(surface === 'liquid' && {
+            ...glassSurface(theme, 'overlay', { opacity: 90, blur: 16 }),
+            '--lg-panel-fill': `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).background.paper} 90%, transparent)`,
+            '--lg-glass-blur': '16px',
+          }),
           width,
           maxWidth: 'calc(100vw - 32px)',
           maxHeight,
@@ -66,7 +73,7 @@ const AppPopover = ({
               WebkitBackdropFilter: 'none',
             },
           }),
-        },
+        }),
       },
     }}
   >

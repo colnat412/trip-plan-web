@@ -1,19 +1,17 @@
 ﻿'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import AppSpotlightTour, { type SpotlightStep } from '@/base/components/ui/AppSpotlightTour';
 import { useUserContext } from '@/features/user/context/UserContext';
 import { useTripContext } from '@/features/trip/context/TripContext';
 
+const seenInSession = new Set<string>();
+
 function subscribe(callback: () => void) {
   window.addEventListener('storage', callback);
-  window.addEventListener('vivu-guide-complete', callback);
-  return () => {
-    window.removeEventListener('storage', callback);
-    window.removeEventListener('vivu-guide-complete', callback);
-  };
+  return () => window.removeEventListener('storage', callback);
 }
 
 export default function FirstVisitGuide() {
@@ -29,19 +27,19 @@ export default function FirstVisitGuide() {
 
 function Guide({ userId, group }: { userId: string; group: 'main' | 'workspace' }) {
   const t = useTranslations('onboarding');
-  // People who saw the old text dialog also get the new spotlight tour once.
   const storageKey = `vivu:guide:v2:${group}:${userId}`;
   const seen = useSyncExternalStore(subscribe, () => {
-    try { return localStorage.getItem(storageKey) === 'done'; } catch { return false; }
+    try { return seenInSession.has(storageKey) || localStorage.getItem(storageKey) === 'done'; }
+    catch { return seenInSession.has(storageKey); }
   }, () => true);
+  const [started, setStarted] = useState(false);
   const [closed, setClosed] = useState(false);
-  const finish = () => {
-    setClosed(true);
-    try {
-      localStorage.setItem(storageKey, 'done');
-      window.dispatchEvent(new Event('vivu-guide-complete'));
-    } catch { /* Dismiss for this visit even when storage is unavailable. */ }
-  };
+  const start = useCallback(() => {
+    setStarted(true);
+    seenInSession.add(storageKey);
+    try { localStorage.setItem(storageKey, 'done'); }
+    catch { /* The in-memory marker still covers navigation in this session. */ }
+  }, [storageKey]);
   const steps: SpotlightStep[] = group === 'workspace'
     ? (['plan', 'expenses', 'settlement'] as const).map(id => ({
       target: `nav-${id}`, title: t(`steps.${id}.title`), description: t(`steps.${id}.body`),
@@ -53,7 +51,7 @@ function Guide({ userId, group }: { userId: string; group: 'main' | 'workspace' 
         target: `nav-${id}`, title: t(`spotlight.${id}Title`), description: t(`spotlight.${id}`),
       })),
     ];
-  if (seen || closed) return null;
-  return <AppSpotlightTour steps={steps} onFinish={finish} skipLabel={t('skip')} nextLabel={t('continue')}
+  if (closed || (seen && !started)) return null;
+  return <AppSpotlightTour steps={steps} onStart={start} onFinish={() => setClosed(true)} skipLabel={t('skip')} nextLabel={t('continue')}
     finishLabel={t('start')} progressLabel={(current, total) => t('progress', { current, total })} />;
 }

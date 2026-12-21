@@ -17,6 +17,7 @@ export interface SpotlightStep {
 
 interface Props {
   steps: readonly SpotlightStep[];
+  onStart?: () => void;
   onFinish: () => void;
   skipLabel: string;
   nextLabel: string;
@@ -27,10 +28,11 @@ interface Props {
 interface TargetPosition { rect: DOMRect; target: string }
 
 /** Keep a cutout over the actual control, without cloning or activating it. */
-export default function AppSpotlightTour({ steps, onFinish, skipLabel, nextLabel, finishLabel, progressLabel }: Props) {
+export default function AppSpotlightTour({ steps, onStart, onFinish, skipLabel, nextLabel, finishLabel, progressLabel }: Props) {
   const [index, setIndex] = useState(0);
   const [position, setPosition] = useState<TargetPosition | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const started = useRef(false);
   const id = useId();
   const maskId = `spotlight-${id.replace(/[^a-zA-Z0-9-]/g, '')}`;
   const step = steps[index];
@@ -77,6 +79,11 @@ export default function AppSpotlightTour({ steps, onFinish, skipLabel, nextLabel
 
   // Keep one modal/history entry while the next target is measured on the next frame.
   const visible = Boolean(step && position);
+  useEffect(() => {
+    if (!visible || started.current) return;
+    started.current = true;
+    onStart?.();
+  }, [visible, onStart]);
   useMobileOverlayBack(visible, () => { onFinish(); return true; });
   useEffect(() => { if (visible) nextRef.current?.focus(); }, [index, visible]);
   if (!step || !position || !visible) return null;

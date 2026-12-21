@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { Box, Stack } from '@mui/material';
 import { PAGE_SPACING } from '@/base/theme/layout';
 import type { Trip } from '../../types';
-import PreparationCard from '@/features/preparation/components/PreparationCard';
 import TripWorkspaceLinks from './TripWorkspaceLinks';
 import TripItineraryPreview from './TripItineraryPreview';
 import TripBudgetCard from './TripBudgetCard';
@@ -31,7 +30,6 @@ const OverviewDetails = ({ trip, now }: OverviewDetailsProps) => {
         <TripBudgetCard key={`budget-${trip.id}`} trip={trip} now={now} compact />
       </Box>
     </Box>
-    <PreparationCard key={`preparation-${trip.id}`} trip={trip} />
     {showUpcoming && <TripItineraryPreview key={`itinerary-${trip.id}-${planRevision}`} trip={trip} now={now} />}
     <TripPlaceSuggestions trip={trip} onActivityAdded={() => setPlanRevision(value => value + 1)} />
     <TemplateLibrary compact />

@@ -29,6 +29,7 @@ const EditTripDialog = ({
     <>
       <AppDialog
         mobilePresentation="screen"
+        surface="liquid"
         protectChanges
         open={open && Boolean(trip)}
         onClose={onClose}

@@ -199,6 +199,7 @@ const EditTripForm = ({
 
           <AppDatePicker
             mode="range"
+            popoverSurface="liquid"
             label={t('dateRangeLabel')}
             required
             value={[startDate, endDate]}
