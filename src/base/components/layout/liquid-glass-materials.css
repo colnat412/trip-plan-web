@@ -137,10 +137,10 @@
 }
 
 /* Workspace canvas and portal panels share tokens, while each keeps its layout. */
-[data-vivu-liquid] {
+[data-vivu-liquid]:has(> [data-liquid-canvas]) {
   background-image: radial-gradient(ellipse at 90% 8%, rgb(170 207 181 / .18), transparent 40%), linear-gradient(145deg, #eef2f8, #f6f8fc);
 }
-[data-vivu-liquid][data-theme='dark'] {
+[data-vivu-liquid][data-theme='dark']:has(> [data-liquid-canvas]) {
   background-image: radial-gradient(ellipse at 90% 8%, rgb(62 106 125 / .18), transparent 40%), linear-gradient(145deg, #101c2e, #142239);
 }
 [data-vivu-liquid-overlay] {

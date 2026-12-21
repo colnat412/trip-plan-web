@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Box, Stack } from '@mui/material';
+import { useColorScheme } from '@mui/material/styles';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
@@ -39,6 +40,8 @@ interface TripItineraryPreviewProps {
 const TripItineraryPreview = ({ trip, now }: TripItineraryPreviewProps) => {
   const t = useTranslations('overview.nextActivity');
   const tPlan = useTranslations('plan');
+  const { mode, systemMode } = useColorScheme();
+  const materialTheme = (mode === 'system' ? systemMode : mode) === 'dark' ? 'dark' : 'light';
   const timing = now ? getTripTiming(trip, now) : null;
   const finished =
     timing?.phase === 'completed' || timing?.phase === 'cancelled';
@@ -91,12 +94,13 @@ const TripItineraryPreview = ({ trip, now }: TripItineraryPreviewProps) => {
         component="section"
         sx={{
           p: { xs: 2, md: 2.5 },
+          pt: { xs: 1, md: 1.5 },
           minWidth: 0,
           width: '100%',
           borderRadius: 'var(--app-radius-card)',
         }}
       >
-        <Stack spacing={1} sx={{ minWidth: 0 }}>
+        <Stack spacing={0.25} sx={{ minWidth: 0 }}>
           <AppSectionHeader
             title={heading}
             actions={
@@ -125,6 +129,8 @@ const TripItineraryPreview = ({ trip, now }: TripItineraryPreviewProps) => {
               }}
               action={
                 <Box
+                  data-vivu-liquid=""
+                  data-theme={materialTheme}
                   sx={{
                     display: 'flex',
                     flexDirection: 'column',

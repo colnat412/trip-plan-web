@@ -1,30 +1,53 @@
 'use client';
 
 import Link from '@/base/components/ui/AppLink';
-import { ButtonBase, Stack, Typography } from '@mui/material';
+import { Box, ButtonBase, Typography } from '@mui/material';
 import { TRIP_WORKSPACE_ITEMS } from '@/base/components/layout/navigation/trip-workspace';
+import { interactionTransition } from '@/base/theme/interactions';
 import { useTranslations } from 'next-intl';
 
 interface TripWorkspaceLinksProps { tripId: string | number }
 
+const iconColors = {
+  plan: 'primary.main',
+  expenses: 'info.main',
+  settlement: 'success.main',
+  notes: 'warning.main',
+} as const;
+
 export default function TripWorkspaceLinks({ tripId }: TripWorkspaceLinksProps) {
   const t = useTranslations('tripWorkspace');
-  return <Stack component="nav" aria-label={t('navigation')} direction="row" spacing={1} useFlexGap sx={{ minWidth: 0 }}>
-    {TRIP_WORKSPACE_ITEMS.map(item => <ButtonBase key={item.href} component={Link} href={`${item.href}?tripId=${encodeURIComponent(String(tripId))}`} disableRipple sx={theme => ({
-      flex: 1, minWidth: 0, minHeight: { xs: 56, sm: 48 }, py: 1, px: 1, gap: 0.75,
-      display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, color: 'text.secondary',
-      borderRadius: 'var(--app-radius-control)', border: 1,
-      borderColor: `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).common.white} 40%, transparent)`,
-      bgcolor: `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).background.paper} 42%, transparent)`,
-      WebkitTapHighlightColor: 'transparent',
-      '& .MuiSvgIcon-root': { fontSize: 20, flexShrink: 0 },
-      '@media (hover: hover) and (pointer: fine)': { '&:hover': { bgcolor: 'action.hover', color: 'text.primary' } },
-      '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
-      '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)': { bgcolor: 'background.paper', borderColor: 'divider' },
-      '@media (forced-colors: active)': { bgcolor: 'Canvas', color: 'LinkText', borderColor: 'ButtonText' },
-    })}>
-      {item.icon}
-      <Typography component="span" sx={{ fontSize: 14, fontWeight: 600, textAlign: 'center' }}>{t(item.labelKey)}</Typography>
-    </ButtonBase>)}
-  </Stack>;
+  return (
+    <Box component="nav" aria-label={t('navigation')} sx={{
+      display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+      gap: { xs: 0.5, sm: 1 }, width: '100%', minWidth: 0,
+    }}>
+      {TRIP_WORKSPACE_ITEMS.map(item => (
+        <ButtonBase key={item.href} component={Link}
+          href={`${item.href}?tripId=${encodeURIComponent(String(tripId))}`}
+          aria-label={t(item.labelKey)} disableRipple sx={theme => ({
+            display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', gap: 0.5,
+            minWidth: 0, minHeight: 52, py: 0.5, px: 0.25,
+            color: 'text.primary', borderRadius: 'var(--app-radius-control)',
+            ...interactionTransition(theme, ['background-color']),
+            '@media (hover: hover) and (pointer: fine)': { '&:hover': { bgcolor: 'action.hover' } },
+            '&:active': { bgcolor: 'action.selected' },
+            '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
+          })}>
+          <Box component="span" aria-hidden="true" sx={{
+            display: 'grid', placeItems: 'center', width: 32, height: 32,
+            color: iconColors[item.labelKey],
+            '& .MuiSvgIcon-root': { fontSize: 28 },
+            '@media (forced-colors: active)': { color: 'LinkText' },
+          }}>
+            {item.icon}
+          </Box>
+          <Typography component="span" noWrap sx={{ maxWidth: '100%', fontSize: 11,
+            fontWeight: 700, lineHeight: 1.35, textAlign: 'center' }}>
+            {t(item.labelKey)}
+          </Typography>
+        </ButtonBase>
+      ))}
+    </Box>
+  );
 }

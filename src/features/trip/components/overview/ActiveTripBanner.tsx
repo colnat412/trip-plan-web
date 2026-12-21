@@ -42,9 +42,9 @@ const ActiveTripBanner = ({
       sx={{
         width: '100%',
         borderRadius: 'var(--app-radius-panel)',
-        overflow: 'hidden',
         flexShrink: 0,
         position: 'relative',
+        overflow: 'hidden',
       }}
     >
       <Box
@@ -70,75 +70,56 @@ const ActiveTripBanner = ({
         </Box>
       } />
       <TripTicketDivider />
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        useFlexGap
-        sx={{
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          px: compact ? { xs: 2, sm: 2.5 } : { xs: 2.5, sm: 3 },
-          pb: compact ? { xs: 2, sm: 2.5 } : { xs: 2.5, sm: 3 },
-          pt: compact ? 1.5 : 2,
-          bgcolor: 'background.paper', color: 'text.primary',
-          rowGap: '8px',
-          columnGap: '16px',
-          minWidth: 0,
-        }}
-      >
-        {trip.destination && (
-          <Stack
-            direction="row"
-            useFlexGap
-            sx={{ alignItems: 'center', gap: '6px', minWidth: 0, maxWidth: '100%' }}
-          >
-            <LocationOnRoundedIcon
-              sx={{ fontSize: '16px', flexShrink: 0 }}
-            />
-            <Typography
-              noWrap
-              title={trip.destination}
-              sx={{
-                fontSize: '14px',
-                minWidth: 0,
-                color: 'inherit',
-                lineHeight: 1.5,
-              }}
+      <Box data-overview-trip-info sx={{
+        display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 },
+        px: { xs: 1.5, sm: 2 }, py: 1, minWidth: 0, minHeight: 62,
+        bgcolor: 'background.paper', color: 'text.primary',
+      }}>
+        <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
+          {trip.destination && (
+            <Stack
+              direction="row"
+              useFlexGap
+              sx={{ alignItems: 'center', gap: '6px', minWidth: 0, maxWidth: '100%' }}
             >
-              {trip.destination}
-            </Typography>
-          </Stack>
-        )}
-        <Stack
-          direction="row"
-          useFlexGap
-          sx={{
-            alignItems: 'center',
-            gap: '12px',
-            minWidth: 0,
-            maxWidth: '100%',
-          }}
-        >
+              <LocationOnRoundedIcon
+                sx={{ fontSize: 16, flexShrink: 0, color: 'primary.main' }}
+              />
+              <Typography
+                noWrap
+                title={trip.destination}
+                sx={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  minWidth: 0,
+                  color: 'inherit',
+                  lineHeight: 1.5,
+                }}
+              >
+                {trip.destination}
+              </Typography>
+            </Stack>
+          )}
           <Stack
             direction="row"
             useFlexGap
             sx={{ alignItems: 'center', gap: '6px', minWidth: 0 }}
           >
             <CalendarTodayOutlinedIcon
-              sx={{ fontSize: '16px', flexShrink: 0 }}
+              sx={{ fontSize: 16, flexShrink: 0, color: 'primary.main' }}
             />
             <Typography
-              sx={{ fontSize: '14px', color: 'inherit', lineHeight: 1.5 }}
+              sx={{ fontSize: 13, fontWeight: 500, color: 'inherit', lineHeight: 1.5 }}
             >
               {formatDateRange(trip.startDate, trip.endDate, 'DD/MM/YYYY')}
             </Typography>
           </Stack>
-          <TripWeatherText
-            key={`${trip.id}:${trip.startDate}:${trip.endDate}:${trip.destination}`}
-            trip={trip}
-          />
         </Stack>
-      </Stack>
+        <TripWeatherText
+          key={`${trip.id}:${trip.startDate}:${trip.endDate}:${trip.destination}`}
+          trip={trip}
+        />
+      </Box>
       {!compact && Boolean(trip.description?.trim()) && (
         <Box
           sx={{

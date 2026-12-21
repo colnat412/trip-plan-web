@@ -51,7 +51,7 @@ const surfaceSelector = [
 ].join(',');
 
 const overlaySelector = '.MuiPopover-paper, .MuiDialog-paper, .MuiAutocomplete-paper';
-const standaloneOverlaySelector = '[data-liquid-popover="trip-switcher"] .MuiPopover-paper, .MuiDialog-paper[data-liquid-dialog]';
+const standaloneOverlaySelector = '[data-liquid-popover="trip-switcher"] .MuiPopover-paper, .MuiPopover-paper[data-liquid-popover="liquid"], .MuiDialog-paper[data-liquid-dialog]';
 
 export default function LiquidGlassMaterials({ scope, active, materialTheme }: LiquidGlassMaterialsProps) {
   const [targets, setTargets] = useState<MaterialTarget[]>([]);
@@ -79,7 +79,8 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
         paper.setAttribute('data-vivu-liquid-overlay', '');
         paper.setAttribute('data-theme', materialTheme);
       });
-      const roots = active ? [root, ...overlays] : overlays;
+      // A feature can opt in a group of controls without extending glass across its page.
+      const roots = active ? [root, ...overlays] : [...root.querySelectorAll<HTMLElement>('[data-vivu-liquid]'), ...overlays];
       // React can replace a MUI className when selected/disabled state changes.
       roots.flatMap(region => [region, ...region.querySelectorAll<HTMLElement>('[data-vivu-material-bound]')]).forEach(element => {
         if (!element.hasAttribute('data-vivu-material-bound')) return;
@@ -128,7 +129,7 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
     };
   }, [active, scope, materialTheme]);
 
-  return targets.filter(target => active || target.element.closest(standaloneOverlaySelector))
+  return targets.filter(target => active || target.element.closest(`[data-vivu-liquid], ${standaloneOverlaySelector}`))
     .map(target => <MaterialBinding key={target.id} {...target} />);
 }
 

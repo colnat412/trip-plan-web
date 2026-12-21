@@ -30,6 +30,7 @@ interface CommonDatePickerProps {
   helperText?: ReactNode;
   minDate?: string;
   maxDate?: string;
+  popoverSurface?: 'solid' | 'liquid';
 }
 
 export interface AppDatePickerSingleProps extends CommonDatePickerProps {
@@ -43,7 +44,7 @@ export interface AppDatePickerRangeProps extends CommonDatePickerProps {
 export type AppDatePickerProps = AppDatePickerSingleProps | AppDatePickerRangeProps;
 
 const AppDatePicker = (props: AppDatePickerProps) => {
-  const { label, disabled, required, error, helperText, minDate, maxDate, inline = false } = props;
+  const { label, disabled, required, error, helperText, minDate, maxDate, inline = false, popoverSurface = 'solid' } = props;
   const locale = useLocale();
   const t = useTranslations('calendar');
   const dialogId = useId();
@@ -219,7 +220,7 @@ const AppDatePicker = (props: AppDatePickerProps) => {
         width={280}
         maxHeight={availableHeight}
         density="compact"
-        surface="solid"
+        surface={popoverSurface}
         label={label}
         open={open}
         onClose={() => setOpen(false)}

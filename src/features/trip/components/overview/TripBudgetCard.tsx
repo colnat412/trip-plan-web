@@ -35,6 +35,7 @@ const TripBudgetCard = ({ trip, now, compact = false }: TripBudgetCardProps) => 
     : hasBudget ? t(isOver ? 'overBudget' : 'remaining') : t('budgetDisplay.spent');
   const ready = isRecap || (summary != null && !isLoading && !isStale && !error && mode != null);
   const missingSummary = !isLoading && !isStale && summary == null;
+  const paddingStart = compact ? 0.25 : 1.5;
   const title = <Typography component="h2" sx={{ fontSize: 14, fontWeight: 600, lineHeight: 1.4, overflowWrap: 'anywhere' }}>
     {isRecap ? t('budgetDisplay.recap') : t('tripBudget')}
   </Typography>;
@@ -45,8 +46,8 @@ const TripBudgetCard = ({ trip, now, compact = false }: TripBudgetCardProps) => 
     {ready ? <Box component={AppLink} href={`/expenses?tripId=${encodeURIComponent(String(trip.id))}`}
       title={t('manageBudget')} sx={{
         display: 'flex', alignItems: 'center', gap: 1, minHeight: isRecap ? 46 : 52,
-        px: compact ? 1.25 : 1.5, py: 0.5, minWidth: 0, color: 'text.primary',
-        ...(isRecap && { pl: 1, textAlign: 'left' }),
+        paddingInlineStart: paddingStart, paddingInlineEnd: compact ? 1.25 : 1.5,
+        py: 0.5, minWidth: 0, color: 'text.primary', textAlign: 'start',
         borderRadius: 'inherit',
         '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
       }}>
@@ -67,7 +68,9 @@ const TripBudgetCard = ({ trip, now, compact = false }: TripBudgetCardProps) => 
         </Box>}
       </Stack>
       <ChevronRightRoundedIcon aria-hidden="true" sx={{ fontSize: 18, color: 'text.secondary', flexShrink: 0 }} />
-    </Box> : <Stack spacing={0.75} sx={{ px: compact ? 1.25 : 1.5, py: 0.5, minHeight: 52 }}>
+    </Box> : <Stack spacing={0.75} sx={{
+      paddingInlineStart: paddingStart, paddingInlineEnd: compact ? 1.25 : 1.5, py: 0.5, minHeight: 52,
+    }}>
       {title}
       {error || missingSummary ? <AppErrorState status={error?.status} onRetry={() => refetch()} compact />
         : <AppLoadingState local />}

@@ -1,6 +1,6 @@
 'use client';
 
-import { Avatar, Chip, Stack, Typography } from '@mui/material';
+import { Avatar, Box, Chip, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import AppEditIcon from '@/base/components/ui/AppEditIcon';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
@@ -125,14 +125,22 @@ const TripMemberRow = ({
           </Typography>
         </Stack>
         {menuItems.length > 0 && (
-          <AppActionMenu
-            items={menuItems}
-            ariaLabel={t('memberActions', {
-              name: member.name || member.email,
-            })}
-            size="medium"
-            minTouchTarget
-          />
+          <Box data-liquid-skip sx={{ display: 'flex', flexShrink: 0 }}>
+            <AppActionMenu
+              items={menuItems}
+              ariaLabel={t('memberActions', {
+                name: member.name || member.email,
+              })}
+              size="medium"
+              minTouchTarget
+              triggerSx={{
+                bgcolor: 'transparent',
+                boxShadow: 'none',
+                '&:hover, &:active': { bgcolor: 'transparent' },
+                '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
+              }}
+            />
+          </Box>
         )}
       </Stack>
       {canAccept && onAccept && (

@@ -26,7 +26,8 @@ const TripWeatherText = ({ trip }: TripWeatherTextProps) => {
           condition: t(`conditions.${summary.condition}`),
         })
       : t(error ? 'UNAVAILABLE' : (weather?.state ?? 'UNAVAILABLE'));
-  const iconStyle = { fontSize: '16px', flexShrink: 0 };
+  const iconStyle = { fontSize: ready ? 24 : 16, flexShrink: 0,
+    color: ready ? summary.condition === 'CLEAR' ? 'warning.main' : 'info.main' : 'text.secondary' };
 
   return (
     <Stack
@@ -37,7 +38,11 @@ const TripWeatherText = ({ trip }: TripWeatherTextProps) => {
       title={label}
       sx={{
         alignItems: 'center',
-        gap: '4px',
+        gap: { xs: 0.5, sm: 0.75 },
+        minHeight: 30,
+        paddingInlineStart: { xs: 1, sm: 1.5 },
+        borderInlineStart: '1px solid',
+        borderColor: 'divider',
         flexShrink: 0,
         whiteSpace: 'nowrap',
       }}
@@ -51,7 +56,7 @@ const TripWeatherText = ({ trip }: TripWeatherTextProps) => {
       )}
       <Typography
         component="span"
-        sx={{ fontSize: '14px', color: 'inherit', lineHeight: 1.5 }}
+        sx={{ fontSize: 15, fontWeight: 700, color: 'inherit', lineHeight: 1.5 }}
       >
         {temperature == null ? '—' : `${temperature}°C`}
       </Typography>

@@ -22,6 +22,7 @@ interface CategorySpendingChartProps {
 
 const chartWidth = 360;
 const outerRadius = 82;
+const selectedOuterRadius = outerRadius + 5;
 const innerRadius = 48;
 const fullTurn = 2 * Math.PI;
 
@@ -38,7 +39,7 @@ const point = (radius: number, angle: number) => [
 const circlePath = (radius: number) =>
   `M ${chartWidth / 2} ${-radius} a ${radius} ${radius} 0 1 1 0 ${2 * radius} a ${radius} ${radius} 0 1 1 0 ${-2 * radius} Z`;
 
-const ringSlice = (from: number, to: number) => {
+const ringSlice = (from: number, to: number, sliceOuterRadius: number) => {
   const span = to - from;
   const inset = Math.min(0.018, span / 10);
   const start = from + inset;
@@ -48,15 +49,15 @@ const ringSlice = (from: number, to: number) => {
   const at = (radius: number, angle: number) => point(radius, angle).join(' ');
 
   return [
-    `M ${at(outerRadius, start + corner / outerRadius)}`,
-    `A ${outerRadius} ${outerRadius} 0 ${largeArc(outerRadius)} 1 ${at(outerRadius, end - corner / outerRadius)}`,
-    `Q ${at(outerRadius, end)} ${at(outerRadius - corner, end)}`,
+    `M ${at(sliceOuterRadius, start + corner / sliceOuterRadius)}`,
+    `A ${sliceOuterRadius} ${sliceOuterRadius} 0 ${largeArc(sliceOuterRadius)} 1 ${at(sliceOuterRadius, end - corner / sliceOuterRadius)}`,
+    `Q ${at(sliceOuterRadius, end)} ${at(sliceOuterRadius - corner, end)}`,
     `L ${at(innerRadius + corner, end)}`,
     `Q ${at(innerRadius, end)} ${at(innerRadius, end - corner / innerRadius)}`,
     `A ${innerRadius} ${innerRadius} 0 ${largeArc(innerRadius)} 0 ${at(innerRadius, start + corner / innerRadius)}`,
     `Q ${at(innerRadius, start)} ${at(innerRadius + corner, start)}`,
-    `L ${at(outerRadius - corner, start)}`,
-    `Q ${at(outerRadius, start)} ${at(outerRadius, start + corner / outerRadius)} Z`,
+    `L ${at(sliceOuterRadius - corner, start)}`,
+    `Q ${at(sliceOuterRadius, start)} ${at(sliceOuterRadius, start + corner / sliceOuterRadius)} Z`,
   ].join(' ');
 };
 
@@ -113,7 +114,7 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
   const callouts = sideGroups.flatMap(group => {
     let previousY = 12 - labelSpacing;
     return group.map((segment, index) => {
-      const [anchorX, anchorY] = point(outerRadius + 4, segment.middle);
+      const [anchorX, anchorY] = point((selectedItem?.category === segment.category ? selectedOuterRadius : outerRadius) + 4, segment.middle);
       const [bendX, bendY] = point(outerRadius + 10, segment.middle);
       const labelY = Math.max(previousY + labelSpacing,
         Math.min(centerY + bendY, chartHeight - 22 - (group.length - index - 1) * labelSpacing));
@@ -159,10 +160,11 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                   })}
                   {segments.map(segment => {
                     const selected = selectedItem?.category === segment.category;
+                    const sliceOuterRadius = selected ? selectedOuterRadius : outerRadius;
                     const isFull = segments.length === 1;
                     return <Box component="path" key={segment.category} transform={`translate(0 ${centerY})`}
-                      d={isFull ? `${circlePath(outerRadius)} ${circlePath(innerRadius)}`
-                        : ringSlice(segment.start, segment.end)}
+                      d={isFull ? `${circlePath(sliceOuterRadius)} ${circlePath(innerRadius)}`
+                        : ringSlice(segment.start, segment.end, sliceOuterRadius)}
                       fillRule="evenodd" fill={segment.color}
                       opacity={!selectedItem || selected ? 1 : 0.48}
                       role="button" tabIndex={0} aria-pressed={selected}
@@ -175,13 +177,13 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                         }
                       }}
                       sx={{ cursor: 'pointer', outline: 'none', fill: `color-mix(in srgb, ${segment.color} 73%, white)`,
-                        stroke: selected ? 'currentColor' : 'var(--mui-palette-background-paper)',
-                        strokeWidth: selected ? 2 : 1,
+                        stroke: 'var(--mui-palette-background-paper)',
+                        strokeWidth: 1,
                         transition: 'opacity 180ms ease',
                         '@media (hover: hover) and (pointer: fine)': { '&:hover': { opacity: 1 } },
                         '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
                         '@media (forced-colors: active)': { fill: 'LinkText', stroke: 'Canvas', '&[aria-pressed="true"]': { fill: 'Highlight' } },
-                        '&:focus-visible': { stroke: 'currentColor', strokeWidth: 2.5, opacity: 1 } }} />;
+                        '&:focus-visible': { stroke: 'currentColor', strokeWidth: 2.5 } }} />;
                   })}
                 </Box>
                 <text x={chartWidth / 2} y={centerY - 11} textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7"
