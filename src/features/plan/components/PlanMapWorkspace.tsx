@@ -31,7 +31,8 @@ const PlanMapWorkspace = ({ map, navigation, children, revealKey = '' }: PlanMap
       <Box sx={{
         position: 'relative', isolation: 'isolate', zIndex: 0, overflow: 'hidden',
         borderRadius: { xs: 'var(--app-radius-control)', md: 'var(--app-radius-card)' },
-        height: { xs: collapsed ? 'auto' : position === 'expanded' ? 'clamp(72px, 12dvh, 110px)' : 'clamp(120px, 22dvh, 190px)', md: 'auto' },
+        height: { xs: collapsed ? 'auto' : position === 'expanded' ? 0 : 'clamp(120px, 22dvh, 190px)', md: 'auto' },
+        visibility: { xs: position === 'expanded' ? 'hidden' : 'visible', md: 'visible' },
         flex: { xs: collapsed ? '1 1 0' : '0 0 auto', md: '0.85 1 0' }, minWidth: 0, minHeight: 0,
       }}>{map(MAP_EDGE_INSET)}</Box>
       <Box ref={sheetRef} data-liquid-card="outlined" sx={theme => ({

@@ -61,6 +61,7 @@ function SignedInPlaceTarget({ place, onClose }: AddTemplatePlaceDialogProps) {
   return (
     <AppDialog
       open
+      surface="liquid"
       title={t("addPlaceToTrip")}
       onClose={onClose}
       actions={
@@ -146,7 +147,7 @@ export default function AddTemplatePlaceDialog(
   const t = useTranslations("planTemplate");
   if (account?.isLoading)
     return (
-      <AppDialog open title={t("addPlaceToTrip")} onClose={props.onClose}>
+      <AppDialog open surface="liquid" title={t("addPlaceToTrip")} onClose={props.onClose}>
         <CircularProgress size={24} />
       </AppDialog>
     );
@@ -154,6 +155,7 @@ export default function AddTemplatePlaceDialog(
     return (
       <AppDialog
         open
+        surface="liquid"
         title={t("addPlaceToTrip")}
         onClose={props.onClose}
         actions={

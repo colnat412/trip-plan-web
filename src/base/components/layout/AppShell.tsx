@@ -48,6 +48,7 @@ const AppShell = ({
   const materialTheme = (mode === 'system' ? systemMode : mode) === 'dark' ? 'dark' : 'light';
   const tabSection = getTabSection(pathname);
   const tripWorkspace = ['/plan', '/expenses', '/settlement', '/notes'].includes(pathname);
+  const liquidActive = tripWorkspace || pathname === '/profile' || pathname === '/explore';
   const containedContent = tripWorkspace || pathname === '/explore';
   const showDesktopCreateTrip = pathname === '/overview' || pathname === '/trips';
   const mainRef = useRef<HTMLElement | null>(null);
@@ -81,8 +82,8 @@ const AppShell = ({
     <AppMobileHeaderProvider active={withAccount}>
     <Box
       ref={frameRef}
-      data-vivu-liquid={tripWorkspace ? '' : undefined}
-      data-theme={tripWorkspace ? materialTheme : undefined}
+      data-vivu-liquid={liquidActive ? '' : undefined}
+      data-theme={liquidActive ? materialTheme : undefined}
       sx={(theme) => ({
         display: 'flex',
         flexDirection: 'column',
@@ -142,7 +143,7 @@ const AppShell = ({
       {withAccount && <CreateTripHost />}
       {withAccount && <TripMembersHost />}
       </Box>
-      <LiquidGlassMaterials scope={frameRef} active={tripWorkspace} materialTheme={materialTheme} />
+      <LiquidGlassMaterials scope={frameRef} active={liquidActive} materialTheme={materialTheme} />
     </Box>
     </AppMobileHeaderProvider>
   );

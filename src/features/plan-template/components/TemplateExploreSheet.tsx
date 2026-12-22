@@ -7,10 +7,9 @@ import {
   Typography,
   IconButton,
 } from "@mui/material";
-import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
-import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import { useTranslations } from "next-intl";
 import { AppButton, AppLoadingIndicator } from "@/base/components/ui";
 import { normalizeActivityCategory } from "@/base/constants";
@@ -25,6 +24,7 @@ import {
 import CopyTemplateDialog from "./CopyTemplateDialog";
 import type { TemplatePlaceSeed } from "./AddTemplatePlaceDialog";
 import { glassSurface } from "@/base/theme/surfaces";
+import { compactTouchTarget } from "@/base/theme/interactions";
 export interface TemplateActivityMapPin extends PlaceMapPin {
   order: number;
   activity: TemplatePlaceSeed;
@@ -145,15 +145,6 @@ export default function TemplateExploreSheet({
         activitySelection.dayNumber === dayNumber
       ? activitySelection.index
       : null;
-  const selectedActivity =
-    selectedIndex != null ? day?.activities[selectedIndex] : null;
-  const selectedSeed = selectedActivity?.location
-    ? {
-        title: selectedActivity.title,
-        location: selectedActivity.location,
-        category: normalizeActivityCategory(selectedActivity.category),
-      }
-    : null;
   return (
     <Stack
       ref={panel}
@@ -187,6 +178,22 @@ export default function TemplateExploreSheet({
           py: 0.5,
           borderBottom: 1,
           borderColor: "divider",
+          '& .MuiIconButton-root': {
+            ...compactTouchTarget,
+            width: 36,
+            height: 36,
+            minWidth: 36,
+            minHeight: 36,
+            p: 0.5,
+            borderRadius: '50%',
+            '&::before': {
+              ...compactTouchTarget['&::before'],
+              top: -4,
+              bottom: -4,
+              insetInline: -4,
+            },
+            '& .MuiSvgIcon-root': { fontSize: 18 },
+          },
         }}
       >
         <Typography
@@ -229,37 +236,6 @@ export default function TemplateExploreSheet({
           <KeyboardArrowDownRoundedIcon />
         </IconButton>
       </Stack>
-      {selectedSeed && (
-        <Stack
-          direction="row"
-          spacing={1}
-          useFlexGap
-          sx={{
-            p: 1.5,
-            alignItems: "center",
-            flexWrap: "wrap",
-            minWidth: 0,
-            flexShrink: 0,
-            bgcolor: "action.hover",
-          }}
-        >
-          <Typography
-            variant="body2"
-            sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}
-          >
-            {selectedSeed.title}
-          </Typography>
-          <AppButton
-            intent="primary"
-            size="small"
-            aria-label={t("addPlaceToTrip")}
-            startIcon={<AddLocationAltOutlinedIcon />}
-            onClick={() => onRequestAdd(selectedSeed)}
-          >
-            {t("addPlaceToTrip")}
-          </AppButton>
-        </Stack>
-      )}
       <Stack
         spacing={1.5}
         useFlexGap
@@ -364,9 +340,12 @@ export default function TemplateExploreSheet({
         >
           <AppButton
             fullWidth
-            intent="secondary"
-            sx={{ bgcolor: 'transparent' }}
-            startIcon={<ContentCopyRoundedIcon />}
+            intent="primary"
+            round
+            size="small"
+            wrapLabel
+            sx={{ minHeight: 44, px: 2 }}
+            endIcon={<ArrowForwardRoundedIcon />}
             aria-label={t("copyItineraryLabel")}
             onClick={() => setCopyOpen(true)}
           >

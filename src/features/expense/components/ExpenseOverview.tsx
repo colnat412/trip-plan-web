@@ -322,7 +322,7 @@ const ExpenseOverview = () => {
                   alignItems: 'flex-start', justifyContent: 'center', textAlign: 'start' }}>
                   <Stack component="span" direction="row" useFlexGap spacing={0.5}
                     sx={{ alignItems: 'center', width: '100%', minHeight: 14, minWidth: 0 }}>
-                    <MetricIcon aria-hidden="true" sx={{ fontSize: 12, flexShrink: 0, color: isBudget ? 'primary.main' : 'text.secondary' }} />
+                    <MetricIcon aria-hidden="true" sx={{ fontSize: 16, flexShrink: 0, color: isBudget ? 'primary.main' : 'text.secondary' }} />
                     <Typography component="span" noWrap title={label}
                       sx={{ color: 'text.secondary', fontSize: 11, fontWeight: 500, lineHeight: '14px', minWidth: 0 }}>
                       {label}

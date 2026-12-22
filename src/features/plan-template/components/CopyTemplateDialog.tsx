@@ -45,6 +45,7 @@ const CopyTemplateDialog = ({
   return (
     <AppDialog
       open={open}
+      surface="liquid"
       onClose={onClose}
       closeDisabled={mutation.isPending || uncertain}
       title={t('use')}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Stack, Typography, useMediaQuery } from "@mui/material";
+import { IconButton, Stack, Tooltip, Typography, useMediaQuery } from "@mui/material";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import { useTranslations } from "next-intl";
 import { AppCard, AppEmptyState, AppSectionHeader } from "@/base/components/ui";
@@ -84,12 +84,13 @@ const TemplateItinerary = ({
     <Stack
       ref={root}
       spacing={2}
-      sx={{ minWidth: 0, overflowWrap: "anywhere" }}
+      sx={{ minWidth: 0, overflowWrap: "anywhere", ...(compactActions && { '--app-timeline-rail-width': '44px' }) }}
     >
       <AppSectionHeader title={t("itinerary")} />
       {selectedDay && (
         <>
           <PlanDayTabs
+            variant={compactActions ? 'segmented' : 'default'}
             days={days}
             selectedDayId={selectedDay.id}
             onSelectDay={setSelectedDayId}
@@ -156,8 +157,20 @@ const TemplateItinerary = ({
                             : undefined
                         }
                         readOnly
+                        railAction={compactActions && onChoosePlace && activity.location?.trim() ? (
+                          <Tooltip title={t("addPlaceToTrip")}>
+                            <IconButton
+                              data-liquid-skip
+                              aria-label={`${t("addPlaceToTrip")}: ${activity.title}`}
+                              onClick={() => onChoosePlace(activity)}
+                              sx={{ width: 44, height: 44, flexShrink: 0, color: 'primary.main', bgcolor: 'transparent' }}
+                            >
+                              <AddRoundedIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        ) : undefined}
                       />
-                      {onChoosePlace && activity.location?.trim() && (
+                      {!compactActions && onChoosePlace && activity.location?.trim() && (
                         <AppButton
                           intent="text"
                           size="small"
@@ -166,7 +179,7 @@ const TemplateItinerary = ({
                           sx={{ alignSelf: "flex-start" }}
                           onClick={() => onChoosePlace(activity)}
                         >
-                          {t(compactActions ? "addPlaceShort" : "addPlaceToTrip")}
+                          {t("addPlaceToTrip")}
                         </AppButton>
                       )}
                     </Stack>

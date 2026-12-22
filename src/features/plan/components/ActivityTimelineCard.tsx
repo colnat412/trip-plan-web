@@ -69,6 +69,7 @@ export interface ActivityTimelineCardProps<
   onSelect?: () => void;
   // Số thứ tự hiện ở trục bên trái; bỏ trống thì không vẽ trục.
   order?: number;
+  railAction?: ReactNode;
   // Ảnh của hoạt động; chưa có thì ô ảnh hiện khung trống.
   imageUrl?: string | null;
   dragHandle?: ReactNode;
@@ -90,6 +91,7 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
   selected = false,
   onSelect,
   order,
+  railAction,
   imageUrl,
   dragHandle,
 }: ActivityTimelineCardProps<T>) => {
@@ -183,7 +185,10 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
           />
         )
       }
-      railDetails={<AppCategoryIcon category={activity.category} size={20} bare />}
+      railDetails={<>
+        <AppCategoryIcon category={activity.category} size={20} bare />
+        {railAction}
+      </>}
       status={activity.status !== 'PLANNED' && <Tooltip title={tStatus(activity.status)}><Box component="span" role="img" aria-label={tStatus(activity.status)} sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, color: isCompleted ? 'success.main' : activity.status === 'IN_PROGRESS' ? 'primary.main' : 'text.secondary', '& .MuiSvgIcon-root': { fontSize: 18 } }}>
           {isCompleted ? <CheckCircleRoundedIcon /> : activity.status === 'IN_PROGRESS' ? <AccessTimeRoundedIcon /> : <SkipNextRoundedIcon />}
         </Box></Tooltip>}
