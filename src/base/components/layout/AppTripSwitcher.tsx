@@ -26,20 +26,23 @@ import TripSwitcherResults from '@/features/trip/components/TripSwitcherResults'
 import { useTripContext } from '@/features/trip/context/TripContext';
 import { getTripCoverUrl } from '@/features/trip/utils/trip-cover';
 
+import type { Trip } from '@/features/trip/types';
+
 interface AppTripSwitcherProps {
+  selection?: { trip: Trip; onSelect: (trip: Trip) => void };
   actions?: ReactNode;
   navigateOnSelect?: boolean;
   compact?: boolean;
   description?: string;
 }
 
-const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, description }: AppTripSwitcherProps) => {
+const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, description, selection }: AppTripSwitcherProps) => {
   const t = useTranslations('navigation');
   const pathname = usePathname();
   const router = useRouter();
   const isTripsPage = pathname === '/trips' || pathname.startsWith('/trips/');
   const {
-    activeTrip,
+    activeTrip: workspaceTrip,
     selectTrip,
     openCreateTrip,
     isLoading,
@@ -47,6 +50,7 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
     refetchTrips,
     refreshTripList,
   } = useTripContext();
+  const activeTrip = selection?.trip ?? workspaceTrip;
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [anchorTripId, setAnchorTripId] = useState(activeTrip?.id);
   const open = Boolean(anchorEl);
@@ -244,7 +248,7 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
             }}
           />
         }
-        actions={
+        actions={!selection && (
           <Stack spacing={0.5}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'stretch' }}>
               {actions && (
@@ -279,7 +283,7 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
               </AppButton>
             )}
           </Stack>
-        }
+        )}
       >
         {open && (
           <TripSwitcherResults
@@ -287,8 +291,9 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
             scrollRoot={scrollRoot}
             selectedTripId={activeTrip.id}
             onSelect={(trip) => {
-              selectTrip(trip.id);
               handleClose();
+              if (selection) return selection.onSelect(trip);
+              selectTrip(trip.id);
               if (navigateOnSelect) router.push(`/plan?tripId=${encodeURIComponent(String(trip.id))}`);
               else {
                 // Keep the current workspace tab and its URL in sync with the selected trip.

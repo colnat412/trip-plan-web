@@ -15,6 +15,7 @@ import AppTripWorkspace from './AppTripWorkspace';
 import AppBottomNavigation from './AppBottomNavigation';
 import AppCreateTripButton from './AppCreateTripButton';
 import CreateTripHost from './CreateTripHost';
+import AssistantHost from '@/features/assistant/AssistantHost';
 import TripMembersHost from './TripMembersHost';
 import GlobalLoadingHost from './GlobalLoadingHost';
 import { TripProvider } from '@/features/trip/context/TripContext';
@@ -141,6 +142,7 @@ const AppShell = ({
         zIndex: theme.zIndex.appBar + 1,
       })}><AppCreateTripButton /></Box>}
       {withAccount && <CreateTripHost />}
+      {withAccount && <AssistantHost />}
       {withAccount && <TripMembersHost />}
       </Box>
       <LiquidGlassMaterials scope={frameRef} active={liquidActive} materialTheme={materialTheme} />
