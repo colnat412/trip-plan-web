@@ -1,15 +1,14 @@
 'use client';
 
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Box, ButtonBase, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
-import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
+import ExpandableReply from './ExpandableReply';
 import SendRounded from '@mui/icons-material/SendRounded';
 import AddRounded from '@mui/icons-material/AddRounded';
-import RestartAltRounded from '@mui/icons-material/RestartAltRounded';
 import { AppButton, AppCard, AppDialog, AppTextArea } from '@/base/components/ui';
 import AppTripSwitcher from '@/base/components/layout/AppTripSwitcher';
 import { formatDateRange } from '@/base/utils';
@@ -43,14 +42,26 @@ function Assistant({ userId }: { userId: string }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
-  const last = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const latest = turns.at(-1);
-  useEffect(() => {
-    if (!open) return;
-    const frame = requestAnimationFrame(() => last.current?.scrollIntoView({ block: 'start' }));
-    return () => cancelAnimationFrame(frame);
-  }, [latest, open]);
+  const attachLatest = useCallback((turn: HTMLDivElement | null) => {
+    const container = turn?.parentElement;
+    if (!turn || !container) return;
+    // Follow the new reply only while the reader stays at its original position.
+    let previousTop = container.scrollTop;
+    const reveal = () => {
+      if (Math.abs(container.scrollTop - previousTop) > 2 || turn.querySelector('[aria-expanded="true"]')) return;
+      const viewport = container.getBoundingClientRect();
+      const rect = turn.getBoundingClientRect();
+      const delta = Math.min(rect.top - viewport.top, rect.bottom - viewport.bottom);
+      if (delta > 0) container.scrollTop += delta;
+      previousTop = container.scrollTop;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(turn);
+    return () => observer.disconnect();
+  }, []);
   function reset() {
     setTurns([]);
     setDraft('');
@@ -99,7 +110,7 @@ function Assistant({ userId }: { userId: string }) {
   function reply(turn: Turn) {
     const { intent, question, answer } = turn;
     if (intent === 'sovereignty') return <Typography>{t('sovereignty')}</Typography>;
-    if (answer) return <TravelAnswer text={answer} />;
+    if (answer) return <ExpandableReply><TravelAnswer text={answer} /></ExpandableReply>;
     if (intent === 'help' || intent === 'unknown') return <>
       <Typography>{t(intent)}</Typography>{suggestions(intent === 'help' ? keys.filter(key => key !== 'new' && key !== 'help') : shortcuts)}
     </>;
@@ -155,17 +166,10 @@ function Assistant({ userId }: { userId: string }) {
     <AssistantLauncher onOpen={() => setOpen(true)} />
     <AppDialog open={open} onClose={() => setOpen(false)} mobilePresentation="screen" surface="liquid"
       title={t('title')} titleAlign="left" maxWidth="sm" contentScroll="children" paperSx={{ height: { sm: 'min(760px, 88dvh)' } }}
-      headerActions={<Stack direction="row" useFlexGap sx={{ gap: 1, flexShrink: 0, '& .MuiIconButton-root': { width: 44, height: 44 } }}>
-        <Tooltip title={t('reset')}>
-          <IconButton aria-label={t('reset')} onClick={reset} sx={{ color: 'text.secondary' }}>
-            <RestartAltRounded fontSize="small" />
-          </IconButton>
-        </Tooltip>
-        <Tooltip title={t('new')}>
-          <IconButton data-liquid-button="primary" color="primary" aria-label={t('new')}
-            onClick={startChat}><AddRounded /></IconButton>
-        </Tooltip>
-      </Stack>}
+      headerActions={<Tooltip title={t('new')}>
+        <IconButton data-liquid-button="primary" color="primary" aria-label={t('new')}
+          sx={{ width: 44, height: 44 }} onClick={startChat}><AddRounded /></IconButton>
+      </Tooltip>}
       actions={<Stack sx={{ width: '100%', gap: 1 }}>
         {!!matching.length && <Stack sx={{ maxHeight: '25dvh', overflowY: 'auto' }}>
           {matching.map(key => <AppButton key={key} intent="text" sx={{ justifyContent: 'flex-start' }}
@@ -206,19 +210,18 @@ function Assistant({ userId }: { userId: string }) {
           setSelected(nextTrip);
         } }}
       />}
-      <Stack role="log" aria-label={t('title')} useFlexGap sx={{ flex: 1, minHeight: 0, overflowY: 'auto', gap: 2, p: 1, overflowWrap: 'anywhere' }}>
+      <Stack role="log" aria-label={t('title')} useFlexGap sx={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowAnchor: 'none', gap: 2, p: 1, overflowWrap: 'anywhere' }}>
         {!turns.length && <Stack useFlexGap sx={{ alignItems: 'center', gap: 1.5, py: 2 }}>
           <AppMascot size={80} /><Typography variant="h6">{t('welcome')}</Typography>
           <Typography align="center" color="text.secondary">{t('intro')}</Typography>{suggestions(trip ? shortcuts : ['guide', 'explore', 'help'])}
         </Stack>}
-        {turns.map(turn => <Stack key={turn.id} ref={turn === latest ? last : null} useFlexGap sx={{ gap: 1, flexShrink: 0 }}>
+        {turns.map(turn => <Stack key={turn.id} ref={turn === latest ? attachLatest : null} useFlexGap sx={{ gap: 1, flexShrink: 0 }}>
           <Box sx={{ alignSelf: 'flex-end', maxWidth: '88%', bgcolor: 'primary.main', color: 'primary.contrastText',
             borderRadius: 'var(--app-radius-card)', px: 1.75, py: 1, whiteSpace: 'pre-wrap' }}>{turn.display ?? turn.question}</Box>
           <Stack direction="row" useFlexGap sx={{ alignItems: 'flex-start', gap: 0.5 }}>
-            {(turn.intent !== 'explore' || turn.answer) &&
-              <AppMascot size={36} mood={turn.intent === 'unknown' ? 'not_found' : turn.answer ? 'success' : 'welcome'} />}
+            <AppMascot size={36} mood={turn.intent === 'unknown' ? 'not_found' : turn.answer ? 'success' : 'welcome'} />
             <AppCard variant="outlined" sx={{ minWidth: 0, flex: 1, p: { xs: 1.5, sm: 2 } }}>
-              {open && <ExpandableReply>{reply(turn)}</ExpandableReply>}
+              {open && <Stack useFlexGap sx={{ gap: 1 }}>{reply(turn)}</Stack>}
             </AppCard>
           </Stack>
         </Stack>)}
@@ -239,46 +242,4 @@ function TravelAnswer({ text }: { text: string }) {
     </Stack>;
   }
   return <Typography sx={{ whiteSpace: 'pre-line' }}>{text}</Typography>;
-}
-
-const previewHeight = 200;
-
-function ExpandableReply({ children }: { children: ReactNode }) {
-  const t = useTranslations('assistant');
-  const content = useRef<HTMLDivElement>(null);
-  const [expanded, setExpanded] = useState(false);
-  const [long, setLong] = useState(false);
-
-  useEffect(() => {
-    const node = content.current;
-    if (!node) return;
-    const observer = new ResizeObserver(([entry]) => {
-      setLong(entry.contentRect.height > previewHeight);
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const collapsed = long && !expanded;
-  return <Stack useFlexGap sx={{ gap: 0.5 }}>
-    <Box sx={collapsed ? {
-      maxHeight: previewHeight, overflow: 'clip',
-      maskImage: 'linear-gradient(black calc(100% - 24px), transparent)',
-    } : undefined}>
-      <Stack ref={content} useFlexGap sx={{ gap: 1 }} onFocusCapture={event => {
-        if (collapsed && event.target.getBoundingClientRect().bottom >
-          event.currentTarget.getBoundingClientRect().top + previewHeight - 24) setExpanded(true);
-      }}>{children}</Stack>
-    </Box>
-    {long && <ButtonBase disableRipple data-liquid-skip aria-expanded={expanded}
-      sx={{ alignSelf: 'center', minHeight: 44, gap: 0.5, color: 'primary.main', fontSize: 13,
-        fontWeight: 600, '&.Mui-focusVisible': { outline: '2px solid', outlineOffset: 2 } }}
-      onClick={() => {
-        setExpanded(!expanded);
-        if (expanded) requestAnimationFrame(() => content.current?.parentElement?.scrollIntoView({ block: 'nearest' }));
-      }}>
-      {t(expanded ? 'less' : 'more')}
-      <ExpandMoreRounded sx={{ fontSize: 18, transform: expanded ? 'rotate(180deg)' : undefined }} />
-    </ButtonBase>}
-  </Stack>;
 }

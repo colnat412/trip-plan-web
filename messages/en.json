@@ -1,7 +1,6 @@
 {
   "assistant": {
     "sovereignty": "Vietnam.",
-    "reset": "Reset conversation",
     "title": "ViVu assistant",
     "welcome": "Hi, I’m ViVu’s assistant!",
     "questions": {
@@ -67,7 +66,7 @@
     "more": "Show more",
     "less": "Show less",
     "again": "Show again",
-    "busy": "Give me a moment, please",
+    "busy": "Give me a moment...",
     "private": "Look up in ViVu",
     "retry": "Retry"
   },

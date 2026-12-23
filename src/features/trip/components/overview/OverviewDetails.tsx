@@ -21,14 +21,14 @@ const OverviewDetails = ({ trip, now }: OverviewDetailsProps) => {
   const showUpcoming = !['COMPLETED', 'CANCELLED', 'DELETED'].includes(trip.status)
     && phase !== 'completed' && phase !== 'cancelled';
   return <Stack useFlexGap sx={{ width: '100%', minWidth: 0, gap: 'inherit' }}>
-    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: PAGE_SPACING, minWidth: 0 }}>
-      <Stack sx={{ flex: '1 1 0', minWidth: 0, gap: 1.5 }}>
+    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: { xs: 1.5, lg: PAGE_SPACING.md }, minWidth: 0 }}>
+      <Box sx={{ flex: { lg: '3 1 0' }, minWidth: 0 }}>
         <ActiveTripBanner trip={trip} compact notice={<TripCountdown trip={trip} now={now} />} />
-        <TripWorkspaceLinks tripId={trip.id} />
-      </Stack>
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', flex: '1 1 0', minWidth: 0 }}>
-        <TripBudgetCard key={`budget-${trip.id}`} trip={trip} now={now} compact />
       </Box>
+      <Stack useFlexGap sx={{ flex: { lg: '2 1 0' }, minWidth: 0, gap: PAGE_SPACING }}>
+        <TripWorkspaceLinks tripId={trip.id} />
+        <TripBudgetCard key={`budget-${trip.id}`} trip={trip} now={now} compact />
+      </Stack>
     </Box>
     {showUpcoming && <TripItineraryPreview key={`itinerary-${trip.id}-${planRevision}`} trip={trip} now={now} />}
     <TripPlaceSuggestions trip={trip} onActivityAdded={() => setPlanRevision(value => value + 1)} />

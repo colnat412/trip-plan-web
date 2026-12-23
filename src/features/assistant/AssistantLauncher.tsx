@@ -7,6 +7,7 @@ import AppMascot from '@/base/components/ui/AppMascot';
 import { DESKTOP_NAV_BREAKPOINT } from '@/base/components/layout/navigation/config';
 
 type Position = { x: number; y: number };
+const LAUNCHER_SIZE = 60;
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export default function AssistantLauncher({ onOpen }: { onOpen: () => void }) {
@@ -44,8 +45,8 @@ export default function AssistantLauncher({ onOpen }: { onOpen: () => void }) {
           moved.current = true;
           const area = bounds.current.getBoundingClientRect();
           setPosition({
-            x: clamp((start.left + dx - area.left) / Math.max(1, area.width - 56)),
-            y: clamp((start.top + dy - area.top) / Math.max(1, area.height - 56)),
+            x: clamp((start.left + dx - area.left) / Math.max(1, area.width - LAUNCHER_SIZE)),
+            y: clamp((start.top + dy - area.top) / Math.max(1, area.height - LAUNCHER_SIZE)),
           });
         }}
         onLostPointerCapture={event => {
@@ -69,16 +70,18 @@ export default function AssistantLauncher({ onOpen }: { onOpen: () => void }) {
         sx={theme => ({
           position: 'absolute', pointerEvents: 'auto', touchAction: 'none', cursor: 'grab',
           '&:active': { cursor: 'grabbing' }, borderRadius: '50%',
+          width: LAUNCHER_SIZE, height: LAUNCHER_SIZE, bgcolor: 'background.paper',
+          boxShadow: theme.shadows[3],
           '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main' },
           ...(position ? {
-            left: `calc((100% - 56px) * ${position.x})`,
-            top: `calc((100% - 56px) * ${position.y})`,
+            left: `calc((100% - ${LAUNCHER_SIZE}px) * ${position.x})`,
+            top: `calc((100% - ${LAUNCHER_SIZE}px) * ${position.y})`,
           } : {
             bottom: 0, right: 'max(0px, (100% - 400px) / 2)',
             [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { right: 0 },
           }),
         })}>
-        <AppMascot size={56} />
+        <AppMascot size={48} />
       </ButtonBase>
     </Tooltip>
   </Box>;

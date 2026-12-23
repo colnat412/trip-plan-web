@@ -1,6 +1,7 @@
+import ExpandableReply from './ExpandableReply';
 import { Stack, Typography } from '@mui/material';
 import { useLocale, useTranslations } from 'next-intl';
-import { AppButton, AppLinearProgress, AppErrorState, AppLoadingIndicator, AppMetricValue } from '@/base/components/ui';
+import { AppButton, AppLinearProgress, AppErrorState, AppMetricValue } from '@/base/components/ui';
 import { formatCurrency, formatDate, formatDateRange } from '@/base/utils';
 import CategorySpendingChart from '@/features/expense/components/CategorySpendingChart';
 import useTripBudgetSummary from '@/features/expense/hooks/useTripBudgetSummary';
@@ -22,6 +23,7 @@ export default function TripReply({ trip, command, day, userId, go }: {
   const plan = useTripPlan({ tripId, enabled: command === 'plan' || command === 'trip' });
   const balance = useTripSettlementSummary({ tripId, enabled: command === 'split' || command === 'expense' });
   const budget = useTripBudgetSummary({ tripId, enabled: command === 'budget' || command === 'expense' });
+  const waiting = <Typography role="status" color="text.secondary">{t('busy')}</Typography>;
   const query = command === 'budget' ? budget : command === 'split' || command === 'expense' ? balance : plan;
   const path = command === 'split' ? '/settlement' : command === 'expense' || command === 'budget' ? '/expenses' :
     command === 'plan' ? '/plan' : '/overview';
@@ -29,9 +31,9 @@ export default function TripReply({ trip, command, day, userId, go }: {
     {t('open', { name: t(command === 'weather' ? 'trip' : command) })}
   </AppButton>;
   if (command === 'weather') return <Stack><Typography>{trip.destination}</Typography>
-    <TripWeatherText trip={trip} />{open}</Stack>;
+    <TripWeatherText trip={trip} loadingFallback={waiting} />{open}</Stack>;
   if (query.error) return <AppErrorState compact status={query.error.status} onRetry={() => void query.refetch()} />;
-  if (query.isFetching || query.isStale || query.isLoading) return <AppLoadingIndicator />;
+  if (query.isFetching || query.isStale || query.isLoading) return waiting;
   const metric = (label: string, value: number, currency: string) => <Stack direction="row" useFlexGap
     sx={{ justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
     <Typography variant="body2">{label}</Typography><AppMetricValue>{formatCurrency(value, currency, locale)}</AppMetricValue>
@@ -82,23 +84,23 @@ export default function TripReply({ trip, command, day, userId, go }: {
       {me && metric(t('paid'), me.totalPaid, s.currency)}
       {me && metric(t('owed'), me.totalOwed, s.currency)}
       {budget.error ? <AppErrorState compact status={budget.error.status} onRetry={() => void budget.refetch()} />
-        : budget.isFetching || budget.isStale ? <AppLoadingIndicator />
+        : budget.isFetching || budget.isStale ? waiting
         : b && String(b.tripId) === tripId && b.currency === s.currency &&
-          <CategorySpendingChart compact breakdown={b.categoryBreakdown} currency={b.currency} totalBudget={b.totalBudget} />}
+          <CategorySpendingChart compact hideDetails breakdown={b.categoryBreakdown} currency={b.currency} totalBudget={b.totalBudget} />}
     </>}
-    {command === 'split' && s && <>
+    {command === 'split' && s && <ExpandableReply>
       <MyBalanceCard myBalance={s.myBalance} myStatus={s.myStatus} currency={s.currency} />
       {s.suggestedSettlements.filter(item => [String(item.fromUserId), String(item.toUserId)].includes(userId))
         .map(item => <Stack key={item.fromUserId + ':' + item.toUserId}>
           {metric(item.fromUserName + ' → ' + item.toUserName, item.amount, item.currency)}
         </Stack>)}
-    </>}
+    </ExpandableReply>}
     {command === 'trip' && p && <Typography>{p.destination}</Typography>}
-    {command === 'plan' && (current ? <>
+    {command === 'plan' && (current ? <ExpandableReply>
       {current.activities.map((activity, index) => <ActivityTimelineCard key={activity.id}
         activity={activity} order={index + 1} currency={trip.baseCurrency} readOnly compact />)}
       {!current.activities.length && <Typography>{t('empty')}</Typography>}
-    </> : <Typography>{t('noDay')}</Typography>)}
+    </ExpandableReply> : <Typography>{t('noDay')}</Typography>)}
     {open}
   </Stack>;
 }

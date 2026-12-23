@@ -1,7 +1,6 @@
 {
   "assistant": {
     "sovereignty": "Việt Nam.",
-    "reset": "Đặt lại cuộc trò chuyện",
     "title": "Trợ lý ViVu",
     "welcome": "Chào bạn, mình là Trợ lý của ViVu!",
     "questions": {
@@ -67,7 +66,7 @@
     "more": "Xem thêm",
     "less": "Thu gọn",
     "again": "Xem lại",
-    "busy": "Chờ mình một tí nhé",
+    "busy": "Đợi mình chút nhé...",
     "private": "Tra cứu trong ViVu",
     "retry": "Thử lại"
   },
