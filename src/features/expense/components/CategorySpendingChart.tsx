@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { Box, Collapse, Stack, Typography } from '@mui/material';
+import { Box, Collapse, Stack, Typography, useMediaQuery } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import { keyframes } from '@mui/material/styles';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
@@ -67,6 +67,7 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
   const tCategories = useTranslations('expense.categories');
   const detailsId = useId();
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const isDesktop = useMediaQuery((theme: Theme) => theme.breakpoints.up('md'));
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const categories = breakdown
     .map(item => ({ ...item,
@@ -127,12 +128,14 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
   return (
     <Box component="section" data-expense-chart sx={{ minWidth: 0, width: '100%',
       '& svg, & [role="button"], & button': { WebkitTapHighlightColor: 'transparent' } }}>
-      <Stack spacing={1.5}>
-        <Typography component="h2" sx={{ fontSize: '14px', fontWeight: 600 }}>{t('title')}</Typography>
         {categories.length === 0 ? <AppEmptyState title={t('empty')} icon={<DonutLargeRoundedIcon />} /> : (
-          <Stack spacing={0.75} sx={{ alignItems: 'center', minWidth: 0, width: '100%' }}>
-            <Box sx={{ width: compact ? 380 : 440, maxWidth: '100%', color: 'text.primary',
+          <Stack useFlexGap spacing={{ xs: 0.75, md: 3 }} direction={{ xs: 'column', md: 'row' }}
+            sx={{ alignItems: 'center', minWidth: 0, width: '100%' }}>
+            <Box sx={{ width: compact ? { xs: 380, md: 440 } : 440, maxWidth: '100%', color: 'text.primary',
+              flex: { md: '1 1 0' }, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1.5,
               userSelect: 'none', WebkitUserSelect: 'none' }}>
+              <Typography component="h2" sx={{ fontSize: '14px', fontWeight: 600,
+                textAlign: { md: 'center' } }}>{t('title')}</Typography>
               <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} width="100%" role="group" aria-label={summary}
                 style={{ display: 'block', fontFamily: 'inherit' }}>
                 <title>{summary}</title>
@@ -199,6 +202,7 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
             <AppButton data-liquid-skip intent="text" size="small" disableRipple aria-expanded={detailsOpen} aria-controls={detailsId}
               endIcon={<KeyboardArrowDownRoundedIcon sx={{ transform: detailsOpen ? 'rotate(180deg)' : undefined }} />}
               onClick={() => setDetailsOpen(open => !open)} sx={{
+                display: { xs: 'inline-flex', md: 'none' },
                 minHeight: 44, px: 1.25, alignSelf: 'center', justifyContent: 'center',
                 color: 'primary.main', fontWeight: 500,
                 background: 'transparent', border: 0, boxShadow: 'none',
@@ -206,9 +210,14 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
               }}>
               {t('categoryDetails', { count: categories.length })}
             </AppButton>
-            <Collapse id={detailsId} in={detailsOpen} timeout={0} sx={{ width: '100%' }}>
+            <Collapse id={detailsId} in={isDesktop || detailsOpen} timeout={0}
+              sx={{ width: { xs: '100%', md: 240, lg: 280 }, flexShrink: 0 }}>
+              <Typography component="h2" sx={{ display: { xs: 'none', md: 'block' },
+                fontSize: 14, fontWeight: 600, pb: 1.5 }}>
+                {t('categoryDetails', { count: categories.length })}
+              </Typography>
               <Box component="ul" sx={{
-                display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 0.75,
+                display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'minmax(0, 1fr)' }, gap: 0.75,
                 p: 0, m: 0, listStyle: 'none', width: '100%', minWidth: 0,
               }}>
                 {categories.map(item => {
@@ -251,7 +260,6 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
             </Collapse>
           </Stack>
         )}
-      </Stack>
     </Box>
   );
 };

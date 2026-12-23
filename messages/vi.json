@@ -196,6 +196,10 @@
       "note": "Ảnh dùng giao diện iPhone tiếng Việt. Tên nút có thể khác tùy ngôn ngữ và phiên bản iOS."
     },
     "install": "Cài ứng dụng",
+    "version": "Phiên bản {version}",
+    "installed": "Đã cài ứng dụng",
+    "releaseHistory": "Lịch sử cập nhật",
+    "noReleaseNotes": "Chưa có lịch sử phát hành",
     "iosTitle": "Cài Vi Vu",
     "iosDescription": "Thêm Vi Vu vào màn hình chính để mở nhanh hơn.",
     "iosShare": "1. Mở menu Chia sẻ của trình duyệt.",

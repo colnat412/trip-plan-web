@@ -23,6 +23,7 @@ import { axiosPut } from '@/base/api';
 import { AppToast } from '@/base/components/ui';
 import type { AppLocale } from '@/i18n/config';
 import AppInstallButton from '@/base/components/pwa/AppInstallButton';
+import AppInstallSettings from '@/base/components/pwa/AppInstallSettings';
 
 interface AppPreferencesProps {
   sx?: SxProps<Theme>;
@@ -111,7 +112,7 @@ const AppPreferences = ({ sx, menuLayout = false, dividers = false, compact = fa
         <AppPreferenceRow compact={compact} icon={<PaletteOutlinedIcon />} label={t('theme')}>
           {themeModeControl}
         </AppPreferenceRow>
-        <AppInstallButton menuItem divider={dividers} compact={compact} />
+        <AppInstallSettings divider={dividers} compact={compact} />
       </Stack>
     );
   }

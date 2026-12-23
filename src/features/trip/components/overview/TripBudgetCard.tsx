@@ -46,8 +46,10 @@ const TripBudgetCard = ({ trip, now, compact = false }: TripBudgetCardProps) => 
     {ready ? <Box component={AppLink} href={`/expenses?tripId=${encodeURIComponent(String(trip.id))}`}
       title={t('manageBudget')} sx={{
         display: 'flex', alignItems: 'center', gap: 1, minHeight: isRecap ? 46 : 52,
-        paddingInlineStart: paddingStart, paddingInlineEnd: compact ? 1.25 : 1.5,
-        py: 0.5, minWidth: 0, color: 'text.primary', textAlign: 'start',
+        ...(isRecap ? { px: 1.5, py: 1 } : {
+          paddingInlineStart: paddingStart, paddingInlineEnd: compact ? 1.25 : 1.5, py: 0.5,
+        }),
+        minWidth: 0, color: 'text.primary', textAlign: 'start',
         borderRadius: 'inherit',
         '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
       }}>

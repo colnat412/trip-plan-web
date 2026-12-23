@@ -116,6 +116,8 @@ export function TemplateSaveButton({
     height: 44,
     p: 0.75,
     borderRadius: 'var(--app-radius-control)',
+    backgroundColor: 'transparent',
+    boxShadow: 'none',
     '&:hover, &:active': { backgroundColor: 'transparent' },
     '&.Mui-focusVisible': { outline: '2px solid', outlineColor: onImage ? 'common.white' : 'primary.main', outlineOffset: 2 },
     '& .template-save-icon': {
@@ -161,7 +163,7 @@ export function TemplateSaveButton({
     const label = `${t(saved ? 'unsave' : 'save')}${hasCount ? ` · ${countLabel}` : ''}`;
     return (
       <Tooltip title={label}>
-        <Box component="span" sx={{ display: 'inline-flex', flexShrink: 0 }}>
+        <Box component="span" data-liquid-skip sx={{ display: 'inline-flex', flexShrink: 0 }}>
           {state.isGuest ? (
             <IconButton
               disableRipple

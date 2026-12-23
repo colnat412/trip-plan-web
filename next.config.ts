@@ -1,8 +1,19 @@
 import type { NextConfig } from 'next';
 import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { readFileSync } from 'node:fs';
+import { parseReleaseNotes } from './src/base/utils/release-notes';
+import { version } from './package.json';
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  env: {
+    // Preserve an existing deployment/build identifier; releases work without one.
+    NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || version,
+    NEXT_PUBLIC_APP_RELEASE_NOTES: JSON.stringify(parseReleaseNotes(
+      readFileSync(new URL('./CHANGELOG.md', import.meta.url), 'utf8'), version,
+    )),
+  },
+};
 
 const withNextIntl = createNextIntlPlugin();
 

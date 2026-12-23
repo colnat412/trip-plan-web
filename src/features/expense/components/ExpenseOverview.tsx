@@ -4,6 +4,7 @@ import AppErrorState from '@/base/components/ui/AppErrorState';
 import AppLoadingState from '@/base/components/ui/AppLoadingState';
 import AttachMoneyRoundedIcon from '@mui/icons-material/AttachMoneyRounded';
 import NorthEastRoundedIcon from '@mui/icons-material/NorthEastRounded';
+import AccountBalanceWalletRoundedIcon from '@mui/icons-material/AccountBalanceWalletRounded';
 
 import { useState } from 'react';
 import { Box, SvgIcon, Stack, Typography } from '@mui/material';
@@ -285,6 +286,8 @@ const ExpenseOverview = () => {
     { id: 'budget', label: t('spendingChart.budget'),
       amount: summary.totalBudget > 0 ? summary.totalBudget : null },
     { id: 'spent', label: t('metrics.actualSpent'), amount: summary.actualSpent },
+    { id: 'remaining', label: t(summary.remainingBudget < 0 ? 'metrics.overBudget' : 'metrics.compactRemaining'),
+      amount: summary.totalBudget > 0 ? Math.abs(summary.remainingBudget) : null },
   ] : [];
 
   return (
@@ -305,17 +308,24 @@ const ExpenseOverview = () => {
 
       <AppCard component="section"
         sx={{ width: '100%', minWidth: 0, flexShrink: 0, p: 2 }}
-        contentSx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}
+        contentSx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' },
+          alignItems: { md: 'center' }, justifyContent: { md: 'center' },
+          gap: { xs: 1.5, md: 4, lg: 6 } }}
       >
         {summary && (
-          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 1,
-            width: '100%', maxWidth: { sm: 440 }, alignSelf: 'center' }}>
+          <Box sx={{ display: 'flex', flexDirection: { xs: 'row', md: 'column' }, gap: { xs: 1, md: 1.5 },
+            width: { xs: '100%', md: 240, lg: 280 }, maxWidth: { sm: 440, md: 'none' },
+            flexShrink: 0, alignSelf: 'center' }}>
             {budgetMetrics.map(({ id, label, amount }) => {
               const isBudget = id === 'budget';
+              const isRemaining = id === 'remaining';
+              const valueColor = isBudget ? 'primary.main' : isRemaining && amount != null
+                ? summary.remainingBudget < 0 ? 'error.main' : 'success.main'
+                : 'text.primary';
               const editable = isBudget && canManage;
               const fullValue = amount == null ? t('metrics.noLimit') : formatCurrency(amount, currency, locale);
               const amountText = amount == null ? fullValue : formatCurrency(amount, currency, locale, false);
-              const MetricIcon = isBudget ? AttachMoneyRoundedIcon : NorthEastRoundedIcon;
+              const MetricIcon = isBudget ? AttachMoneyRoundedIcon : isRemaining ? AccountBalanceWalletRoundedIcon : NorthEastRoundedIcon;
               const content = (
                 <Stack component="span" sx={{ width: '100%', minWidth: 0, gap: 1,
                   paddingInlineStart: 0.25, paddingInlineEnd: 1, py: 0,
@@ -324,7 +334,8 @@ const ExpenseOverview = () => {
                     sx={{ alignItems: 'center', width: '100%', minHeight: 14, minWidth: 0 }}>
                     <MetricIcon aria-hidden="true" sx={{ fontSize: 16, flexShrink: 0, color: isBudget ? 'primary.main' : 'text.secondary' }} />
                     <Typography component="span" noWrap title={label}
-                      sx={{ color: 'text.secondary', fontSize: 11, fontWeight: 500, lineHeight: '14px', minWidth: 0 }}>
+                      sx={{ color: 'text.secondary', fontSize: { xs: 11, md: 12 }, fontWeight: 500,
+                        lineHeight: { xs: '14px', md: '16px' }, minWidth: 0 }}>
                       {label}
                     </Typography>
                     {editable && <SvgIcon aria-hidden="true" sx={{ fontSize: 14, color: 'primary.main', flexShrink: 0 }}>
@@ -332,19 +343,24 @@ const ExpenseOverview = () => {
                         fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </SvgIcon>}
                   </Stack>
-                  <AppMetricValue sx={{ color: isBudget ? 'primary.main' : 'text.primary',
-                    fontSize: 14, fontWeight: 700, lineHeight: '18px' }}>{amountText}</AppMetricValue>
+                  <AppMetricValue sx={{ color: valueColor,
+                    fontSize: { xs: 14, md: 16 }, fontWeight: 700,
+                    lineHeight: { xs: '18px', md: '20px' } }}>{amountText}</AppMetricValue>
                 </Stack>
               );
               return (
                 <AppCard key={id} variant="outlined" data-finance-custom-surface
                   sx={theme => {
                     const palette = theme.vars?.palette ?? theme.palette;
-                    return { minWidth: 0, minHeight: 46, display: 'flex', p: 0, ...(isBudget && {
+                    return { minWidth: 0, minHeight: { xs: 46, md: 72 },
+                      flex: { xs: '1 1 0', md: '0 0 auto' },
+                      display: isRemaining ? { xs: 'none', md: 'flex' } : 'flex',
+                      p: { xs: 0, sm: 0 }, ...(isBudget && {
                       borderColor: `color-mix(in srgb, ${palette.primary.main} 34%, ${palette.divider})`,
                     }) };
                   }}
-                  contentSx={{ display: 'flex', alignItems: 'stretch', borderRadius: 'inherit' }}>
+                  contentSx={{ display: 'flex', alignItems: 'stretch', borderRadius: 'inherit',
+                    minHeight: { xs: 44, md: 70 }, px: { xs: 0, md: 2 }, py: { xs: 0, md: 1 } }}>
                   {editable ? (
                     <AppButton data-liquid-skip intent="text" size="small" fullWidth wrapLabel disableRipple
                       aria-label={`${label}: ${fullValue}. ${t('setBudget')}`}
@@ -367,8 +383,8 @@ const ExpenseOverview = () => {
           </Box>
         )}
         {summary?.categoryBreakdown && (
-          <Stack spacing={1.5} sx={{ minWidth: 0, flex: { xl: '1 1 0' },
-            py: { xl: 1 }, justifyContent: 'center' }}>
+          <Stack spacing={1.5} sx={{ minWidth: 0, flex: { md: '1 1 0' }, maxWidth: { md: 800 },
+            py: { md: 1 }, justifyContent: 'center' }}>
             <CategorySpendingChart
               compact
               key={String(tripId)}

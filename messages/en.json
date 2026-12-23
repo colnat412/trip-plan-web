@@ -196,6 +196,10 @@
       "note": "Screenshots use Vietnamese iPhone menus. Labels may differ with your language and iOS version."
     },
     "install": "Install app",
+    "version": "Version {version}",
+    "installed": "App installed",
+    "releaseHistory": "Release history",
+    "noReleaseNotes": "No release notes yet",
     "iosTitle": "Install Vi Vu",
     "iosDescription": "Add Vi Vu to your Home Screen for quicker access.",
     "iosShare": "1. Open your browser's Share menu.",
