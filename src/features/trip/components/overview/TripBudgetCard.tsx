@@ -35,7 +35,7 @@ const TripBudgetCard = ({ trip, now, compact = false }: TripBudgetCardProps) => 
     : hasBudget ? t(isOver ? 'overBudget' : 'remaining') : t('budgetDisplay.spent');
   const ready = isRecap || (summary != null && !isLoading && !isStale && !error && mode != null);
   const missingSummary = !isLoading && !isStale && summary == null;
-  const paddingStart = compact ? 0.25 : 1.5;
+  const paddingStart = compact ? { xs: 0.25, lg: 1.5 } : 1.5;
   const title = <Typography component="h2" sx={{ fontSize: 14, fontWeight: 600, lineHeight: 1.4, overflowWrap: 'anywhere' }}>
     {isRecap ? t('budgetDisplay.recap') : t('tripBudget')}
   </Typography>;

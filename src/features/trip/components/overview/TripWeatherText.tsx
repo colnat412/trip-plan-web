@@ -8,12 +8,13 @@ import useTripWeather from '../../hooks/useTripWeather';
 import type { Trip } from '../../types';
 import WeatherConditionIcon from './WeatherConditionIcon';
 
-interface TripWeatherTextProps { trip: Trip }
+interface TripWeatherTextProps { trip: Trip; loadingFallback?: React.ReactElement }
 
-const TripWeatherText = ({ trip }: TripWeatherTextProps) => {
+const TripWeatherText = ({ trip, loadingFallback }: TripWeatherTextProps) => {
   const t = useTranslations('weather');
   const { weather, enabled, isLoading, error } = useTripWeather(trip);
   if (!enabled || weather?.state === 'HIDDEN') return null;
+  if (isLoading && loadingFallback) return loadingFallback;
   const summary = weather?.summary;
   const ready = weather?.state === 'READY' && summary;
   const temperature = ready ? Math.round(summary.temperatureC) : null;

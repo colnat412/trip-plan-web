@@ -3,7 +3,6 @@ import { Stack, Typography } from '@mui/material';
 import { useLocale, useTranslations } from 'next-intl';
 import { axiosPost, normalizeApiError } from '@/base/api';
 import { AppButton, AppSelect } from '@/base/components/ui';
-import AppMascot from '@/base/components/ui/AppMascot';
 import { places, travelPlace, travelTopic } from './commands';
 
 export default function TravelReply({ question, onAnswer }: { question: string; onAnswer: (text: string) => void }) {
@@ -44,8 +43,5 @@ export default function TravelReply({ question, onAnswer }: { question: string; 
     <Typography role="alert" color="error">{error}</Typography>
     <AppButton intent="text" onClick={() => { setError(''); setAttempt(n => n + 1); }}>{t('retry')}</AppButton>
   </Stack>;
-  return <Stack role="status" direction="row" sx={{ alignItems: 'center', gap: 1 }}>
-    <AppMascot size={44} mood="run" />
-    <Typography color="text.secondary">{t('busy')}</Typography>
-  </Stack>;
+  return <Typography role="status" color="text.secondary">{t('busy')}</Typography>;
 }

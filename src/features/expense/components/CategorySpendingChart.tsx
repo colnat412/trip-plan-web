@@ -18,6 +18,7 @@ interface CategorySpendingChartProps {
   currency: string;
   totalBudget: number;
   compact?: boolean;
+  hideDetails?: boolean;
 }
 
 const chartWidth = 360;
@@ -61,7 +62,7 @@ const ringSlice = (from: number, to: number, sliceOuterRadius: number) => {
   ].join(' ');
 };
 
-const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = false }: CategorySpendingChartProps) => {
+const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = false, hideDetails = false }: CategorySpendingChartProps) => {
   const locale = useLocale();
   const t = useTranslations('expense.spendingChart');
   const tCategories = useTranslations('expense.categories');
@@ -199,6 +200,7 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                 </text>
               </svg>
             </Box>
+            {!hideDetails && <>
             <AppButton data-liquid-skip intent="text" size="small" disableRipple aria-expanded={detailsOpen} aria-controls={detailsId}
               endIcon={<KeyboardArrowDownRoundedIcon sx={{ transform: detailsOpen ? 'rotate(180deg)' : undefined }} />}
               onClick={() => setDetailsOpen(open => !open)} sx={{
@@ -258,6 +260,7 @@ const CategorySpendingChart = ({ breakdown, currency, totalBudget, compact = fal
                 })}
               </Box>
             </Collapse>
+            </>}
           </Stack>
         )}
     </Box>
