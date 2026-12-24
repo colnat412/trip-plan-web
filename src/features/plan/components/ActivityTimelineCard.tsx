@@ -1,5 +1,6 @@
 'use client';
 
+import LockRoundedIcon from '@mui/icons-material/LockRounded';
 import type { ReactNode } from 'react';
 
 import { Box, ButtonBase, Tooltip, Typography } from '@mui/material';
@@ -36,6 +37,7 @@ export type ActivityTimelineData = Pick<
   | 'title'
   | 'category'
   | 'status'
+  | 'timeLocked'
   | 'startTime'
   | 'endTime'
   | 'location'
@@ -255,6 +257,7 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
                   px: 0.75, borderRadius: 'var(--app-radius-small)',
                   boxShadow: theme => `inset 0 0 0 1px ${(theme.vars ?? theme).palette.divider}`,
                 }}>
+                  {activity.timeLocked && <LockRoundedIcon titleAccess={tDialog('timeLocked')} sx={{ fontSize: 14, verticalAlign: 'middle', flexShrink: 0 }} />}
                   <Box component="span" sx={{ fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, fontVariantNumeric: 'tabular-nums' }}>{value || '--:--'}</Box>
                   <KeyboardArrowDownRoundedIcon sx={{ fontSize: 14, flexShrink: 0 }} />
                 </Box>
@@ -276,6 +279,7 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
               fontVariantNumeric: 'tabular-nums',
             }}
           >
+            {activity.timeLocked && <LockRoundedIcon titleAccess={tDialog('timeLocked')} sx={{ fontSize: 14, verticalAlign: 'middle', flexShrink: 0 }} />}
             {[activity.startTime, activity.endTime]
               .filter(Boolean)
               .map((time) => String(time).slice(0, 5))

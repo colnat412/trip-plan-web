@@ -204,10 +204,10 @@ const AppSelectControl = ({
           fontWeight: 600,
           transition:
             'background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease',
-          '& fieldset': {
+          '&:not(.Mui-disabled) fieldset': {
             border: 'none',
           },
-          '&:hover': {
+          '&:not(.Mui-disabled):hover': {
             borderColor: 'primary.main',
             bgcolor: isFiltered ? 'action.selected' : 'action.hover',
           },
@@ -309,10 +309,10 @@ const AppSelectControl = ({
           fontWeight: 600,
           border: '1px solid',
           borderColor: 'divider',
-          '& fieldset': {
+          '&:not(.Mui-disabled) fieldset': {
             border: 'none',
           },
-          '&:hover': {
+          '&:not(.Mui-disabled):hover': {
             borderColor: 'primary.main',
           },
           '& .MuiSelect-select': {
@@ -367,7 +367,7 @@ const AppSelectControl = ({
 
   const isFullWidth = fullWidth ?? true;
   return (
-    <FormControl fullWidth={isFullWidth} error={error} size={size}>
+    <FormControl disabled={selectProps.disabled} fullWidth={isFullWidth} error={error} size={size}>
       <InputLabel id={labelId} required={Boolean(selectProps.required) && !label.includes('*')} shrink={emptyLabel ? true : undefined}>{label}</InputLabel>
       <Select
         {...selectProps}

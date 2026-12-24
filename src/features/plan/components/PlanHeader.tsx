@@ -6,6 +6,7 @@ import ChecklistRoundedIcon from '@mui/icons-material/ChecklistRounded';
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
 import ImageRoundedIcon from '@mui/icons-material/ImageRounded';
 import MoreHorizRoundedIcon from '@mui/icons-material/MoreHorizRounded';
+import RouteRoundedIcon from '@mui/icons-material/RouteRounded';
 import PublishRoundedIcon from '@mui/icons-material/PublishRounded';
 import ShareRoundedIcon from '@mui/icons-material/ShareRounded';
 import { useLocale, useTranslations } from 'next-intl';
@@ -26,6 +27,8 @@ export interface PlanHeaderProps {
   currency: string;
   onOpenChecklist: () => void;
   onOpenAiPlanner?: () => void;
+  onOptimizeRoute?: () => void;
+  isLoadingRoute?: boolean;
   onPublishTemplate?: () => void;
   onOpenShare?: () => void;
   onOpenActivityLogs?: () => void;
@@ -40,6 +43,8 @@ const PlanHeader = ({
   currency,
   onOpenChecklist,
   onOpenAiPlanner,
+  onOptimizeRoute,
+  isLoadingRoute,
   onOpenShare,
   onPublishTemplate,
   onOpenActivityLogs,
@@ -110,6 +115,16 @@ const PlanHeader = ({
               <IconButton color="primary" aria-label={t('aiPlannerBtn')} onClick={onOpenAiPlanner} sx={{ width: 36, height: 36 }}>
                 <AutoAwesomeRoundedIcon sx={{ fontSize: 20 }} />
               </IconButton>
+            </Tooltip>
+          )}
+          {!readOnly && onOptimizeRoute && (
+            <Tooltip title={t('distance.optimizeBtn')}>
+              <Box component="span" sx={{ display: 'inline-flex' }}>
+                <IconButton color="primary" aria-label={t('distance.optimizeBtn')} onClick={onOptimizeRoute}
+                  disabled={isLoadingRoute} sx={{ width: 36, height: 36 }}>
+                  <RouteRoundedIcon sx={{ fontSize: 20 }} />
+                </IconButton>
+              </Box>
             </Tooltip>
           )}
           <AppActionMenu

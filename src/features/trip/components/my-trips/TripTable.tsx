@@ -1,5 +1,6 @@
 'use client';
 
+import { DestinationMapButton } from '@/features/plan/components/ActivityPinPicker';
 import { selectedSurface } from '@/base/theme/surfaces';
 
 import React, { useMemo } from 'react';
@@ -129,6 +130,7 @@ const TripTable = ({
         filterable: true,
         filterType: 'text',
         filterPlaceholder: t('filterDestinationPlaceholder'),
+        renderFilterAction: (value, onChange) => <DestinationMapButton value={value} onChange={onChange} />,
         getValue: (trip) => trip.destination || '',
         renderCell: (trip) => (
           <Typography

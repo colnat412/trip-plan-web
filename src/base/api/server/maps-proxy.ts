@@ -7,7 +7,7 @@ import { requireMapsAccess, readMapsBody } from './maps-access';
 
 export async function forwardMaps(
   request: NextRequest,
-  path: '/maps/places' | '/maps/location' | '/maps/distance' | '/maps/discovery',
+  path: '/maps/places' | '/maps/location' | '/maps/distance' | '/maps/discovery' | '/maps/nearby' | '/maps/reverse',
   regionsOnly = false,
 ) {
   const denied = await requireMapsAccess(request);
@@ -36,6 +36,10 @@ export async function forwardMaps(
             q: query.get('q') || '',
             lang: query.get('lang') || 'vi',
             regionsOnly,
+            ...(path === '/maps/nearby' ? {
+              radius: query.get('radius'),
+              category: query.get('category'),
+            } : {}),
             ...(path === '/maps/discovery' || path === '/maps/places' ? {
               destination: query.get('destination') || '',
               category: query.get('category') || '',

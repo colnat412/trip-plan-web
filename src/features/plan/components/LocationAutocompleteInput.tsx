@@ -1,6 +1,6 @@
 'use client';
 
-import type { MapsSource } from '@/base/types/maps';
+import type { MapsSource, MapCoordinates } from '@/base/types/maps';
 
 import { AppMapSearchPaper, AppMapSearchSourcesContext, AppLoadingIndicator, AppTextField } from '@/base/components/ui';
 
@@ -20,6 +20,7 @@ import usePlacesSearch from '../hooks/usePlacesSearch';
 
 export interface PlacePrediction {
   placeId: string;
+  coordinates?: MapCoordinates;
   mainText: string;
   secondaryText: string;
   description: string;
@@ -29,7 +30,8 @@ export interface PlacePrediction {
 export interface LocationAutocompleteInputProps {
   value: string;
   destination?: string;
-  onChange: (value: string) => void;
+  onChange: (value: string, point?: MapCoordinates) => void;
+  onPlaceSelect?: (place: PlacePrediction) => void;
   label?: string;
   placeholder?: string;
   error?: boolean;
@@ -43,6 +45,7 @@ const LocationAutocompleteInput = ({
   value,
   destination = '',
   onChange,
+  onPlaceSelect,
   label,
   placeholder,
   error,
@@ -88,7 +91,7 @@ const LocationAutocompleteInput = ({
         const filtered = [...optionsList] as PlacePrediction[];
         const rawInput = params.inputValue.trim();
 
-        if (rawInput !== '') {
+        if (!onPlaceSelect && rawInput !== '') {
           const isExactMatch = optionsList.some(
             (opt) =>
               typeof opt !== 'string' &&
@@ -124,7 +127,8 @@ const LocationAutocompleteInput = ({
           setInputValue(newValue);
         } else {
           const chosenText = newValue.description || newValue.mainText || '';
-          onChange(chosenText);
+          onChange(chosenText, newValue.coordinates);
+          onPlaceSelect?.(newValue);
           setInputValue(chosenText);
         }
       }}

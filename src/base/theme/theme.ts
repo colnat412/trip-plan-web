@@ -187,6 +187,25 @@ const appTheme = createTheme({
               ...interactionTransition(theme, ['border-color']),
             },
             ...interactionTransition(theme, ['box-shadow', 'background-color']),
+            '&.MuiInputBase-root.Mui-disabled': {
+              ...glassSurface(theme, 'navigation', {
+                opacity: 86, blur: 10,
+                backgroundColor: `color-mix(in srgb, ${palette.text.primary} 5%, ${palette.background.paper})`,
+              }),
+              border: 0,
+              borderColor: palette.divider,
+              boxShadow: 'none',
+              color: palette.text.disabled,
+              '& .MuiOutlinedInput-notchedOutline': { borderColor: palette.divider },
+              '& .MuiInputBase-input': {
+                color: 'inherit',
+                WebkitTextFillColor: 'currentColor',
+                opacity: 1,
+              },
+              '& .MuiSelect-select > span, & .MuiInputAdornment-root, & .MuiSvgIcon-root': {
+                color: palette.text.disabled,
+              },
+            },
             '&.Mui-focused:not(.Mui-error):not(.Mui-disabled)': {
               boxShadow: `0 0 0 3px color-mix(in srgb, ${palette.primary.main} 12%, transparent)`,
             },

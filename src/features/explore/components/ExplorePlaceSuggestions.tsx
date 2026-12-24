@@ -8,6 +8,7 @@ import { AppButton, AppEmptyState, AppLoadingState } from "@/base/components/ui"
 import { CATEGORY_CONFIG, type ActivityCategory } from "@/base/constants";
 import { useOptionalUserContext } from "@/features/user/context/UserContext";
 import { useOptionalTripContext } from "@/features/trip/context/TripContext";
+import PlaceThumbnail, { PhotoCredits, usePlacePhotos } from '@/features/trip/components/PlaceThumbnail';
 import useActivityDiscovery from "@/features/plan/hooks/useActivityDiscovery";
 import type { MapPlacePrediction } from "@/base/types/maps";
 
@@ -24,6 +25,7 @@ const ExplorePlaceSuggestions = ({ active, onChoose, onSuggestionsChange }: Prop
   const destination = trip?.destination ?? "";
   const category: ActivityCategory = "SIGHTSEEING";
   const result = useActivityDiscovery(destination, category, "", !account?.user || !active);
+  const photos = usePlacePhotos(active ? result.options.map(place => place.mainText) : [], destination);
   const suggestionsKey = JSON.stringify({ places: active ? result.options : [], category });
   useEffect(() => {
     onSuggestionsChange(JSON.parse(suggestionsKey));
@@ -47,9 +49,9 @@ const ExplorePlaceSuggestions = ({ active, onChoose, onSuggestionsChange }: Prop
               borderColor: "divider", borderRadius: "var(--app-radius-card)",
               "&:hover": { bgcolor: "action.hover" },
               "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: 2 } }}>
-            <Stack sx={{ height: 72, alignItems: "center", justifyContent: "center", color: "primary.main", bgcolor: "action.hover", borderRadius: "var(--app-radius-control)" }}>
+            <PlaceThumbnail src={photos.find(photo => photo.title === place.mainText)?.src} size="wide">
               {CATEGORY_CONFIG[category].icon ?? <PlaceOutlinedIcon />}
-            </Stack>
+            </PlaceThumbnail>
             <Stack spacing={0.5} useFlexGap sx={{ minWidth: 0, flex: 1, overflowWrap: "anywhere" }}>
               <Typography variant="body2" sx={{ fontWeight: 700, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{place.mainText || place.description}</Typography>
               <Typography variant="caption" color="text.secondary" title={place.secondaryText || place.description}
@@ -57,6 +59,7 @@ const ExplorePlaceSuggestions = ({ active, onChoose, onSuggestionsChange }: Prop
             </Stack>
           </ButtonBase>
         ))}</Stack>}
+      <PhotoCredits photos={photos} />
     </Stack>
   );
 };

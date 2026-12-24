@@ -327,32 +327,32 @@ const ExpenseOverview = () => {
               const amountText = amount == null ? fullValue : formatCurrency(amount, currency, locale, false);
               const MetricIcon = isBudget ? AttachMoneyRoundedIcon : isRemaining ? AccountBalanceWalletRoundedIcon : NorthEastRoundedIcon;
               const content = (
-                <Stack component="span" sx={{ width: '100%', minWidth: 0, gap: 1,
-                  paddingInlineStart: 0.25, paddingInlineEnd: 1, py: 0,
+                <Stack component="span" sx={{ width: '100%', minWidth: 0, gap: { xs: 0.5, md: 1 },
+                  boxSizing: 'border-box', py: { xs: 1.25, md: 0 },
+                  paddingInlineStart: { xs: 1.5, md: 0.25 }, paddingInlineEnd: { xs: 1.5, md: 1 },
                   alignItems: 'flex-start', justifyContent: 'center', textAlign: 'start' }}>
                   <Stack component="span" direction="row" useFlexGap spacing={0.5}
                     sx={{ alignItems: 'center', width: '100%', minHeight: 14, minWidth: 0 }}>
                     <MetricIcon aria-hidden="true" sx={{ fontSize: 16, flexShrink: 0, color: isBudget ? 'primary.main' : 'text.secondary' }} />
                     <Typography component="span" noWrap title={label}
-                      sx={{ color: 'text.secondary', fontSize: { xs: 11, md: 12 }, fontWeight: 500,
-                        lineHeight: { xs: '14px', md: '16px' }, minWidth: 0 }}>
+                      sx={{ color: 'text.secondary', fontSize: 12, fontWeight: { xs: 600, md: 500 },
+                        lineHeight: '16px', minWidth: 0 }}>
                       {label}
                     </Typography>
-                    {editable && <SvgIcon aria-hidden="true" sx={{ fontSize: 14, color: 'primary.main', flexShrink: 0 }}>
+                    {editable && <SvgIcon aria-hidden="true" sx={{ marginInlineStart: { xs: 'auto', md: 0 }, fontSize: 14, color: 'primary.main', flexShrink: 0 }}>
                       <path d="M13 21h8M4 16l-1 5 5-1L20 8a2.8 2.8 0 0 0-4-4L4 16Zm10-10 4 4"
                         fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </SvgIcon>}
                   </Stack>
                   <AppMetricValue sx={{ color: valueColor,
-                    fontSize: { xs: 14, md: 16 }, fontWeight: 700,
-                    lineHeight: { xs: '18px', md: '20px' } }}>{amountText}</AppMetricValue>
+                    fontSize: 16, fontWeight: 700, lineHeight: '20px' }}>{amountText}</AppMetricValue>
                 </Stack>
               );
               return (
                 <AppCard key={id} variant="outlined" data-finance-custom-surface
                   sx={theme => {
                     const palette = theme.vars?.palette ?? theme.palette;
-                    return { minWidth: 0, minHeight: { xs: 46, md: 72 },
+                    return { minWidth: 0, minHeight: { xs: 62, md: 72 },
                       flex: { xs: '1 1 0', md: '0 0 auto' },
                       display: isRemaining ? { xs: 'none', md: 'flex' } : 'flex',
                       p: { xs: 0, sm: 0 }, ...(isBudget && {
@@ -360,7 +360,7 @@ const ExpenseOverview = () => {
                     }) };
                   }}
                   contentSx={{ display: 'flex', alignItems: 'stretch', borderRadius: 'inherit',
-                    minHeight: { xs: 44, md: 70 }, px: { xs: 0, md: 2 }, py: { xs: 0, md: 1 } }}>
+                    minHeight: { xs: 60, md: 70 }, px: { xs: 0, md: 2 }, py: { xs: 0, md: 1 } }}>
                   {editable ? (
                     <AppButton data-liquid-skip intent="text" size="small" fullWidth wrapLabel disableRipple
                       aria-label={`${label}: ${fullValue}. ${t('setBudget')}`}

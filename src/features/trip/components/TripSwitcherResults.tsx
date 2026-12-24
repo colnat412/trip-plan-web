@@ -19,14 +19,14 @@ import { dropdownSelectedSurface } from '@/base/theme/surfaces';
 interface TripSwitcherResultsProps {
   search: string;
   scrollRoot?: HTMLDivElement | null;
-  selectedTripId: number | string;
+  selectedTrip: Trip;
   onSelect: (trip: Trip) => void;
 }
 
 const TripSwitcherResults = ({
   search,
   scrollRoot = null,
-  selectedTripId,
+  selectedTrip,
   onSelect,
 }: TripSwitcherResultsProps) => {
   const t = useTranslations('navigation');
@@ -52,17 +52,14 @@ const TripSwitcherResults = ({
     refetch,
     fetchNextPage,
   } = useTripSwitcherSearch(search);
-  if (isLoading)
-    return (
-      <Box aria-busy="true" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 160 }}>
-        <AppLoadingIndicator />
-      </Box>
-    );
+  // The current trip may be on a page that hasn't been fetched yet.
+  const otherTrips = trips.filter(trip => String(trip.id) !== String(selectedTrip.id));
+  const visibleTrips = isLoading ? [selectedTrip] : [selectedTrip, ...otherTrips];
   return (
-    <Box data-liquid-list aria-busy={isFetching || isFetchingNextPage}>
+    <Box data-liquid-list aria-busy={isLoading || isFetching || isFetchingNextPage}>
       <Stack spacing={0.5}>
-        {trips.map((trip) => {
-          const selected = String(trip.id) === String(selectedTripId);
+        {visibleTrips.map((trip) => {
+          const selected = trip === selectedTrip;
           return (
             <AppButton
               key={trip.id}
@@ -144,7 +141,12 @@ const TripSwitcherResults = ({
             </AppButton>
           );
         })}
-        {!trips.length && !error && (
+        {isLoading && (
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 88 }}>
+            <AppLoadingIndicator />
+          </Box>
+        )}
+        {search.trim() && !isLoading && !trips.length && !error && (
           <AppEmptyState compact title={t('noMatchingTrips')} sx={{ py: 2 }} />
         )}
         {error && (

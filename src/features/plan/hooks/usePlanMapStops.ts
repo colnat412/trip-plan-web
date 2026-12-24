@@ -28,7 +28,8 @@ const usePlanMapStops = (activities: PlanActivity[], destination: string) => {
   const language = locale === 'en' ? 'en' : 'vi';
   const [attempt, setAttempt] = useState(0);
   const cache = useRef(new Map<string, MapCoordinates | null>());
-  const addresses = activities.map(({ location }) => {
+  const addresses = activities.map(({ location, pin }) => {
+    if (pin) return '';
     const address = location?.trim() ?? '';
     const context = destination.trim();
     return address && context && !address.includes(',') &&
@@ -68,13 +69,13 @@ const usePlanMapStops = (activities: PlanActivity[], destination: string) => {
 
   const current = result.key === requestKey;
   const stops: MapStop[] = activities.flatMap((activity, index) => {
-    const coordinates = current ? result.locations[addresses[index]] : null;
+    const coordinates = activity.pin ?? (current ? result.locations[addresses[index]] : null);
     return coordinates ? [{
       id: String(activity.id), label: activity.title, order: index + 1,
       coordinates, completed: activity.status === 'COMPLETED',
     }] : [];
   });
-  const locationCount = addresses.filter(Boolean).length;
+  const locationCount = addresses.filter(Boolean).length + activities.filter(a => a.pin).length;
   return {
     stops,
     loading: locationCount > 0 && (!current || result.loading),

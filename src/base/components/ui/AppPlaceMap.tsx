@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import type { Map as MapInstance, GeoJSONSource, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MapCoordinates } from "@/base/types/maps";
+import { venuesAt, vectorStyleUrl, type Venue } from '@/base/utils/map-venues';
+import '@vietmap/vietmap-gl-js/dist/vietmap-gl.css';
 import { getVietmapStyle } from "@/base/utils/maps";
 import AppButton from "./AppButton";
 import { createJourneyPin, getJourneyPinImage, createCurrentLocationDot } from "@/base/utils/place-map-markers";
@@ -22,20 +24,41 @@ export interface PlaceMapBounds {
 }
 export interface AppPlaceMapProps {
   pins: PlaceMapPin[];
+  initialCenter?: MapCoordinates | null;
   fitVersion?: number;
   focusVersion?: number;
   bottomInset?: number;
   selected?: PlaceMapPin | null;
   onSelect?: (id: string) => void;
   onBoundsChange?: (bounds: PlaceMapBounds) => void;
+  onVenue?: (venue: Venue) => void;
   onPick?: (coordinates: MapCoordinates) => void;
   picked?: MapCoordinates | null;
   currentLocation?: MapCoordinates | null;
   locationVersion?: number;
 }
 // A dedicated clustered layer avoids itinerary numbering/route lines and keeps existing consumers intact.
-export default function AppPlaceMap({
+export default function AppPlaceMap(props: AppPlaceMapProps) {
+  const [fallback, setFallback] = useState(false);
+  const vector = !!props.onVenue && !fallback;
+  return <PlaceMapRenderer key={vector ? 'vector' : 'raster'} {...props} vector={vector}
+    onFallback={() => setFallback(true)} />;
+}
+
+// VIETMAP GL implements the MapLibre map, marker, source and popup APIs used below.
+// Keep all four objects on the same renderer, including after a raster fallback.
+type Renderer = Pick<typeof import('maplibre-gl'), 'Map' | 'Marker' | 'Popup' | 'AttributionControl'>
+  & Partial<Pick<typeof import('maplibre-gl'), 'setWorkerUrl'>>;
+async function loadRenderer(vector: boolean): Promise<Renderer> {
+  if (!vector) return import('maplibre-gl');
+  const sdk = await import('@vietmap/vietmap-gl-js/dist/vietmap-gl.js');
+  return sdk as unknown as Renderer;
+}
+
+function PlaceMapRenderer({
+  vector, onVenue, onFallback,
   pins,
+  initialCenter,
   fitVersion = 0,
   focusVersion,
   bottomInset = 0,
@@ -46,13 +69,13 @@ export default function AppPlaceMap({
   picked,
   currentLocation,
   locationVersion = 0,
-}: AppPlaceMapProps) {
+}: AppPlaceMapProps & { vector: boolean; onFallback: () => void }) {
   const t = useTranslations("interactiveMap");
   const theme = useTheme();
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapInstance | null>(null);
-  const callbacks = useRef({ onSelect, onBoundsChange, onPick });
+  const callbacks = useRef({ onSelect, onBoundsChange, onPick, onVenue, onFallback });
   const focusState = useRef<{
     token: string | number | null;
     inset: number;
@@ -65,9 +88,15 @@ export default function AppPlaceMap({
   const [ready, setReady] = useState(0);
   const [failed, setFailed] = useState(false);
   const color = theme.palette.primary.main;
+  const centered = useRef(false);
+  useEffect(() => {
+    if (!ready || !initialCenter || centered.current || !mapRef.current) return;
+    centered.current = true;
+    mapRef.current.jumpTo({ center: [initialCenter.longitude, initialCenter.latitude], zoom: 13 });
+  }, [ready, initialCenter]);
   const selectedOrder = selected ? pins.find(pin => pin.id === selected.id)?.order : undefined;
   useEffect(() => {
-    callbacks.current = { onSelect, onBoundsChange, onPick };
+    callbacks.current = { onSelect, onBoundsChange, onPick, onVenue, onFallback };
     locationInset.current = bottomInset;
   });
   useEffect(() => {
@@ -76,19 +105,24 @@ export default function AppPlaceMap({
     let map: MapInstance | undefined;
     let observer: ResizeObserver | undefined;
     let loaded = false;
+    const fail = () => {
+      if (!active) return;
+      if (vector) callbacks.current.onFallback();
+      else setFailed(true);
+    };
     const timer = setTimeout(() => {
-      if (active && !loaded) setFailed(true);
+      if (!loaded) fail();
     }, 10000);
     const start = async () => {
       try {
-        const style = getVietmapStyle();
+        const style = vector ? vectorStyleUrl() : getVietmapStyle();
         if (!style) {
-          if (active) setFailed(true);
+          fail();
           return;
         }
-        const library = await import("maplibre-gl");
+        const library = await loadRenderer(vector);
         if (!active || !container.current) return;
-        library.setWorkerUrl(
+        if (!vector) library.setWorkerUrl?.(
           `${window.location.origin}/maplibre/maplibre-gl-worker.mjs`,
         );
         map = new library.Map({
@@ -118,6 +152,10 @@ export default function AppPlaceMap({
         };
         map.on("load", () => {
           if (!active || !map) return;
+          if (vector && !map.getStyle().layers.some(layer => 'source-layer' in layer && layer['source-layer'] === 'poi')) {
+            fail();
+            return;
+          }
           loaded = true;
           clearTimeout(timer);
           map.addSource("places", {
@@ -147,7 +185,7 @@ export default function AppPlaceMap({
             layout: {
               "text-field": ["get", "point_count_abbreviated"],
               "text-size": 13,
-              "text-font": ["sans-serif"],
+              "text-font": vector ? ["Noto Sans Regular"] : ["sans-serif"],
             },
             paint: { "text-color": "#ffffff" },
           });
@@ -179,6 +217,7 @@ export default function AppPlaceMap({
         const showChoices = (
           choices: PlaceMapPin[],
           center: [number, number],
+          choose?: (choice: PlaceMapPin) => void,
         ) => {
           if (!map || !active) return;
           const group = document.createElement("div");
@@ -190,7 +229,8 @@ export default function AppPlaceMap({
             button.className = "place-map-choice";
             button.textContent = choice.title;
             button.addEventListener("click", () => {
-              callbacks.current.onSelect?.(choice.id);
+              if (choose) choose(choice);
+              else callbacks.current.onSelect?.(choice.id);
               popupRef.current?.remove();
             });
             group.appendChild(button);
@@ -211,6 +251,15 @@ export default function AppPlaceMap({
           });
           const feature = features[0];
           if (!feature) {
+            if (vector && callbacks.current.onVenue) {
+              const venues = venuesAt(map.queryRenderedFeatures(event.point));
+              if (venues.length === 1) return callbacks.current.onVenue(venues[0]);
+              if (venues.length > 1) {
+                showChoices(venues.map((v, i) => ({ ...v, title: v.name, id: String(i) })),
+                  [event.lngLat.lng, event.lngLat.lat], choice => callbacks.current.onVenue?.(venues[Number(choice.id)]));
+                return;
+              }
+            }
             callbacks.current.onPick?.({
               latitude: event.lngLat.lat,
               longitude: event.lngLat.wrap().lng,
@@ -284,13 +333,12 @@ export default function AppPlaceMap({
         });
         map.on("error", (event) => {
           const status = (event.error as { status?: number })?.status;
-          if (active && (!loaded || status === 401 || status === 403))
-            setFailed(true);
+          if ((!vector && !loaded) || status === 401 || status === 403) fail();
         });
         observer = new ResizeObserver(() => map?.resize());
         observer.observe(container.current);
       } catch {
-        if (active) setFailed(true);
+        fail();
       }
     };
     void start();
@@ -366,7 +414,7 @@ export default function AppPlaceMap({
     markerRef.current?.remove();
     markerRef.current = null;
     if (point) {
-      void import("maplibre-gl").then((library) => {
+      void loadRenderer(vector).then((library) => {
         if (!active) return;
         const element = createJourneyPin(color, picked ? undefined : selectedOrder);
         element.style.width = '48px';
@@ -409,6 +457,7 @@ export default function AppPlaceMap({
       active = false;
     };
   }, [
+    vector,
     picked,
     selected,
     ready,
@@ -424,7 +473,7 @@ export default function AppPlaceMap({
     const map = mapRef.current;
     if (!map || !ready || failed || !currentLocation || !locationVersion) return;
     let active = true;
-    void import("maplibre-gl").then(library => {
+    void loadRenderer(vector).then(library => {
       if (!active) return;
       locationMarkerRef.current?.remove();
       locationMarkerRef.current = new library.Marker({ element: createCurrentLocationDot(theme.palette.info.main, t('currentLocation')), anchor: 'center' })
@@ -440,7 +489,7 @@ export default function AppPlaceMap({
       });
     });
     return () => { active = false; };
-  }, [currentLocation, locationVersion, ready, failed, reducedMotion, theme.palette.info.main, t]);
+  }, [vector, currentLocation, locationVersion, ready, failed, reducedMotion, theme.palette.info.main, t]);
   if (failed)
     return (
       <Stack
@@ -470,7 +519,7 @@ export default function AppPlaceMap({
         height: "100%",
         minHeight: 0,
         colorScheme: "light",
-        "& .maplibregl-popup-content": {
+        "& .maplibregl-popup-content, & .vietmapgl-popup-content": {
           bgcolor: "background.paper",
           color: "text.primary",
           borderRadius: "var(--app-radius-card)",
@@ -478,7 +527,7 @@ export default function AppPlaceMap({
           pt: 5.5,
           boxShadow: 3,
         },
-        "& .maplibregl-popup-close-button": {
+        "& .maplibregl-popup-close-button, & .vietmapgl-popup-close-button": {
           width: 44,
           height: 44,
           color: "text.primary",

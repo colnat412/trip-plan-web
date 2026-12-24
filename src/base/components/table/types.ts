@@ -36,6 +36,7 @@ export interface AppTableColumn<T> {
   filterType?: ColumnFilterType;
   filterOptions?: ColumnFilterOption[];
   filterPlaceholder?: string;
+  renderFilterAction?: (value: string, onChange: (value: string) => void) => React.ReactNode;
   renderCell: (row: T, index: number) => React.ReactNode;
   getValue?: (row: T) => unknown;
 }

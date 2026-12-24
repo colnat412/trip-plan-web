@@ -10,6 +10,7 @@ import type { ActivityStatus, PlanActivity, RouteSegment } from '../types';
 import ActivityTimelineCard from './ActivityTimelineCard';
 import ActivityDistanceConnector from './ActivityDistanceConnector';
 import PlanEmptyState from './PlanEmptyState';
+import { routingAddress } from '../services/mapService';
 import useDayRouteDistances from '../hooks/useDayRouteDistances';
 import SortableActivity from './SortableActivity';
 import { applyActivityOrder, moveActivity } from '../utils/activity-order';
@@ -149,10 +150,10 @@ const DayTimelineList = ({
         {displayed.map((activity, idx) => {
           const nextActivity = displayed[idx + 1];
           const hasLocationCurrent = Boolean(
-            activity.location && activity.location.trim().length > 0,
+            routingAddress(activity),
           );
           const hasLocationNext = Boolean(
-            nextActivity?.location && nextActivity.location.trim().length > 0,
+            nextActivity && routingAddress(nextActivity),
           );
 
           const showConnector = Boolean(nextActivity && hasLocationCurrent && hasLocationNext);
@@ -187,8 +188,8 @@ const DayTimelineList = ({
 
               {nextActivity && showConnector && (
                 <ActivityDistanceConnector
-                  originLocation={activity.location!}
-                  destinationLocation={nextActivity.location!}
+                  originLocation={routingAddress(activity)}
+                  destinationLocation={routingAddress(nextActivity)}
                   distance={segment?.distance}
                   duration={segment?.duration}
                   isEstimated={segment?.isEstimated}

@@ -17,7 +17,7 @@ export interface AddActivityDialogProps {
   tripCurrency?: string;
   planDate?: string | null;
   destination?: string;
-  initialValues?: Pick<CreateActivityPayload, 'title' | 'location' | 'category'>;
+  initialValues?: Pick<CreateActivityPayload, 'title' | 'location' | 'category' | 'pin'>;
 }
 
 const AddActivityDialog = ({

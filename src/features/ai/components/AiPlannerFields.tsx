@@ -10,7 +10,6 @@ import AppLink from '@/base/components/ui/AppLink';
 import type useAiPlannerForm from '../hooks/useAiPlannerForm';
 import { AI_PLANNER_STYLES } from '../utils/planner-form';
 import AiPlannerStatus from './AiPlannerStatus';
-import { glassSurface } from '@/base/theme/surfaces';
 interface AiPlannerFieldsProps {
   form: ReturnType<typeof useAiPlannerForm>;
   tripId: string | number;
@@ -42,18 +41,8 @@ const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled =
     <Stack spacing={FORM_SPACING} sx={{ flex: '1 1 0', minWidth: 0 }}>
     {tripSelector}
     <Stack spacing={1}>
-      <Stack direction="row" spacing={compact ? 1 : 1.5} useFlexGap sx={theme => ({
-        alignItems: 'flex-start',
-        // Locked trip context is ready at mount, with no later material pass.
-        '& .MuiInputBase-root.Mui-disabled': {
-          ...glassSurface(theme, 'navigation', { opacity: 86, blur: 10 }),
-          border: 0, boxShadow: 'none',
-          color: 'text.secondary',
-          '& .MuiInputBase-input': { WebkitTextFillColor: (theme.vars?.palette ?? theme.palette).text.secondary },
-        },
-      })}>
+      <Stack direction="row" spacing={compact ? 1 : 1.5} useFlexGap sx={{ alignItems: 'flex-start' }}>
         <AppTextField
-          data-liquid-skip
           label={t('lockedDestinationLabel')}
           value={destination}
           disabled
@@ -63,7 +52,6 @@ const AiPlannerFields = ({ form, tripId, destination, days, currency, disabled =
           slotProps={{ input: { startAdornment: <InputAdornment position="start"><PlaceOutlinedIcon sx={{ fontSize: 18 }} /></InputAdornment> } }}
         />
         <AppTextField
-          data-liquid-skip
           label={t('daysLabel')}
           value={days}
           disabled

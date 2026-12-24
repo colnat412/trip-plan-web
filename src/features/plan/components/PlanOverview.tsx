@@ -188,11 +188,12 @@ const PlanOverview = ({
 
   const handleOpenOptimizeRoute = async () => {
     if (openingRoute.current || savingOrder.current) return;
+    const context = orderContext.current;
     openingRoute.current = true;
     setIsLoadingRoute(true);
     try {
       await fetchAllDayActivities();
-      setOptimizeDialogOpen(true);
+      if (context && orderContext.current === context) setOptimizeDialogOpen(true);
     } catch {
       showToast(t('toasts.error'), 'error');
     } finally {
@@ -343,23 +344,6 @@ const PlanOverview = ({
       onError: mutationError,
     },
   });
-  const { reorderActivitiesAsync } = useReorderDayActivities({
-    tripId: tripId ?? '',
-    dayId: selectedDay?.id ?? '',
-    options: {
-      onSuccess: () => {
-        showToast(t('toasts.optimizeSuccess'));
-        void refreshPlan();
-      },
-      onError: mutationError,
-    },
-  });
-  const handleApplyOptimizedRoute = async (activities: PlanActivity[]) => {
-    await reorderActivitiesAsync({
-      activityIds: activities.map((activity) => activity.id),
-    });
-  };
-
   const { reorderActivitiesAsync: saveManualOrder } = useReorderDayActivities({
     tripId: tripId ?? '',
     dayId: selectedDay?.id ?? '',
@@ -458,6 +442,10 @@ const PlanOverview = ({
           currency={overview?.baseCurrency ?? activeTrip?.baseCurrency ?? 'VND'}
           onOpenChecklist={() => setChecklistOpen(true)}
           onOpenAiPlanner={canManage ? () => setAiPlannerOpen(true) : undefined}
+          onOptimizeRoute={selectedDay && selectedDay.totalActivities > 1 && canWrite
+            && activeTrip?.status !== 'COMPLETED' && activeTrip?.status !== 'CANCELLED'
+            ? () => void handleOpenOptimizeRoute() : undefined}
+          isLoadingRoute={isLoadingRoute || isSavingOrder}
           onPublishTemplate={
             role === 'OWNER' ? () => setPublishOpen(true) : undefined
           }
@@ -478,8 +466,6 @@ const PlanOverview = ({
         <PlanDayToolbar
           day={selectedDay}
           currency={overview?.baseCurrency ?? activeTrip.baseCurrency}
-          onOptimizeRoute={canWrite ? () => void handleOpenOptimizeRoute() : undefined}
-          isLoadingRoute={isLoadingRoute || isSavingOrder}
           onResetDay={
             canManage ? () => setResetDayConfirmOpen(true) : undefined
           }
@@ -619,15 +605,17 @@ const PlanOverview = ({
         readOnly={!canWrite || Boolean(planError)}
       />
 
-      <OptimizeRouteDialog
-        key={`${tripId}:${activeDayId}`}
+      {optimizeDialogOpen && selectedDay && canWrite && <OptimizeRouteDialog
+        key={`${tripId}:${activeDayId}:${selectedDay.scheduleRevision}`}
         open={optimizeDialogOpen}
         onClose={() => setOptimizeDialogOpen(false)}
         dayNumber={selectedDay?.dayNumber ?? 1}
         activities={dayActivities}
-        destinationContext={activeTrip?.destination}
-        onApplyRoute={handleApplyOptimizedRoute}
-      />
+        day={selectedDay}
+        destination={activeTrip?.destination}
+        onStale={() => { setOptimizeDialogOpen(false); showToast(t('optimize.stale'), 'error'); void refreshPlan(); }}
+        onSaved={() => { setOptimizeDialogOpen(false); showToast(t('toasts.optimizeSuccess')); void refreshPlan(); }}
+      />}
 
       {convertExpenseActivity && (
         <AddExpenseDialog

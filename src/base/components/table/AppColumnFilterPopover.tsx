@@ -128,7 +128,7 @@ function FilterPopoverForm<T>({
       </Stack>
 
       {filterType === 'text' && (
-        <Box sx={{ pt: 0.5 }}>
+        <Box sx={{ pt: 0.5, display: 'flex', gap: 1, alignItems: 'center' }}>
           <AppTextField
             size="small"
             placeholder={
@@ -156,6 +156,7 @@ function FilterPopoverForm<T>({
               },
             }}
           />
+          {column.renderFilterAction?.(draftText, setDraftText)}
         </Box>
       )}
 

@@ -1,4 +1,4 @@
-import type { MapsSource } from '@/base/types/maps';
+import type { MapCoordinates, MapsSource } from '@/base/types/maps';
 import type { ActivityCategory } from '@/base/constants';
 
 export type { ActivityCategory } from '@/base/constants';
@@ -23,6 +23,8 @@ export interface PlanActivity {
   dayId: string;
   tripId: string;
   title: string;
+  pin?: MapCoordinates | null;
+  timeLocked?: boolean;
   startTime?: string | null;
   endTime?: string | null;
   location?: string | null;
@@ -39,6 +41,7 @@ export interface PlanActivity {
 }
 
 export interface PlanDay {
+  scheduleRevision: number;
   id: string;
   tripId: string;
   dayNumber: number;
@@ -94,6 +97,8 @@ export interface UpdatePlanDayPayload {
 export interface CreateActivityPayload {
   imageUploadId?: string;
   title: string;
+  pin?: MapCoordinates | null;
+  timeLocked?: boolean;
   startTime?: string;
   endTime?: string;
   location?: string;
@@ -104,9 +109,12 @@ export interface CreateActivityPayload {
 }
 
 export interface UpdateActivityPayload {
+  clearPin?: boolean;
   imageUploadId?: string;
   removeImage?: boolean;
   title?: string;
+  pin?: MapCoordinates | null;
+  timeLocked?: boolean;
   startTime?: string;
   endTime?: string;
   location?: string;
@@ -166,26 +174,6 @@ export interface RouteSegment {
   duration: DurationInfo;
   isEstimated?: boolean;
   source?: MapsSource;
-}
-
-export interface OptimizationResult {
-  originalActivities: PlanActivity[];
-  optimizedActivities: PlanActivity[];
-  originalDistanceMeters: number;
-  optimizedDistanceMeters: number;
-  originalDurationSeconds: number;
-  optimizedDurationSeconds: number;
-  savedDistanceMeters: number;
-  savedPercentage: number;
-  savedDurationSeconds: number;
-  formattedOriginalDistance: string;
-  formattedOptimizedDistance: string;
-  formattedSavedDistance: string;
-  formattedOriginalDuration: string;
-  formattedOptimizedDuration: string;
-  formattedSavedDuration: string;
-  isImprovement: boolean;
-  segments: RouteSegment[];
 }
 
 export type ActivityLogAction =

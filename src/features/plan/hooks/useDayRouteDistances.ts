@@ -12,7 +12,7 @@ export default function useDayRouteDistances(activities: PlanActivity[], locale:
       activity.tripId,
       activity.dayId,
       activity.id,
-      activity.location?.trim() || '',
+      activity.location?.trim() || '', activity.pin,
     ]),
     language,
     destinationContext,

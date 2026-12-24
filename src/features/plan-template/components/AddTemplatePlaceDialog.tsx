@@ -12,7 +12,7 @@ import type { CreateActivityPayload } from "@/features/plan/types";
 import usePlaceTripTarget from "../hooks/usePlaceTripTarget";
 export type TemplatePlaceSeed = Pick<
   CreateActivityPayload,
-  "title" | "location" | "category"
+  "title" | "location" | "category" | "pin"
 >;
 interface AddTemplatePlaceDialogProps {
   place: TemplatePlaceSeed;

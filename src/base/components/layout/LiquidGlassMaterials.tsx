@@ -95,7 +95,7 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
       });
       // Segments share one moving fill. Individual refractive layers would
       // filter that fill again and create a stacking context above it.
-      const next = Array.from(elements).filter(element => !element.matches('[data-segment]') && !element.closest('[data-liquid-skip]') &&
+      const next = Array.from(elements).filter(element => !element.matches('[data-segment], .MuiInputBase-root.Mui-disabled') && !element.closest('[data-liquid-skip]') &&
         !element.matches('[aria-roledescription="sortable"], [aria-roledescription="draggable"]')).map(element => {
         // The time capsule is 24px tall inside its existing 44px button.
         // Refract the visible capsule; let the original button own the press.

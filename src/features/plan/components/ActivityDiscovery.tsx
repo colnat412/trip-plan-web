@@ -6,8 +6,10 @@ import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { useTranslations } from 'next-intl';
 import { AppEmptyState, AppTextField, AppFilterChipGroup, AppLoadingState, AppInfiniteScrollTrigger } from '@/base/components/ui';
+import { LocationFieldRow, pointLabel } from './ActivityPinPicker';
 import AppMascot from '@/base/components/ui/AppMascot';
 import { ACTIVITY_CATEGORIES, CATEGORY_CONFIG } from '@/base/constants';
+import PlaceThumbnail, { PhotoCredits, usePlacePhotos } from '@/features/trip/components/PlaceThumbnail';
 import useActivityDiscovery from '../hooks/useActivityDiscovery';
 import type { ActivityCategory } from '../types';
 import type { PlacePrediction } from './LocationAutocompleteInput';
@@ -29,6 +31,7 @@ const ActivityDiscovery = ({ destination, category, disabled, onCategoryChange, 
   const resultKey = JSON.stringify([destination.trim(), category, search.trim()]);
   const visibleCount = page.key === resultKey ? page.count : 6;
   const { options, loading, error } = useActivityDiscovery(destination, category, search, disabled);
+  const photos = usePlacePhotos(options.slice(0, visibleCount).map(place => place.mainText), destination);
   const prompt = !search.trim() && destination.trim().length < 2 ? 'discoveryDestinationRequired'
     : search.trim().length === 1 ? 'discoverySearchMinLength'
     : category === 'OTHER' && !search.trim() ? 'discoverySearchRequired' : null;
@@ -42,8 +45,16 @@ const ActivityDiscovery = ({ destination, category, disabled, onCategoryChange, 
       <AppFilterChipGroup label={c(category)} showAll={false} value={category} allValue={category}
         onChange={(value) => { if (!disabled && ACTIVITY_CATEGORIES.includes(value)) onCategoryChange(value); }}
         options={ACTIVITY_CATEGORIES.map((value) => ({ value, label: c(value), icon: CATEGORY_CONFIG[value].icon }))} />
-      <AppTextField label={j('search')} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)}
-        slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon /></InputAdornment> } }} />
+      <LocationFieldRow destination={destination} disabled={disabled} onChange={(point, label, title) => {
+        onChoose({
+          placeId: pointLabel(point), source: 'vietmap', coordinates: point,
+          mainText: (title || label || search.trim()).slice(0, 255),
+          description: label || pointLabel(point), secondaryText: '',
+        });
+      }}>
+        <AppTextField label={j('search')} value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)}
+          slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon /></InputAdornment> } }} />
+      </LocationFieldRow>
       <Typography component="h3" sx={{ fontWeight: 700 }}>{search.trim() ? j('searchResults') : destination ? j('suggestions', { destination }) : j('choose')}</Typography>
       </Stack>
       {prompt ? <AppEmptyState compact title={j(prompt)} /> : loading ? <AppLoadingState local sx={{ flex: '1 1 0', minHeight: 0 }} /> : error ? (
@@ -55,9 +66,9 @@ const ActivityDiscovery = ({ destination, category, disabled, onCategoryChange, 
           <Stack divider={<Divider />}>
           {options.slice(0, visibleCount).map((place) => (
             <ButtonBase key={`${place.source}-${place.placeId}`} disabled={disabled} onClick={() => onChoose(place)}
-              sx={{ px: 1, py: 2, gap: 1.5, textAlign: 'left', justifyContent: 'flex-start', borderRadius: 0, minHeight: 72,
+              sx={{ px: 1, py: 1, gap: 1.5, textAlign: 'left', justifyContent: 'flex-start', borderRadius: 0, minHeight: 72,
                 '&:hover': { bgcolor: 'action.hover' }, '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 } }}>
-              <Box sx={{ color: 'primary.main', display: 'flex' }}>{CATEGORY_CONFIG[category].icon}</Box>
+              <PlaceThumbnail src={photos.find(photo => photo.title === place.mainText)?.src}>{CATEGORY_CONFIG[category].icon}</PlaceThumbnail>
               <Box sx={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 <Typography sx={{ fontWeight: 700 }}>{place.mainText}</Typography>
                 <Typography variant="caption" color="text.secondary">{place.secondaryText}</Typography>
@@ -71,6 +82,7 @@ const ActivityDiscovery = ({ destination, category, disabled, onCategoryChange, 
             hasMore={options.length > visibleCount}
             onLoadMore={() => setPage((current) => ({ key: resultKey,
               count: Math.min((current.key === resultKey ? current.count : 6) + 6, options.length) }))} />
+          <PhotoCredits photos={photos} />
         </Box>
       ) : <AppEmptyState compact title={j('empty')} />}
     </Stack>

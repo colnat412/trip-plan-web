@@ -1,5 +1,6 @@
 'use client';
 
+import PlaceThumbnail, { PhotoCredits, usePlacePhotos } from '@/features/trip/components/PlaceThumbnail';
 import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { DEFAULT_TRAVEL_IMAGE } from '@/base/constants/media';
@@ -52,6 +53,7 @@ const TripPlaceSuggestions = ({
   );
   const plan = useTripPlan({ tripId: trip.id });
   const suggestions = getPlaceSuggestions(trip.destination, discovery.options);
+  const photos = usePlacePhotos(suggestions.map(place => place.title), trip.destination);
   const days = plan.isStale || plan.error ? [] : (plan.plan?.days ?? []);
   const activities = days.flatMap((day) => day.activities ?? []);
   const [selected, setSelected] = useState<PlaceSuggestion | null>(null);
@@ -150,11 +152,13 @@ const TripPlaceSuggestions = ({
                         overflow: 'hidden',
                         borderRadius: 'var(--app-radius-card)',
                         bgcolor: 'action.hover',
-                        backgroundImage: `url(${JSON.stringify(place.imageUrl || DEFAULT_TRAVEL_IMAGE)})`,
+                        backgroundImage: `url(${JSON.stringify(DEFAULT_TRAVEL_IMAGE)})`,
+                        position: 'relative',
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                       }}
                     >
+                      <PlaceThumbnail size="cover" src={photos.find(photo => photo.title === place.title)?.src} />
                       {canWrite && writable && (
                         <AppButton
                           intent="text"
@@ -255,6 +259,7 @@ const TripPlaceSuggestions = ({
               })}
             </Box>
           )}
+          <PhotoCredits photos={photos} />
           {canWrite && writable && plan.error && (
             <AppErrorState
               compact

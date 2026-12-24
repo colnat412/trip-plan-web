@@ -1,5 +1,6 @@
 'use client';
 
+import { DestinationMapButton } from '@/features/plan/components/ActivityPinPicker';
 import { contentColumn } from '@/base/theme/content-layout';
 import AppErrorState from '@/base/components/ui/AppErrorState';
 
@@ -47,6 +48,7 @@ const MyTemplates = ({ embedded = false }: MyTemplatesProps) => {
             slotProps={{ htmlInput: { maxLength: 200, 'aria-label': t('search') },
               input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon /></InputAdornment> } }}
             sx={{ ...compactSearchFieldSx, flex: 1, minWidth: 0 }} />
+          <DestinationMapButton value={search} onChange={value => { setSearch(value); setPage(1); }} />
           <AppButton component={Link} href="/plan" intent="primary" size="small" startIcon={<PublishRoundedIcon />}
             sx={{ ...compactTouchTarget, height: 36, minHeight: 36, flexShrink: 0, px: 1.25, fontSize: 12,
               '&::before': { ...compactTouchTarget['&::before'], top: -4, bottom: -4 },

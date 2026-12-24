@@ -1,5 +1,6 @@
 'use client';
 
+import { DestinationMapButton } from '@/features/plan/components/ActivityPinPicker';
 import { AppLoadingIndicator, AppButton, AppPopover, AppTextField } from '@/base/components/ui';
 
 import { useId, useRef, useState, type ReactNode } from 'react';
@@ -194,59 +195,63 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
         contentMaxHeight={224}
         contentRef={setScrollRoot}
         header={
-          <AppTextField
-            autoFocus
-            inputRef={searchInput}
-            size="small"
-            placeholder={t('searchTrips')}
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            slotProps={{
-              htmlInput: { 'aria-label': t('searchTrips') },
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchRoundedIcon
-                      sx={{ fontSize: '16px', color: 'text.secondary' }}
-                    />
-                  </InputAdornment>
-                ),
-                endAdornment: search ? (
-                  <InputAdornment position="end">
-                    <IconButton
-                      size="small"
-                      aria-label={t('clearSearch')}
-                      onClick={() => {
-                        setSearch('');
-                        searchInput.current?.focus();
-                      }}
-                      sx={{ width: 32, height: 32 }}
-                    >
-                      <CloseRoundedIcon sx={{ fontSize: '16px' }} />
-                    </IconButton>
-                  </InputAdornment>
-                ) : undefined,
-              },
-            }}
-            sx={{
-              '& .MuiOutlinedInput-root': {
-                height: 36,
-                minHeight: 36,
-                px: 1,
-                borderRadius: 'var(--app-radius-control)',
-                bgcolor: 'action.hover',
-                fontSize: { xs: '16px', sm: '13px' },
-                '@media (hover: none) and (pointer: coarse)': { fontSize: '16px' },
-              },
-              '& .MuiOutlinedInput-input': {
-                py: 0,
-                px: 0,
-                fontSize: { xs: '16px', sm: '13px' },
-                '@media (hover: none) and (pointer: coarse)': { fontSize: '16px' },
-                lineHeight: '20px',
-              },
-            }}
-          />
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+            <AppTextField
+              autoFocus
+              inputRef={searchInput}
+              size="small"
+              placeholder={t('searchTrips')}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              slotProps={{
+                htmlInput: { 'aria-label': t('searchTrips') },
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchRoundedIcon
+                        sx={{ fontSize: '16px', color: 'text.secondary' }}
+                      />
+                    </InputAdornment>
+                  ),
+                  endAdornment: search ? (
+                    <InputAdornment position="end">
+                      <IconButton
+                        size="small"
+                        aria-label={t('clearSearch')}
+                        onClick={() => {
+                          setSearch('');
+                          searchInput.current?.focus();
+                        }}
+                        sx={{ width: 32, height: 32 }}
+                      >
+                        <CloseRoundedIcon sx={{ fontSize: '16px' }} />
+                      </IconButton>
+                    </InputAdornment>
+                  ) : undefined,
+                },
+              }}
+              sx={{
+                flex: 1, minWidth: 0,
+                '& .MuiOutlinedInput-root': {
+                  height: 36,
+                  minHeight: 36,
+                  px: 1,
+                  borderRadius: 'var(--app-radius-control)',
+                  bgcolor: 'action.hover',
+                  fontSize: { xs: '16px', sm: '13px' },
+                  '@media (hover: none) and (pointer: coarse)': { fontSize: '16px' },
+                },
+                '& .MuiOutlinedInput-input': {
+                  py: 0,
+                  px: 0,
+                  fontSize: { xs: '16px', sm: '13px' },
+                  '@media (hover: none) and (pointer: coarse)': { fontSize: '16px' },
+                  lineHeight: '20px',
+                },
+              }}
+            />
+            <DestinationMapButton value={search} onChange={setSearch} />
+          </Stack>
         }
         actions={!selection && (
           <Stack spacing={0.5}>
@@ -289,7 +294,7 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
           <TripSwitcherResults
             search={search}
             scrollRoot={scrollRoot}
-            selectedTripId={activeTrip.id}
+            selectedTrip={activeTrip}
             onSelect={(trip) => {
               handleClose();
               if (selection) return selection.onSelect(trip);

@@ -77,7 +77,7 @@ export default function useExploreMapSearch() {
     resolving:
       !!lookup && !location.error && (location.isStale || location.isFetching),
     error: enabled ? query.error : chosen ? location.error : null,
-    loginRequired: term.length >= 2 && !account?.isLoading && !account?.user,
+    loginRequired: !chosen && term.length >= 2 && !account?.isLoading && !account?.user,
     changeSearch: (value: string) => {
       setSearch(value);
       setChosen(null);

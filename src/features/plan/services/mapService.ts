@@ -3,7 +3,6 @@ export { formatDuration } from '@/base/utils/duration';
 import { axiosClient } from '@/base/api/axios-client';
 import type {
   DistanceResult,
-  OptimizationResult,
   PlanActivity,
   RouteSegment,
 } from '../types';
@@ -130,6 +129,10 @@ async function requestDistanceMatrix(
   return results;
 }
 
+export const routingAddress = (activity: PlanActivity) => activity.pin
+  ? activity.pin.latitude.toFixed(7) + ',' + activity.pin.longitude.toFixed(7)
+  : activity.location?.trim() || '';
+
 export async function getConsecutiveDistances(
   activities: PlanActivity[],
   lang = 'vi',
@@ -141,9 +144,7 @@ export async function getConsecutiveDistances(
   formattedTotalDistance: string;
   formattedTotalDuration: string;
 }> {
-  const activitiesWithLocation = activities.filter(
-    (a) => a.location && a.location.trim().length > 0,
-  );
+  const activitiesWithLocation = activities.map(a => ({ ...a, location: routingAddress(a) }));
 
   if (activitiesWithLocation.length < 2) {
     return {
@@ -161,12 +162,13 @@ export async function getConsecutiveDistances(
   for (let i = 0; i < activitiesWithLocation.length - 1; i++) {
     const originLocation = activitiesWithLocation[i].location!.trim();
     const destinationLocation = activitiesWithLocation[i + 1].location!.trim();
+    if (!originLocation || !destinationLocation) continue;
     if (!origins.includes(originLocation)) origins.push(originLocation);
     if (!destinations.includes(destinationLocation))
       destinations.push(destinationLocation);
   }
 
-  const matrix = await fetchDistanceMatrix(
+  const matrix = !origins.length ? new Map<string, DistanceResult>() : await fetchDistanceMatrix(
     origins,
     destinations,
     lang,
@@ -208,262 +210,5 @@ export async function getConsecutiveDistances(
     totalDurationSeconds,
     formattedTotalDistance: formatDistance(totalDistanceMeters),
     formattedTotalDuration: formatDuration(totalDurationSeconds, lang),
-  };
-}
-
-interface SolveOptimalRouteOptionsParams {
-    startIndex?: number;
-    lang?: string;
-    destinationContext?: string;
-  }
-
-export async function solveOptimalRoute(
-  activities: PlanActivity[],
-  options?: SolveOptimalRouteOptionsParams,
-): Promise<OptimizationResult> {
-  const lang = options?.lang || 'vi';
-  const startIndex = options?.startIndex ?? 0;
-  const destinationContext = options?.destinationContext;
-
-  const activitiesWithLocation = activities.filter(
-    (a) => a.location && a.location.trim().length > 0,
-  );
-  const activitiesWithoutLocation = activities.filter(
-    (a) => !a.location || a.location.trim().length === 0,
-  );
-
-  const defaultResult: OptimizationResult = {
-    originalActivities: activities,
-    optimizedActivities: activities,
-    originalDistanceMeters: 0,
-    optimizedDistanceMeters: 0,
-    originalDurationSeconds: 0,
-    optimizedDurationSeconds: 0,
-    savedDistanceMeters: 0,
-    savedPercentage: 0,
-    savedDurationSeconds: 0,
-    formattedOriginalDistance: '0 km',
-    formattedOptimizedDistance: '0 km',
-    formattedSavedDistance: '0 km',
-    formattedOriginalDuration: formatDuration(0, lang),
-    formattedOptimizedDuration: formatDuration(0, lang),
-    formattedSavedDuration: formatDuration(0, lang),
-    isImprovement: false,
-    segments: [],
-  };
-
-  if (activitiesWithLocation.length < 3) {
-    const consecutive = await getConsecutiveDistances(
-      activities,
-      lang,
-      destinationContext,
-    );
-    if (
-      consecutive.segments.length !==
-      Math.max(0, activitiesWithLocation.length - 1)
-    ) {
-      throw new Error('Map service could not find the required route');
-    }
-    return {
-      ...defaultResult,
-      originalDistanceMeters: consecutive.totalDistanceMeters,
-      optimizedDistanceMeters: consecutive.totalDistanceMeters,
-      originalDurationSeconds: consecutive.totalDurationSeconds,
-      optimizedDurationSeconds: consecutive.totalDurationSeconds,
-      formattedOriginalDistance: consecutive.formattedTotalDistance,
-      formattedOptimizedDistance: consecutive.formattedTotalDistance,
-      formattedOriginalDuration: consecutive.formattedTotalDuration,
-      formattedOptimizedDuration: consecutive.formattedTotalDuration,
-      segments: consecutive.segments,
-    };
-  }
-
-  const uniqueLocations: string[] = [];
-  activitiesWithLocation.forEach((a) => {
-    const loc = a.location!.trim();
-    if (!uniqueLocations.includes(loc)) uniqueLocations.push(loc);
-  });
-
-  const matrix = await fetchDistanceMatrix(
-    uniqueLocations,
-    uniqueLocations,
-    lang,
-    destinationContext,
-  );
-
-  // Không tối ưu dựa trên khoảng cách giả hoặc ma trận thiếu tuyến.
-  for (const from of uniqueLocations) {
-    for (const to of uniqueLocations) {
-      if (from !== to && !matrix.has(`${from}:::${to}`)) {
-        throw new Error('Map service could not find all required routes');
-      }
-    }
-  }
-  const getDistance = (from: string, to: string) => {
-    if (from === to) return 0;
-    return matrix.get(`${from}:::${to}`)!.distance.value;
-  };
-  const getDuration = (from: string, to: string) => {
-    if (from === to) return 0;
-    return matrix.get(`${from}:::${to}`)!.duration.value;
-  };
-
-  let originalDistanceMeters = 0;
-  let originalDurationSeconds = 0;
-  for (let i = 0; i < activitiesWithLocation.length - 1; i++) {
-    const originLocation = activitiesWithLocation[i].location!.trim();
-    const destinationLocation = activitiesWithLocation[i + 1].location!.trim();
-    originalDistanceMeters += getDistance(originLocation, destinationLocation);
-    originalDurationSeconds += getDuration(originLocation, destinationLocation);
-  }
-
-  // Bước 1: từ điểm xuất phát, chọn điểm gần nhất chưa đi qua.
-  const activityCount = activitiesWithLocation.length;
-  const visited = new Array<boolean>(activityCount).fill(false);
-  const route: number[] = [];
-
-  const validStart =
-    startIndex >= 0 && startIndex < activityCount ? startIndex : 0;
-  route.push(validStart);
-  visited[validStart] = true;
-
-  while (route.length < activityCount) {
-    const last = route[route.length - 1];
-    const lastLocation = activitiesWithLocation[last].location!.trim();
-    let nearestIndex = -1;
-    let nearestDistance = Infinity;
-
-    for (let i = 0; i < activityCount; i++) {
-      if (!visited[i]) {
-        const distance = getDistance(
-          lastLocation,
-          activitiesWithLocation[i].location!.trim(),
-        );
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearestIndex = i;
-        }
-      }
-    }
-
-    if (nearestIndex !== -1) {
-      visited[nearestIndex] = true;
-      route.push(nearestIndex);
-    } else {
-      break;
-    }
-  }
-
-  const computeRouteDistance = (routeIndices: number[]): number => {
-    let totalDistance = 0;
-    for (let index = 0; index < routeIndices.length - 1; index++) {
-      totalDistance += getDistance(
-        activitiesWithLocation[routeIndices[index]].location!.trim(),
-        activitiesWithLocation[routeIndices[index + 1]].location!.trim(),
-      );
-    }
-    return totalDistance;
-  };
-
-  let bestRoute = [...route];
-  let bestDistance = computeRouteDistance(bestRoute);
-  let improved = true;
-  let iterations = 0;
-
-  // Bước 2: thử đảo từng đoạn, chỉ giữ thứ tự làm tổng quãng đường ngắn hơn.
-  while (improved && iterations < 100) {
-    improved = false;
-    iterations++;
-
-    for (let i = 1; i < activityCount - 1; i++) {
-      for (let k = i + 1; k < activityCount; k++) {
-        const newRoute = [...bestRoute];
-        const reversedSegment = newRoute.slice(i, k + 1).reverse();
-        newRoute.splice(i, reversedSegment.length, ...reversedSegment);
-
-        const candidateDistance = computeRouteDistance(newRoute);
-        if (candidateDistance < bestDistance) {
-          bestDistance = candidateDistance;
-          bestRoute = newRoute;
-          improved = true;
-        }
-      }
-    }
-  }
-
-  let optimizedDurationSeconds = 0;
-  const segments: RouteSegment[] = [];
-  for (let i = 0; i < bestRoute.length - 1; i++) {
-    const fromActivity = activitiesWithLocation[bestRoute[i]];
-    const toActivity = activitiesWithLocation[bestRoute[i + 1]];
-    const originLocation = fromActivity.location!.trim();
-    const destinationLocation = toActivity.location!.trim();
-    const distanceMeters = getDistance(originLocation, destinationLocation);
-    const durationSeconds = getDuration(originLocation, destinationLocation);
-    optimizedDurationSeconds += durationSeconds;
-
-    const entry = matrix.get(`${originLocation}:::${destinationLocation}`);
-    segments.push({
-      fromActivityId: fromActivity.id,
-      toActivityId: toActivity.id,
-      origin: originLocation,
-      destination: destinationLocation,
-      distance: { text: formatDistance(distanceMeters), value: distanceMeters },
-      duration: {
-        text: formatDuration(durationSeconds, lang),
-        value: durationSeconds,
-      },
-      isEstimated: entry?.isEstimated,
-      source: entry?.source,
-    });
-  }
-
-  const reorderedActivities = bestRoute.map((originalIndex, newIndex) => {
-    return {
-      ...activitiesWithLocation[originalIndex],
-      orderIndex: newIndex,
-    };
-  });
-
-  const finalOptimizedActivities = [
-    ...reorderedActivities,
-    ...activitiesWithoutLocation.map((act, idx) => ({
-      ...act,
-      orderIndex: reorderedActivities.length + idx,
-    })),
-  ];
-
-  const savedDistanceMeters = Math.max(
-    0,
-    originalDistanceMeters - bestDistance,
-  );
-  const savedDurationSeconds = Math.max(
-    0,
-    originalDurationSeconds - optimizedDurationSeconds,
-  );
-  const savedPercentage =
-    originalDistanceMeters > 0
-      ? Math.round((savedDistanceMeters / originalDistanceMeters) * 100)
-      : 0;
-  const isBetter = savedDistanceMeters > 200; // at least 200m saved
-
-  return {
-    originalActivities: activities,
-    optimizedActivities: finalOptimizedActivities,
-    originalDistanceMeters,
-    optimizedDistanceMeters: bestDistance,
-    originalDurationSeconds,
-    optimizedDurationSeconds,
-    savedDistanceMeters,
-    savedPercentage,
-    savedDurationSeconds,
-    formattedOriginalDistance: formatDistance(originalDistanceMeters),
-    formattedOptimizedDistance: formatDistance(bestDistance),
-    formattedSavedDistance: formatDistance(savedDistanceMeters),
-    formattedOriginalDuration: formatDuration(originalDurationSeconds, lang),
-    formattedOptimizedDuration: formatDuration(optimizedDurationSeconds, lang),
-    formattedSavedDuration: formatDuration(savedDurationSeconds, lang),
-    isImprovement: isBetter,
-    segments,
   };
 }

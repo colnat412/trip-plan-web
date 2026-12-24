@@ -4,7 +4,7 @@ import { FORM_SPACING } from '@/base/theme/layout';
 import useDialogDraft from '@/base/hooks/use-dialog-draft';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { Box, Stack } from '@mui/material';
+import { Box, FormControlLabel, Stack, Switch } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
 import {
@@ -29,6 +29,8 @@ import type {
   PlanActivity,
   UpdateActivityPayload,
 } from '../types';
+import { LocationFieldRow } from './ActivityPinPicker';
+import type { MapCoordinates } from '@/base/types/maps';
 import LocationAutocompleteInput from './LocationAutocompleteInput';
 
 export interface EditActivityFormProps {
@@ -69,12 +71,14 @@ const EditActivityForm = ({
   const [status, setStatus] = useState<ActivityStatus>(
     activity.status || 'PLANNED',
   );
+  const [timeLocked, setTimeLocked] = useState(activity.timeLocked ?? false);
   const [startTime, setStartTime] = useState(
     activity.startTime ? activity.startTime.slice(0, 5) : '',
   );
   const [endTime, setEndTime] = useState(
     activity.endTime ? activity.endTime.slice(0, 5) : '',
   );
+  const [pin, setPin] = useState<MapCoordinates | null>(activity.pin ?? null);
   const [location, setLocation] = useState(activity.location || '');
   const [estimatedCost, setEstimatedCost] = useState<number | undefined>(
     activity.estimatedCost > 0 ? activity.estimatedCost : undefined,
@@ -84,7 +88,7 @@ const EditActivityForm = ({
   const [timeError, setTimeError] = useState('');
 
   useDialogDraft(() => ({
-    title, category, status, startTime, endTime, location, estimatedCost, note,
+    title, category, status, startTime, endTime, timeLocked, pin, location, estimatedCost, note,
     image: imageFile === undefined ? undefined : imageFile === null ? null : [imageFile.name, imageFile.size, imageFile.lastModified],
   }));
 
@@ -112,6 +116,10 @@ const EditActivityForm = ({
     }
     setTitleError('');
 
+    if (timeLocked && (!startTime || !endTime || endTime <= startTime)) {
+      setTimeError(tDialog('lockRequired'));
+      return;
+    }
     if (startTime && endTime && endTime < startTime) {
       setTimeError(tDialog('timeOrderInvalid'));
       return;
@@ -135,6 +143,9 @@ const EditActivityForm = ({
         title: title.trim(),
         category,
         status,
+        timeLocked,
+        pin,
+        clearPin: !pin,
         startTime: startTime.trim() || undefined,
         endTime: endTime.trim() || undefined,
         location: location.trim() || undefined,
@@ -167,54 +178,46 @@ const EditActivityForm = ({
           severity="error"
           onClose={() => setImageError(false)}
         />
-        <AppTextField
-          disabled={busy}
-          label={tDialog('titleLabel')}
-          placeholder={tDialog('titlePlaceholder')}
-          value={title}
-          onChange={(e) => {
-            setTitle(e.target.value);
-            if (titleError) setTitleError('');
-          }}
-          error={!!titleError}
-          helperText={titleError}
-          fullWidth
-          required
-        />
-
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'row',
-            gap: 2,
-          }}
-        >
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <AppSelect
-              disabled={busy}
-              label={tDialog('categoryLabel')}
-              mobilePresentation="dropdown"
-              value={category}
-              onChange={(e) => setCategory(e.target.value as ActivityCategory)}
-              options={categoryOptions}
-              fullWidth
-            />
-          </Box>
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <AppSelect
-              disabled={busy}
-              label={tDialog('statusLabel')}
-              mobilePresentation="dropdown"
-              value={status}
-              onChange={(e) => setStatus(e.target.value as ActivityStatus)}
-              options={statusOptions}
-              fullWidth
-            />
-          </Box>
-        </Box>
-
-        <Box sx={{ display: 'flex', gap: 2, minWidth: 0, alignItems: 'flex-start' }}>
-          <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: FORM_SPACING, alignItems: 'start' }}>
+          <AppTextField
+            disabled={busy}
+            label={tDialog('titleLabel')}
+            placeholder={tDialog('titlePlaceholder')}
+            value={title}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              if (titleError) setTitleError('');
+            }}
+            error={!!titleError}
+            helperText={titleError}
+            fullWidth
+            required
+          />
+          <AppSelect
+            disabled={busy}
+            label={tDialog('categoryLabel')}
+            mobilePresentation="dropdown"
+            value={category}
+            onChange={(e) => setCategory(e.target.value as ActivityCategory)}
+            options={categoryOptions}
+            fullWidth
+          />
+          <AppSelect
+            disabled={busy}
+            label={tDialog('statusLabel')}
+            mobilePresentation="dropdown"
+            value={status}
+            onChange={(e) => setStatus(e.target.value as ActivityStatus)}
+            options={statusOptions}
+            fullWidth
+          />
+          <Box sx={{
+            minWidth: 0,
+            '& .MuiOutlinedInput-root': { pr: 1 },
+            '& input[aria-haspopup="dialog"]': { px: 1.25, fontSize: 14 },
+            '& .MuiInputAdornment-root': { ml: 0 },
+            '@media (max-width: 359px)': { '& .MuiInputAdornment-root': { display: 'none' } },
+          }}>
             <AppTimePicker
               mode="range"
               label={tDialog('timeRangeLabel')}
@@ -229,18 +232,24 @@ const EditActivityForm = ({
               }}
             />
           </Box>
-          <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
-            <LocationAutocompleteInput
-              destination={destination}
-              disabled={busy}
-              label={tDialog('locationLabel')}
-              placeholder={tDialog('locationPlaceholder')}
-              value={location}
-              onChange={(newVal) => setLocation(newVal)}
-              fullWidth
-            />
-          </Box>
         </Box>
+        <LocationFieldRow pin={pin} disabled={busy} destination={destination} onChange={(point, label) => {
+          setPin(point);
+          if (label) setLocation(label);
+        }}>
+          <LocationAutocompleteInput
+            destination={destination}
+            disabled={busy}
+            label={tDialog('locationLabel')}
+            placeholder={tDialog('locationPlaceholder')}
+            value={location}
+            onChange={(newVal, point) => { setLocation(newVal); setPin(point ?? null); }}
+            fullWidth
+          />
+        </LocationFieldRow>
+        <FormControlLabel sx={{ m: 0, justifyContent: 'space-between' }} labelPlacement="start"
+          label={tDialog('timeLocked')} control={<Switch checked={timeLocked} disabled={busy}
+            onChange={(_, checked) => { setTimeLocked(checked); setTimeError(''); }} />} />
         <AppNumberInput
           emphasis="primary"
           size="small"

@@ -1,5 +1,6 @@
 'use client';
 
+import { LocationFieldRow, pointLabel } from '@/features/plan/components/ActivityPinPicker';
 import AppEmptyState from '@/base/components/ui/AppEmptyState';
 
 import AppErrorState from '@/base/components/ui/AppErrorState';
@@ -199,13 +200,16 @@ const PublishTemplateDialog = ({
               onChange={(e) => update({ title: e.target.value })}
               slotProps={{ htmlInput: { maxLength: 200 } }}
             />
-            <AppTextField
-              disabled={busy}
-              label={t('destination')}
-              value={payload.destination}
-              onChange={(e) => update({ destination: e.target.value })}
-              slotProps={{ htmlInput: { maxLength: 255 } }}
-            />
+            <LocationFieldRow destination={payload.destination} disabled={busy}
+              onChange={(point, label) => update({ destination: label || pointLabel(point) })}>
+              <AppTextField
+                disabled={busy}
+                label={t('destination')}
+                value={payload.destination}
+                onChange={(e) => update({ destination: e.target.value })}
+                slotProps={{ htmlInput: { maxLength: 255 } }}
+              />
+            </LocationFieldRow>
             <Stack
               spacing={1}
               role="group"

@@ -115,7 +115,10 @@ const AppTableFilterBar = <T,>({
                 variantType="search"
                 placeholder={column.label}
                 value={value ?? ''}
-                slotProps={{ htmlInput: { 'aria-label': column.label } }}
+                slotProps={{
+                  htmlInput: { 'aria-label': column.label },
+                  input: { endAdornment: column.renderFilterAction?.(String(value ?? ''), next => onFilterChange(column.id, next)) },
+                }}
                 onChange={(event) =>
                   onFilterChange(column.id, event.target.value)
                 }

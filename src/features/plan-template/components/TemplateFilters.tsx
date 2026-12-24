@@ -1,5 +1,6 @@
 'use client';
 
+import { DestinationMapButton } from '@/features/plan/components/ActivityPinPicker';
 import { useId, useState } from 'react';
 import { Box, MenuItem, Stack } from '@mui/material';
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
@@ -64,6 +65,7 @@ const TemplateFilters = ({
             '& .MuiOutlinedInput-root': { height: 44, minHeight: 44 },
           }}
         />
+        <DestinationMapButton value={search} onChange={onSearch} />
         <AppButton
           intent="secondary"
           size="small"

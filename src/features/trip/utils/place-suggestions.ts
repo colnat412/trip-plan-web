@@ -6,7 +6,6 @@ export interface PlaceSuggestion {
   id: string;
   title: string;
   location: string;
-  imageUrl?: string;
 }
 
 const normalize = (value: string) =>
@@ -34,62 +33,61 @@ const placeKey = (value: string) => {
 // Editorial starting points for the six popular destinations; maps adds live results.
 const cityPlaces: Record<
   string,
-  { title: string; imageUrl?: string; id?: string; street?: string }[]
+  { title: string; id?: string; street?: string }[]
 > = {
   'TP. Hồ Chí Minh': [
     {
       id: 'hcmc-independence-palace',
       title: 'Dinh Độc Lập',
       street: 'Đường Nam Kỳ Khởi Nghĩa',
-      imageUrl: '/places/independence-palace.jpg',
     },
     {
       id: 'hcmc-ben-thanh-market',
       title: 'Chợ Bến Thành',
       street: 'Đường Lê Lợi',
-      imageUrl: '/places/ben-thanh-market.jpg',
     },
-    { title: 'Landmark 81', imageUrl: '/destinations/saigon-photo.png' },
+    { title: 'Landmark 81' },
     { title: 'Bưu điện Trung tâm Sài Gòn' },
     { title: 'Phố đi bộ Nguyễn Huệ' },
     { title: 'Bảo tàng Chứng tích Chiến tranh' },
   ],
   'Hà Nội': [
-    { title: 'Hồ Gươm', imageUrl: '/destinations/hanoi-photo.jpg' },
+    { title: 'Hồ Gươm' },
     { title: 'Văn Miếu – Quốc Tử Giám' },
     { title: 'Phố cổ Hà Nội' },
     { title: 'Đền Ngọc Sơn' },
     { title: 'Chùa Một Cột' },
   ],
   'Đà Nẵng': [
-    { title: 'Cầu Rồng', imageUrl: '/destinations/danang-photo.jpg' },
+    { title: 'Cầu Rồng' },
     { title: 'Bãi biển Mỹ Khê' },
     { title: 'Ngũ Hành Sơn' },
     { title: 'Chùa Linh Ứng Bãi Bụt' },
     { title: 'Bảo tàng Điêu khắc Chăm' },
   ],
   'Đà Lạt': [
-    { title: 'Hồ Xuân Hương', imageUrl: '/destinations/dalat-photo.jpg' },
+    { title: 'Hồ Xuân Hương' },
     { title: 'Quảng trường Lâm Viên' },
     { title: 'Ga Đà Lạt' },
     { title: 'Thác Datanla' },
     { title: 'Thiền viện Trúc Lâm Đà Lạt' },
   ],
   'Hội An': [
-    { title: 'Phố cổ Hội An', imageUrl: '/destinations/hoian-photo.jpg' },
+    { title: 'Phố cổ Hội An' },
     { title: 'Chùa Cầu' },
     { title: 'Làng gốm Thanh Hà' },
     { title: 'Biển An Bàng' },
     { title: 'Làng rau Trà Quế' },
   ],
   'Phú Quốc': [
-    { title: 'Bãi Sao', imageUrl: '/destinations/phuquoc-photo.jpg' },
+    { title: 'Bãi Sao' },
     { title: 'Dinh Cậu' },
     { title: 'Bãi Trường' },
     { title: 'Nhà tù Phú Quốc' },
     { title: 'Vườn quốc gia Phú Quốc' },
   ],
 };
+
 export const getPlaceSuggestions = (
   destination: string,
   predictions: MapPlacePrediction[],
@@ -122,7 +120,6 @@ export const getPlaceSuggestions = (
           location: address && match
             ? match.secondaryText ? [place.title, match.secondaryText].join(', ') : match.description
             : [place.title, place.street, city.name].filter(Boolean).join(', '),
-          imageUrl: place.imageUrl,
         };
       })
     : [];

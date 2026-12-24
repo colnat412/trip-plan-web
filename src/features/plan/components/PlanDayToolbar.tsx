@@ -10,8 +10,6 @@ interface PlanDayToolbarProps {
   day: PlanDay;
   currency: string;
   onResetDay?: () => void;
-  onOptimizeRoute?: () => void;
-  isLoadingRoute?: boolean;
 }
 
 const PlanDayToolbar = ({ day, currency }: PlanDayToolbarProps) => {
