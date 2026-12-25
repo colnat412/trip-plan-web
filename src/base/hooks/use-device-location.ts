@@ -5,7 +5,7 @@ import type { MapCoordinates } from "@/base/types/maps";
 
 type LocationError = "locationDenied" | "locationTimeout" | "locationUnavailable";
 
-export default function useExploreLocation() {
+export default function useDeviceLocation() {
   const [coordinates, setCoordinates] = useState<MapCoordinates | null>(null);
   const [version, setVersion] = useState(0);
   const [locating, setLocating] = useState(false);

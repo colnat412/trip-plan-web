@@ -53,7 +53,7 @@ const ExplorePlaceSuggestions = ({ active, onChoose, onSuggestionsChange }: Prop
               {CATEGORY_CONFIG[category].icon ?? <PlaceOutlinedIcon />}
             </PlaceThumbnail>
             <Stack spacing={0.5} useFlexGap sx={{ minWidth: 0, flex: 1, overflowWrap: "anywhere" }}>
-              <Typography variant="body2" sx={{ fontWeight: 700, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{place.mainText || place.description}</Typography>
+              <Typography variant="body2" noWrap title={place.mainText || place.description} sx={{ fontWeight: 700 }}>{place.mainText || place.description}</Typography>
               <Typography variant="caption" color="text.secondary" title={place.secondaryText || place.description}
                 sx={{ overflow: "hidden", display: "-webkit-box", WebkitLineClamp: { xs: 1, md: 2 }, WebkitBoxOrient: "vertical" }}>{place.secondaryText || place.description}</Typography>
             </Stack>

@@ -6,7 +6,6 @@ const TemplatesLayout = ({ children }: TemplatesLayoutProps) => (
   <Box
     sx={{
       minHeight: '100%',
-      bgcolor: 'background.paper',
       color: 'text.primary',
     }}
   >

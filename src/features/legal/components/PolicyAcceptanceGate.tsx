@@ -22,7 +22,7 @@ const PolicyAcceptanceGate = ({ children, bypass = false }: PolicyAcceptanceGate
   // The auth interceptor is navigating to login. Never render an error screen
   // for an expired session while that navigation completes.
   if (visibleError?.status === 401) {
-    return <AppLoadingState sx={{ minHeight: '100dvh', bgcolor: 'background.paper' }} />;
+    return <AppLoadingState sx={{ minHeight: '100dvh' }} />;
   }
   if (visibleError) {
     return (
@@ -35,7 +35,6 @@ const PolicyAcceptanceGate = ({ children, bypass = false }: PolicyAcceptanceGate
           boxSizing: 'border-box',
           alignItems: 'center',
           justifyContent: 'center',
-          bgcolor: 'background.paper',
           color: 'text.primary',
         }}
       >
@@ -53,7 +52,7 @@ const PolicyAcceptanceGate = ({ children, bypass = false }: PolicyAcceptanceGate
   if (!user) {
     return (
       <AppLoadingState
-        sx={{ minHeight: '100dvh', bgcolor: 'background.paper' }}
+        sx={{ minHeight: '100dvh' }}
       />
     );
   }

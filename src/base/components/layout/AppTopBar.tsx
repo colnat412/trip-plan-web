@@ -83,7 +83,7 @@ const AppTopBar = ({ guest = false }: AppTopBarProps) => {
               },
             }}
           >
-            <AppBrand wordmarkOnly showTag={false} />
+            <AppBrand showTag={false} />
           </Box>
         </Box>
         {guest && <AppDesktopNavigation />}

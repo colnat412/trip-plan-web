@@ -1,23 +1,25 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Box, ButtonBase } from '@mui/material';
+import { Box, ButtonBase, useMediaQuery, useTheme } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import type { Map as VietmapMap } from '@vietmap/vietmap-gl-js';
 import '@vietmap/vietmap-gl-js/dist/vietmap-gl.css';
 import type { MapCoordinates } from '@/base/types/maps';
 
+import { createCurrentLocationDot } from '@/base/utils/place-map-markers';
 import { venuesAt, vectorStyleUrl, type Venue } from '@/base/utils/map-venues';
 
 interface Props {
   center?: MapCoordinates | null;
+  currentLocation?: MapCoordinates | null;
   point?: MapCoordinates | null;
   onChoose: (venue: Venue) => void;
   onPick: (point: MapCoordinates) => void;
   onFallback: () => void;
 }
 
-export default function ActivityVectorMap({ center, point, onChoose, onPick, onFallback }: Props) {
+export default function ActivityVectorMap({ center, point, currentLocation, onChoose, onPick, onFallback }: Props) {
   const t = useTranslations('interactiveMap');
   const container = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<VietmapMap>();
@@ -78,6 +80,23 @@ export default function ActivityVectorMap({ center, point, onChoose, onPick, onF
   useEffect(() => {
     if (map && lat != null && lng != null) map.jumpTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 15) });
   }, [map, lat, lng]);
+
+  const color = useTheme().palette.info.main;
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  useEffect(() => {
+    if (!map || !currentLocation) return;
+    const position: [number, number] = [currentLocation.longitude, currentLocation.latitude];
+    map.easeTo({ center: position, zoom: 14, duration: reducedMotion ? 0 : 300 });
+    let active = true;
+    let marker: import('@vietmap/vietmap-gl-js').Marker | undefined;
+    void import('@vietmap/vietmap-gl-js/dist/vietmap-gl.js').then(sdk => {
+      if (!active) return;
+      const element = createCurrentLocationDot(color, t('currentLocation'));
+      element.style.pointerEvents = 'none';
+      marker = new sdk.Marker({ element, anchor: 'center' }).setLngLat(position).addTo(map);
+    });
+    return () => { active = false; marker?.remove(); };
+  }, [map, currentLocation, color, reducedMotion, t]);
 
   const pinLat = point?.latitude;
   const pinLng = point?.longitude;

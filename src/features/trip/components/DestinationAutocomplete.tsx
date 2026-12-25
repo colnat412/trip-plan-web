@@ -91,6 +91,7 @@ const DestinationAutocomplete = ({
         onChange(next);
       }}>
         <Autocomplete<DestinationItem, false, false, false>
+          forcePopupIcon={false}
           slots={{ paper: AppMapSearchPaper }}
           disabled={disabled}
           options={options}

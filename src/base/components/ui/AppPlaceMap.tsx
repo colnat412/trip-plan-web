@@ -2,19 +2,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useTranslations } from "next-intl";
-import type { Map as MapInstance, GeoJSONSource, Marker } from "maplibre-gl";
+import type { Map as MapInstance, GeoJSONSource, Marker, ExpressionSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MapCoordinates } from "@/base/types/maps";
 import { venuesAt, vectorStyleUrl, type Venue } from '@/base/utils/map-venues';
 import '@vietmap/vietmap-gl-js/dist/vietmap-gl.css';
 import { getVietmapStyle } from "@/base/utils/maps";
 import AppButton from "./AppButton";
-import { createJourneyPin, getJourneyPinImage, createCurrentLocationDot } from "@/base/utils/place-map-markers";
+import { createJourneyPin, getJourneyPinImage, createBadgePin, getBadgePinImage, getLabelPillImage, createCurrentLocationDot } from "@/base/utils/place-map-markers";
 
 export interface PlaceMapPin extends MapCoordinates {
   id: string;
   title: string;
   order?: number;
+  /** Second label line, shown under the title once labels appear. */
+  detail?: string;
 }
 export interface PlaceMapBounds {
   west: number;
@@ -36,6 +38,10 @@ export interface AppPlaceMapProps {
   picked?: MapCoordinates | null;
   currentLocation?: MapCoordinates | null;
   locationVersion?: number;
+  /** Show pin titles from this zoom level; the selected pin is always labelled. Omit to keep pins icon-only. */
+  labelMinZoom?: number;
+  /** "drop" keeps the classic teardrop pin; "badge" draws round pins that grow and fill when selected. */
+  pinVariant?: 'drop' | 'badge';
 }
 // A dedicated clustered layer avoids itinerary numbering/route lines and keeps existing consumers intact.
 export default function AppPlaceMap(props: AppPlaceMapProps) {
@@ -69,6 +75,8 @@ function PlaceMapRenderer({
   picked,
   currentLocation,
   locationVersion = 0,
+  labelMinZoom,
+  pinVariant = 'drop',
 }: AppPlaceMapProps & { vector: boolean; onFallback: () => void }) {
   const t = useTranslations("interactiveMap");
   const theme = useTheme();
@@ -88,6 +96,7 @@ function PlaceMapRenderer({
   const [ready, setReady] = useState(0);
   const [failed, setFailed] = useState(false);
   const color = theme.palette.primary.main;
+  const pinImage = pinVariant === 'badge' ? getBadgePinImage : getJourneyPinImage;
   const centered = useRef(false);
   useEffect(() => {
     if (!ready || !initialCenter || centered.current || !mapRef.current) return;
@@ -189,7 +198,7 @@ function PlaceMapRenderer({
             },
             paint: { "text-color": "#ffffff" },
           });
-          map.addImage('journey-pin', getJourneyPinImage(color), { pixelRatio: 2 });
+          map.addImage('journey-pin', pinImage(color), { pixelRatio: 2 });
           map.addLayer({
             id: "place-pins",
             type: "symbol",
@@ -210,6 +219,33 @@ function PlaceMapRenderer({
             filter: ["!", ["has", "point_count"]],
             paint: { "circle-radius": 22, "circle-opacity": 0, "circle-translate": [0, -24], "circle-translate-anchor": "viewport" },
           });
+          if (labelMinZoom != null) {
+            // One horizontal pill per pin: it starts under the pin's disc and holds "title · detail".
+            // Drawn below the pins so the disc reads as the pill's leading icon; colliding pills are dropped.
+            const pill = getLabelPillImage('#ffffff', theme.palette.divider);
+            map.addImage('label-pill', pill.image, pill.options);
+            const selectedPill = getLabelPillImage(color);
+            map.addImage('label-pill-selected', selectedPill.image, selectedPill.options);
+            map.addLayer({
+              id: "place-labels",
+              type: "symbol",
+              source: "places",
+              filter: ["!", ["has", "point_count"]],
+              layout: {
+                "text-field": "",
+                "text-font": vector ? ["Noto Sans Regular"] : ["sans-serif"],
+                "text-size": 12,
+                "text-anchor": "left",
+                "text-justify": "left",
+                "text-max-width": 40,
+                "icon-image": "",
+                "icon-text-fit": "both",
+                // top, right, bottom, left (px): the left side reaches back under the pin's disc.
+                "icon-text-fit-padding": [7, 12, 7, 26],
+              },
+              paint: { "text-color": theme.palette.text.primary },
+            }, "place-pins");
+          }
           setReady((value) => value + 1);
           reportBounds();
         });
@@ -361,12 +397,12 @@ function PlaceMapRenderer({
     const map = mapRef.current;
     if (!map || !ready || failed) return;
     popupRef.current?.remove();
-    map.updateImage('journey-pin', getJourneyPinImage(color));
+    map.updateImage('journey-pin', pinImage(color));
     const numberedPins = new Set(pins.map(pin => pin.order));
     for (const order of numberedPins) {
       if (order == null || !Number.isInteger(order) || order <= 0) continue;
       const imageId = `journey-pin-${order}`;
-      const image = getJourneyPinImage(color, order);
+      const image = pinImage(color, order);
       if (map.hasImage(imageId)) map.updateImage(imageId, image);
       else map.addImage(imageId, image, { pixelRatio: 2 });
     }
@@ -374,7 +410,7 @@ function PlaceMapRenderer({
       type: "FeatureCollection",
       features: pins.map((pin) => ({
         type: "Feature",
-        properties: { id: pin.id, title: pin.title,
+        properties: { id: pin.id, title: pin.title, detail: pin.detail ?? '',
           pinImage: pin.order != null && Number.isInteger(pin.order) && pin.order > 0 ? `journey-pin-${pin.order}` : 'journey-pin' },
         geometry: { type: "Point", coordinates: [pin.longitude, pin.latitude] },
       })),
@@ -383,7 +419,31 @@ function PlaceMapRenderer({
       map.setFilter("place-pins", ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], !picked ? selected?.id ?? '' : '']]);
     if (map.getLayer("clusters"))
       map.setPaintProperty("clusters", "circle-color", color);
-  }, [pins, ready, color, failed, selected?.id, picked]);
+    if (map.getLayer("place-labels") && labelMinZoom != null) {
+      const isSelected: ExpressionSpecification = ["==", ["get", "id"], !picked ? selected?.id ?? '' : ''];
+      const line = (detailColor: string): ExpressionSpecification => ["case", ["==", ["get", "detail"], ""], ["get", "title"],
+        ["format", ["get", "title"], {}, " · " , { "text-color": detailColor }, ["get", "detail"], { "text-color": detailColor }]];
+      const label: ExpressionSpecification = ["case", isSelected,
+        line("rgba(255, 255, 255, 0.8)"), line(theme.palette.text.secondary)];
+      // MapLibre only accepts ["zoom"] as the input of a top-level step, so the selected-pin case goes inside it.
+      map.setLayoutProperty("place-labels", "text-field", ["step", ["zoom"],
+        ["case", isSelected, label, ""],
+        labelMinZoom, label,
+      ]);
+      map.setLayoutProperty("place-labels", "icon-image", ["step", ["zoom"],
+        ["case", isSelected, "label-pill-selected", ""],
+        labelMinZoom, ["case", isSelected, "label-pill-selected", "label-pill"],
+      ]);
+      map.setPaintProperty("place-labels", "text-color",
+        ["case", isSelected, "#ffffff", theme.palette.text.primary]);
+      const selectedPill = getLabelPillImage(color);
+      map.updateImage('label-pill-selected', selectedPill.image);
+      // Offsets are in ems of the 12px text, measured from the pin tip to the disc's right edge and vertical centre.
+      map.setLayoutProperty("place-labels", "text-offset", pinVariant === 'badge'
+        ? ["case", isSelected, ["literal", [2.2, -3]], ["literal", [1.9, -2.5]]]
+        : ["case", isSelected, ["literal", [2.2, -3]], ["literal", [1.8, -2.6]]]);
+    }
+  }, [pins, ready, color, failed, selected?.id, picked, labelMinZoom, theme.palette.text.secondary, theme.palette.text.primary, pinImage, pinVariant]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || failed || !fitVersion || !pins.length) return;
@@ -416,11 +476,15 @@ function PlaceMapRenderer({
     if (point) {
       void loadRenderer(vector).then((library) => {
         if (!active) return;
-        const element = createJourneyPin(color, picked ? undefined : selectedOrder);
-        element.style.width = '48px';
-        element.style.height = '58px';
+        // A manually picked spot keeps the teardrop; a selected badge pin grows and fills with the primary colour.
+        const badge = pinVariant === 'badge' && !picked;
+        const element = badge
+          ? createBadgePin(color, selectedOrder, true)
+          : createJourneyPin(color, picked ? undefined : selectedOrder);
+        element.style.width = badge ? '53px' : '48px';
+        element.style.height = badge ? '60px' : '58px';
         element.style.pointerEvents = 'none';
-        element.style.filter = 'drop-shadow(0 3px 5px #00000040)';
+        if (!badge) element.style.filter = 'drop-shadow(0 3px 5px #00000040)';
         element.setAttribute('role', 'img');
         element.setAttribute('aria-label', selected?.title ?? t('mapLabel'));
         markerRef.current = new library.Marker({ element, anchor: 'bottom' })
@@ -467,6 +531,7 @@ function PlaceMapRenderer({
     bottomInset,
     focusVersion,
     selectedOrder,
+    pinVariant,
     t,
   ]);
   useEffect(() => {

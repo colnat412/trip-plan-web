@@ -25,7 +25,7 @@ import AddTemplatePlaceDialog, {
 } from "@/features/plan-template/components/AddTemplatePlaceDialog";
 import useExplorePlaces from "../hooks/useExplorePlaces";
 import useExploreMapSearch from "../hooks/useExploreMapSearch";
-import useExploreLocation from "../hooks/useExploreLocation";
+import useDeviceLocation from "@/base/hooks/use-device-location";
 import type { ExploreItinerary, ExploreMapSelection } from "../types";
 import ExploreMapSearch from "./ExploreMapSearch";
 import ExploreBrowseSheet from "./ExploreBrowseSheet";
@@ -39,7 +39,7 @@ export default function ExploreView() {
   const [picking, setPicking] = useState(false);
   const model = useExplorePlaces();
   const search = useExploreMapSearch();
-  const location = useExploreLocation();
+  const location = useDeviceLocation();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [tab, setTab] = useState<"itineraries" | "places">("itineraries");
   const [suggestions, setSuggestions] = useState<{ places: MapPlacePrediction[]; category: ActivityCategory }>({ places: [], category: "OTHER" });
@@ -185,6 +185,8 @@ export default function ExploreView() {
           bottomInset={picking || placeCardOpen ? 0 : panelInset}
           currentLocation={location.coordinates}
           locationVersion={location.version}
+          labelMinZoom={11}
+          pinVariant="badge"
           onSelect={selectPin}
           onPick={pickPosition}
           onVenue={({ name, latitude, longitude }) => choosePrediction({

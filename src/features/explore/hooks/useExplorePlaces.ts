@@ -1,9 +1,11 @@
 "use client";
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useDebouncedValue, useInfiniteQueryGet } from "@/base/hooks";
 import type { ExploreItinerary, PlacePin } from "../types";
 
 export default function useExplorePlaces() {
+  const t = useTranslations("explore");
   const [search, setSearch] = useState("");
   const settled = useDebouncedValue(search);
   const [category, setCategory] = useState("");
@@ -29,13 +31,14 @@ export default function useExplorePlaces() {
               {
                 id: place.id,
                 title: place.title,
+                detail: t("duration", { days: place.durationDays, nights: Math.max(0, place.durationDays - 1) }),
                 latitude: place.latitude,
                 longitude: place.longitude,
               },
             ]
           : [],
       ),
-    [items],
+    [items, t],
   );
   const selectedId = selected?.id ?? null;
   const selectedPin =

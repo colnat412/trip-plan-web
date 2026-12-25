@@ -10,6 +10,7 @@ export interface PlaceBounds {
 export interface PlacePin extends MapCoordinates {
   id: string;
   title: string;
+  detail?: string;
 }
 export interface ExploreItinerary {
   sourceType?: "COMMUNITY" | "ADMIN";

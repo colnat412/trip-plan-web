@@ -105,7 +105,7 @@ export default function LiquidGlassMaterials({ scope, active, materialTheme }: L
           id: idFor(element),
           element,
           lens: element.classList.contains('maplibregl-ctrl-group'),
-          raised: element.matches('[data-liquid-surface="navigation"], [data-liquid-surface="fab"], [data-liquid-surface="notification"], [data-activity-time]'),
+          raised: element.matches('[data-liquid-surface="navigation"], [data-liquid-surface="fab"], [data-activity-time]'),
           tab: element.matches('[data-segment], [data-liquid-region="days"] button'),
           pressTarget,
           disabled: (pressTarget ?? element).matches(':disabled, [aria-disabled="true"]'),

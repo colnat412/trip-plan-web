@@ -2,13 +2,15 @@
 
 import { useState, type ReactNode } from 'react';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import MyLocationRoundedIcon from '@mui/icons-material/MyLocationRounded';
+import useDeviceLocation from '@/base/hooks/use-device-location';
 import MapOutlined from '@mui/icons-material/MapOutlined';
 import { useTranslations } from 'next-intl';
 import ActivityVectorMap from './ActivityVectorMap';
 import AppPlaceMap from '@/base/components/ui/AppPlaceMap';
 import LocationAutocompleteInput, { type PlacePrediction } from './LocationAutocompleteInput';
 import { pickerCategories, usePickerPlaces } from '../hooks/usePickerPlaces';
-import { AppButton, AppDialog, AppFilterChip } from '@/base/components/ui';
+import { AppButton, AppDialog, AppFilterChip, AppLoadingIndicator, AppToast } from '@/base/components/ui';
 import useMapLocation from '@/base/hooks/use-map-location';
 import type { MapCoordinates } from '@/base/types/maps';
 
@@ -68,6 +70,9 @@ export const pointLabel = (point: MapCoordinates) => point.latitude.toFixed(6) +
 
 function PinDialog({ pin, destination, onChange, onClose }: Props & { onClose: () => void }) {
   const t = useTranslations('plan.pin');
+  const explore = useTranslations('explore');
+  const device = useDeviceLocation();
+  const locateLabel = explore(device.locating ? 'locating' : 'currentLocation');
   const [raster, setRaster] = useState(false);
   const [query, setQuery] = useState('');
   const [place, setPlace] = useState<PlacePrediction | null>(null);
@@ -77,6 +82,7 @@ function PinDialog({ pin, destination, onChange, onClose }: Props & { onClose: (
   const coordinates = place?.coordinates ?? lookup.location?.coordinates;
   const selected = place && coordinates ? { ...coordinates, id: place.placeId, title: place.mainText } : null;
   const point = picked ?? coordinates;
+  const initialCenter = device.coordinates ? undefined : pin ?? location?.coordinates;
   const nearby = usePickerPlaces(picked && picked !== pin ? picked : null);
   const label = place ? place.description || [place.mainText, place.secondaryText].filter(Boolean).join(', ') : nearby.address;
   const dropPin = (point: MapCoordinates) => {
@@ -101,23 +107,35 @@ function PinDialog({ pin, destination, onChange, onClose }: Props & { onClose: (
         {t('confirm')}
       </AppButton>}>
       <Stack spacing={1.25}>
-        <LocationAutocompleteInput value={query} destination={destination} label={t('search')}
-          onChange={value => { setQuery(value); setPlace(null); setPicked(null); }}
-          onPlaceSelect={setPlace} />
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 1, alignItems: 'center' }}>
+          <LocationAutocompleteInput value={query} destination={destination} label={t('search')}
+            onChange={value => { setQuery(value); setPlace(null); setPicked(null); }}
+            onPlaceSelect={setPlace} />
+          <Tooltip title={locateLabel}>
+            <Box component="span" sx={{ display: 'flex' }}>
+              <IconButton type="button" aria-label={locateLabel} aria-busy={device.locating}
+                disabled={device.locating} onClick={device.locate} color="primary"
+                sx={{ width: 44, height: 44, borderRadius: 'var(--app-radius-control)', border: 1, borderColor: 'divider' }}>
+                {device.locating ? <AppLoadingIndicator /> : <MyLocationRoundedIcon fontSize="small" />}
+              </IconButton>
+            </Box>
+          </Tooltip>
+        </Box>
         {raster && <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {pickerCategories.map(key => <AppFilterChip key={key} label={t(key)}
             disabled={!nearby.area} selected={nearby.category === key}
             onClick={() => nearby.search(key)} />)}
         </Stack>}
         <Box sx={{ position: 'relative', height: 'min(42dvh, 360px)', borderRadius: 'var(--app-radius-control)', overflow: 'hidden' }}>
-          {!raster ? <ActivityVectorMap center={coordinates ?? pin ?? location?.coordinates} point={point}
+          {!raster ? <ActivityVectorMap center={coordinates ?? initialCenter} point={point} currentLocation={device.coordinates}
             onFallback={() => setRaster(true)} onPick={dropPin}
             onChoose={({ name, latitude, longitude }) => {
               setQuery('');
               setPicked(null);
               setPlace({ mainText: name, description: name, secondaryText: '', placeId: latitude + ',' + longitude,
                 source: 'vietmap', coordinates: { latitude, longitude } });
-            }} /> : <AppPlaceMap pins={nearby.pins} picked={picked} selected={selected} initialCenter={pin ?? location?.coordinates}
+            }} /> : <AppPlaceMap pins={nearby.pins} picked={picked} selected={selected} initialCenter={initialCenter}
+            currentLocation={device.coordinates} locationVersion={device.version}
             onBoundsChange={nearby.onBoundsChange} onSelect={selectMarker}
             onPick={dropPin} />}
           {raster && nearby.area && (nearby.moved || nearby.error || nearby.loading) && (
@@ -146,6 +164,8 @@ function PinDialog({ pin, destination, onChange, onClose }: Props & { onClose: (
           </Typography>}
         </Box>
       </Stack>
+      <AppToast open={Boolean(device.error)} severity="error" onClose={device.clearError}
+        message={device.error ? explore(device.error) : ''} />
     </AppDialog>
   );
 }

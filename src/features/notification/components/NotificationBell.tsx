@@ -43,7 +43,7 @@ const NotificationBell = ({ buttonContainer }: NotificationBellProps) => {
   const button = (
       <Tooltip title={t('title')}>
         <IconButton
-          data-liquid-surface="notification"
+          data-liquid-skip
           color="primary"
           aria-haspopup="dialog"
           aria-expanded={notifications.inboxOpen}

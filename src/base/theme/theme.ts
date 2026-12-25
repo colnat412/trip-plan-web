@@ -1,6 +1,7 @@
 'use client';
 
 import { createTheme } from '@mui/material/styles';
+import { pageBackground } from './page-background';
 import { dialogPaperLayout } from './dialog-layout';
 import { dropdownSelectedSurface, glassSurface, selectedSurface } from './surfaces';
 import { interactionTransition } from './interactions';
@@ -126,6 +127,7 @@ const appTheme = createTheme({
       styleOverrides: (theme) => ({
         html: { minHeight: '100%' },
         body: { minHeight: '100%', margin: 0, fontFamily: 'var(--font-body)',
+          '&': pageBackground(theme),
           '--app-selected-fill': (theme.vars?.palette ?? theme.palette).primary.main,
           '--app-selected-gradient': `linear-gradient(180deg, ${(theme.vars?.palette ?? theme.palette).primary.light}, ${(theme.vars?.palette ?? theme.palette).primary.dark})`,
           ...theme.applyStyles('dark', {

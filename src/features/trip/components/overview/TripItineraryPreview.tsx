@@ -1,34 +1,17 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Box, Stack } from '@mui/material';
-import { useColorScheme } from '@mui/material/styles';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
-import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
+import { Stack } from '@mui/material';
 import {
-  AppLoadingState,
-  AppButton,
   AppCard,
   AppSectionHeader,
   AppSectionLink,
-  AppEmptyState,
   AppErrorState,
-  AppToast,
-  type AppToastSeverity,
 } from '@/base/components/ui';
 import { useTranslations } from 'next-intl';
 import { getZonedDateTime } from '@/base/utils';
 import useTripPlan from '@/features/plan/hooks/useTripPlan';
-import { useCreateActivity } from '@/features/plan/hooks/usePlanMutation';
-import {
-  getUpcomingActivity,
-  getSuggestedActivityDay,
-} from '@/features/plan/utils/upcoming-activity';
+import { getUpcomingActivity } from '@/features/plan/utils/upcoming-activity';
 import UpcomingActivitySummary from './UpcomingActivitySummary';
-import AddActivityDialog from '@/features/plan/components/AddActivityDialog';
-import { useTripPermissions } from '../../hooks/useTripPermissions';
 import { getTripTiming } from '../../utils/trip-timing';
 import type { Trip } from '../../types';
 
@@ -39,45 +22,18 @@ interface TripItineraryPreviewProps {
 
 const TripItineraryPreview = ({ trip, now }: TripItineraryPreviewProps) => {
   const t = useTranslations('overview.nextActivity');
-  const tPlan = useTranslations('plan');
-  const { mode, systemMode } = useColorScheme();
-  const materialTheme = (mode === 'system' ? systemMode : mode) === 'dark' ? 'dark' : 'light';
   const timing = now ? getTripTiming(trip, now) : null;
   const finished =
     timing?.phase === 'completed' || timing?.phase === 'cancelled';
-  const { plan, isLoading, isStale, error, refetch } = useTripPlan({
+  const { plan, isStale, error, refetch } = useTripPlan({
     tripId: trip.id,
     includeActivities: true,
     enabled: Boolean(now) && !finished,
   });
-  const { canWrite, canManage } = useTripPermissions(trip.id);
   const days = isStale ? [] : (plan?.days ?? []);
   const clock = now ? getZonedDateTime(now) : null;
   const next = clock ? getUpcomingActivity(days, clock.date, clock.time) : null;
-  const targetDay = clock ? getSuggestedActivityDay(days, clock.date) : null;
-  const empty = plan?.totalActivities === 0;
-  const [addingDayId, setAddingDayId] = useState<string | null>(null);
-  const [toast, setToast] = useState<{
-    message: string;
-    severity: AppToastSeverity;
-  } | null>(null);
-  const { createActivityAsync, isPending } = useCreateActivity({
-    tripId: trip.id,
-    dayId: addingDayId ?? targetDay?.id ?? '',
-    options: {
-      onSuccess: () => {
-        setAddingDayId(null);
-        setToast({
-          message: tPlan('toasts.createActivitySuccess'),
-          severity: 'success',
-        });
-        void refetch().catch(() => undefined);
-      },
-      onError: () =>
-        setToast({ message: tPlan('toasts.error'), severity: 'error' }),
-    },
-  });
-  if (finished) return null;
+  if (finished || !now || (!next && !error)) return null;
 
   const planHref = `/plan?tripId=${encodeURIComponent(String(trip.id))}${next ? `&dayId=${encodeURIComponent(next.day.id)}` : ''}`;
   const heading = timing?.phase === 'upcoming' && next
@@ -89,111 +45,30 @@ const TripItineraryPreview = ({ trip, now }: TripItineraryPreviewProps) => {
           : t('title');
 
   return (
-    <>
-      <AppCard
-        component="section"
-        sx={{
-          p: { xs: 2, md: 2.5 },
-          pt: { xs: 1, md: 1.5 },
-          minWidth: 0,
-          width: '100%',
-          borderRadius: 'var(--app-radius-card)',
-        }}
-      >
-        <Stack spacing={0.25} sx={{ minWidth: 0 }}>
-          <AppSectionHeader
-            title={heading}
-            actions={
-              <AppSectionLink href={planHref}>{t('viewPlan')}</AppSectionLink>
-            }
-          />
-          {!now || isLoading || (isStale && !error) ? (
-            <AppLoadingState local />
-          ) : error ? (
-            <AppErrorState
-              status={error.status}
-              onRetry={() => refetch()}
-              compact
-            />
-          ) : next ? (
-            <UpcomingActivitySummary activity={next.activity} date={next.day.planDate ?? ''} />
-          ) : (
-            <AppEmptyState
-              title={t(empty ? 'emptyPlan' : 'nothingNext')}
-              icon={<CalendarTodayOutlinedIcon />}
-              sx={{
-                p: 2,
-                border: '1px dashed',
-                borderColor: 'divider',
-                borderRadius: 'var(--app-radius-control)',
-              }}
-              action={
-                <Box
-                  data-vivu-liquid=""
-                  data-theme={materialTheme}
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    '& > .MuiButton-root': {
-                      minHeight: 44,
-                      minWidth: 0,
-                    },
-                    gap: 1,
-                    minWidth: 0,
-                    width: '100%',
-                  }}
-                >
-                  {canWrite && targetDay && (
-                    <AppButton
-                      intent="primary"
-                      wrapLabel
-                      startIcon={<AddRoundedIcon />}
-                      onClick={() => setAddingDayId(targetDay.id)}
-                    >
-                      {t('add')}
-                    </AppButton>
-                  )}
-                  {canManage && empty && (
-                    <AppButton
-                      component={Link}
-                      href={`${planHref}&ai=1`}
-                      intent="text"
-                      wrapLabel
-                      startIcon={<AutoAwesomeRoundedIcon />}
-                    >
-                      {t('ai')}
-                    </AppButton>
-                  )}
-                </Box>
-              }
-            />
-          )}
-        </Stack>
-      </AppCard>
-      {addingDayId &&
-        canWrite &&
-        days.some((day) => day.id === addingDayId) &&
-        !finished && (
-          <AddActivityDialog
-            open
-            destination={trip.destination}
-            onClose={() => setAddingDayId(null)}
-            tripCurrency={trip.baseCurrency}
-            planDate={days.find((day) => day.id === addingDayId)?.planDate}
-            isLoading={isPending}
-            onSubmit={(payload) => {
-              void createActivityAsync(payload).catch(() => undefined);
-            }}
-          />
+    <AppCard
+      component="section"
+      sx={{
+        p: { xs: 2, md: 2.5 },
+        pt: { xs: 1, md: 1.5 },
+        minWidth: 0,
+        width: '100%',
+        borderRadius: 'var(--app-radius-card)',
+      }}
+    >
+      <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+        <AppSectionHeader
+          title={heading}
+          actions={
+            <AppSectionLink href={planHref}>{t('viewPlan')}</AppSectionLink>
+          }
+        />
+        {error ? (
+          <AppErrorState status={error.status} onRetry={() => refetch()} compact />
+        ) : next && (
+          <UpcomingActivitySummary activity={next.activity} date={next.day.planDate ?? ''} />
         )}
-      <AppToast
-        open={Boolean(toast)}
-        message={toast?.message ?? ''}
-        severity={toast?.severity ?? 'success'}
-        onClose={() => setToast(null)}
-      />
-    </>
+      </Stack>
+    </AppCard>
   );
 };
 

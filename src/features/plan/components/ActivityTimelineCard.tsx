@@ -101,7 +101,6 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
   const t = useTranslations('plan');
   const tStatus = useTranslations('plan.statuses');
   const tDialog = useTranslations('plan.dialog');
-  const tCategory = useTranslations('plan.categories');
   const photo = useActivityImage({ id: activity.id, tripId: activity.tripId,
     imageUrl: imageUrl ?? activity.imageUrl }, readOnly, onImageSaved);
   const canChangeImage = !readOnly && Boolean(activity.id && activity.tripId);
@@ -167,7 +166,7 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
     !compact &&
     (activity.estimatedCost > 0 || Number(activity.actualSpent) > 0);
   // Thẻ hiển thị tóm tắt; hộp chi tiết hiển thị đầy đủ địa chỉ và ghi chú.
-  const details = [tCategory(activity.category), activity.location].filter(Boolean).join(' · ');
+  const location = activity.location?.trim();
   const note = !compact ? activity.note?.trim() : undefined;
   const oneLineSx = {
     minWidth: 0,
@@ -191,8 +190,8 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
         <AppCategoryIcon category={activity.category} size={20} bare />
         {railAction}
       </>}
-      status={activity.status !== 'PLANNED' && <Tooltip title={tStatus(activity.status)}><Box component="span" role="img" aria-label={tStatus(activity.status)} sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, color: isCompleted ? 'success.main' : activity.status === 'IN_PROGRESS' ? 'primary.main' : 'text.secondary', '& .MuiSvgIcon-root': { fontSize: 18 } }}>
-          {isCompleted ? <CheckCircleRoundedIcon /> : activity.status === 'IN_PROGRESS' ? <AccessTimeRoundedIcon /> : <SkipNextRoundedIcon />}
+      status={!isCompleted && activity.status !== 'PLANNED' && <Tooltip title={tStatus(activity.status)}><Box component="span" role="img" aria-label={tStatus(activity.status)} sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, color: activity.status === 'IN_PROGRESS' ? 'primary.main' : 'text.secondary', '& .MuiSvgIcon-root': { fontSize: 18 } }}>
+          {activity.status === 'IN_PROGRESS' ? <AccessTimeRoundedIcon /> : <SkipNextRoundedIcon />}
         </Box></Tooltip>}
       hasNext={hasNext}
       spacingAfter={spacingAfter}
@@ -317,10 +316,10 @@ const ActivityTimelineCard = <T extends ActivityTimelineData>({
         ) : undefined
       }
     >
-      {(details || hasAmount) && <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
-        {details && <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flex: 1, minWidth: 0, color: selected ? 'inherit' : 'text.secondary' }}>
-          {activity.location && <PlaceRoundedIcon sx={{ fontSize: 14, flexShrink: 0 }} />}
-          <Typography component="span" title={details} sx={{ fontSize: 12, lineHeight: 1.5, ...oneLineSx }}>{details}</Typography>
+      {(location || hasAmount) && <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
+        {location && <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flex: 1, minWidth: 0, color: selected ? 'inherit' : 'text.secondary' }}>
+          <PlaceRoundedIcon sx={{ fontSize: 14, flexShrink: 0 }} />
+          <Typography component="span" title={location} sx={{ fontSize: 12, lineHeight: 1.5, ...oneLineSx }}>{location}</Typography>
         </Box>}
       {hasAmount && (
         <AppAmountRatio

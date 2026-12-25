@@ -1,6 +1,5 @@
 'use client';
 
-import { DestinationMapButton } from '@/features/plan/components/ActivityPinPicker';
 import { AppLoadingIndicator, AppButton, AppPopover, AppTextField } from '@/base/components/ui';
 
 import { useId, useRef, useState, type ReactNode } from 'react';
@@ -250,7 +249,6 @@ const AppTripSwitcher = ({ actions, navigateOnSelect = true, compact = false, de
                 },
               }}
             />
-            <DestinationMapButton value={search} onChange={setSearch} />
           </Stack>
         }
         actions={!selection && (

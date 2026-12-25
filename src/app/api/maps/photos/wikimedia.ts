@@ -18,7 +18,9 @@ async function query(host: string, params: Record<string, string>, signal: Abort
     headers: { 'User-Agent': 'ViVuPlacePhotos/1.0 (https://github.com/colnat412/vivu)' },
   });
   if (!response.ok) throw new Error('Wikimedia unavailable');
-  return (await response.json()).query;
+  const result = await response.json();
+  if (!Array.isArray(result.query?.pages)) throw new Error('Invalid Wikimedia response');
+  return result.query;
 }
 
 const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -44,17 +46,39 @@ export async function lookupPhotos(titles: string[], destination: string, signal
   const city = normalize(destination.split(',')[0]).replace(/^(tp|thanh pho|tinh) /, '')
     .replace(/^(hcm|tphcm|sai gon|ho chi minh city)$/, 'ho chi minh');
   if (city.length < 2) return [];
-  const articles = await query('vi.wikipedia.org', {
-    titles: titles.join('|'), redirects: '1', prop: 'pageimages|extracts', piprop: 'name',
-    pilicense: 'free', pilimit: '20', exintro: '1', explaintext: '1', exchars: '900', exlimit: '20',
-  }, signal);
-  const matches = titles.flatMap(title => {
-    const key = normalize(title);
-    const target = articles.redirects?.find(r => normalize(r.from) === key)?.to ?? title;
-    const page = articles.pages.find(p => normalize(p.title) === normalize(target));
-    if (!page?.pageimage || !/\.(jpe?g|png|webp)$/i.test(page.pageimage)
-      || !(' ' + normalize(page.extract ?? '') + ' ').includes(' ' + city + ' ')) return [];
-    return [{ title, file: 'File:' + page.pageimage.replaceAll('_', ' ') }];
+  // Map providers capitalize every word. Wikipedia titles are case sensitive after the first letter.
+  const locality = destination.split(',')[0].trim().replace(/^(?:tp\.?|thành phố|tỉnh)\s+/iu, '');
+  const candidates = titles.map(title => {
+    const name = title.trim().normalize('NFC').replace(/[_\s]+/g, ' ').replace(/^./u, c => c.toUpperCase());
+    const canonical = name.replace(/^(công viên|quảng trường|vườn hoa|thiền viện|nhà thờ(?: chính tòa)?|thung lũng|bảo tàng|khu du lịch|chợ đêm|bưu điện|nhà hát|phố cổ|bãi biển|sân bay|rạp chiếu phim) /iu,
+      prefix => prefix[0].toUpperCase() + prefix.slice(1).toLowerCase());
+    const variants = [name, canonical];
+    if (!normalize(canonical).includes(city) && !/[|:\p{Cc}]/u.test(locality)) {
+      variants.push(canonical + ' (' + locality + ')');
+    }
+    return { title, variants: [...new Set(variants)] };
+  });
+  const names = [...new Set(candidates.flatMap(item => item.variants))];
+  const pages = new Map<string, Page>();
+  const redirects = new Map<string, string>();
+  // TextExtracts returns at most 20 introductions per request.
+  for (let i = 0; i < names.length; i += 20) {
+    const articles = await query('vi.wikipedia.org', {
+      titles: names.slice(i, i + 20).join('|'), redirects: '1', prop: 'pageimages|extracts', piprop: 'name',
+      pilicense: 'free', pilimit: '20', exintro: '1', explaintext: '1', exchars: '900', exlimit: '20',
+    }, signal);
+    for (const page of articles.pages) pages.set(page.title, page);
+    for (const redirect of articles.redirects ?? []) redirects.set(redirect.from, redirect.to);
+  }
+  const matches = candidates.flatMap(({ title, variants }) => {
+    for (const name of variants) {
+      const page = pages.get(redirects.get(name) ?? name);
+      if (page?.pageimage && /\.(jpe?g|png|webp)$/i.test(page.pageimage)
+        && (' ' + normalize(page.extract ?? '') + ' ').includes(' ' + city + ' ')) {
+        return [{ title, file: 'File:' + page.pageimage.replaceAll('_', ' ') }];
+      }
+    }
+    return [];
   });
   if (!matches.length) return [];
   const files = await query('commons.wikimedia.org', {

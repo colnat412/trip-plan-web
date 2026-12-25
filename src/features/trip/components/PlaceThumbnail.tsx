@@ -29,11 +29,14 @@ export function usePlacePhotos(titles: string[], destination: string) {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             signal: controller.signal, body: JSON.stringify({ titles: titles.slice(i, i + 20), destination }),
           });
-          if (!response.ok) return;
+          if (!response.ok) continue;
           photos.push(...await response.json());
           if (controller.signal.aborted) return;
           setResult({ key, photos: [...photos] });
-        } catch { return; } // Photos are optional and must never block discovery.
+        } catch {
+          if (controller.signal.aborted) return;
+          // A failed batch should not prevent later cards from loading.
+        }
       }
     }, 350);
     return () => { clearTimeout(timer); controller.abort(); };

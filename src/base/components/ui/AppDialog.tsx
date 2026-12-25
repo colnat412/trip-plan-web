@@ -181,6 +181,7 @@ const AppDialog = ({
           },
           paper: {
             ref: paperRef,
+            ...(isSheet ? { 'data-app-sheet': '' } : {}),
             ...(surface === 'glass' ? { 'data-liquid-skip': true } : {}),
             ...(surface === 'liquid' || (isSheet && surface !== 'glass') ? { 'data-liquid-dialog': '' } : {}),
             sx: [{

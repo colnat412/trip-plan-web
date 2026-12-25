@@ -104,7 +104,7 @@ const AppShell = ({
       })}
     >
       {withAccount && <AppDesktopSidebar />}
-      <Box data-liquid-canvas sx={theme => ({ ...pageBackground(theme), display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, height: '100%' })}>
+      <Box sx={theme => ({ ...pageBackground(theme), display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, height: '100%' })}>
       {pathname !== '/explore' && <AppTopBar guest={!withAccount} />}
       <AppPullToRefreshIndicator {...pullToRefresh} />
       <Box

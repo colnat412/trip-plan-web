@@ -19,18 +19,13 @@ interface AuthLayoutProps {
 
 export default function AuthLayout({ children, showMascot = true, desktopFormWidth = 400, desktopCard = false, inlinePreferences = false, mobileShowMascot = true }: AuthLayoutProps) {
   const mobileWelcome = inlinePreferences ? mobileShowMascot : showMascot;
-  return <Stack component="section" sx={(theme) => ({
-      minHeight: '100svh', width: '100%', bgcolor: desktopCard ? { xs: 'background.paper', sm: 'background.default' } : 'background.paper', alignItems: 'center',
+  return <Stack component="section" sx={{
+      minHeight: '100svh', width: '100%', alignItems: 'center',
       flex: 1, minWidth: 0,
       px: PAGE_GUTTERS,
       pt: 'max(16px, env(safe-area-inset-top, 0px))',
       pb: 'max(24px, env(safe-area-inset-bottom, 0px))',
-      ...(desktopCard && {
-        [theme.breakpoints.up('sm')]: {
-          backgroundImage: `radial-gradient(ellipse at 50% 40%, color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).primary.main} 7%, transparent), transparent 65%)`,
-        },
-      }),
-    })}>
+    }}>
       {inlinePreferences && <Stack direction="row" spacing={2} sx={{ display: { xs: 'flex', sm: 'none' }, width: '100%', maxWidth: 400, alignItems: 'center', justifyContent: mobileWelcome ? 'space-between' : 'flex-end' }}>
         {mobileWelcome && <AppBrand showTag={false} />}
         <AppPreferencesMenu />

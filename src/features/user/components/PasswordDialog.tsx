@@ -28,10 +28,11 @@ function PasswordField({ name, label, value, onChange, error, disabled, autoComp
     onChange={event => onChange(event.target.value)} required fullWidth
     disabled={disabled} autoComplete={autoComplete} error={Boolean(error)} helperText={error}
     slotProps={{ htmlInput: { 'aria-describedby': [describedBy, error ? `${fieldId}-helper-text` : undefined].filter(Boolean).join(' ') || undefined }, input: { endAdornment: <InputAdornment position="end">
-      <IconButton type="button" edge="end" disabled={disabled}
+      <IconButton data-liquid-skip type="button" edge="end" disabled={disabled}
+        sx={{ width: 40, height: 40, mr: -1, color: 'text.secondary' }}
         aria-label={`${t(visible ? 'hidePassword' : 'showPassword')}: ${label}`}
         aria-pressed={visible} onMouseDown={event => event.preventDefault()} onClick={() => setVisible(current => !current)}>
-        {visible ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
+        {visible ? <VisibilityOffOutlinedIcon fontSize="small" /> : <VisibilityOutlinedIcon fontSize="small" />}
       </IconButton>
     </InputAdornment> } }}
   />;
@@ -110,7 +111,7 @@ function PasswordForm({ onClose, onSaved, onBusyChange }: PasswordFormProps) {
       <PasswordField name="confirmation" label={t('confirmation')} value={confirmation}
         onChange={value => { setConfirmation(value); setErrors(current => ({ ...current, confirmation: undefined })); }}
         error={errors.confirmation} disabled={saving} autoComplete="new-password" />
-      <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'flex-end' }}>
+      <Stack direction="row" spacing={1.5} useFlexGap sx={{ justifyContent: 'flex-end' }}>
         <AppButton data-dialog-action="cancel" type="button" intent="secondary" disabled={saving} onClick={onClose}>{t('cancel')}</AppButton>
         <AppButton data-dialog-action="primary" type="submit" loading={saving}>{t('save')}</AppButton>
       </Stack>

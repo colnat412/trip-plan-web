@@ -5,7 +5,7 @@ import { Box, ButtonBase, Tooltip, Typography } from '@mui/material';
 import { useAppNavigation } from '@/base/providers/AppNavigationProvider';
 import { useTranslations } from 'next-intl';
 import { isMobileNavigationActive, MOBILE_PRIMARY_NAVIGATION_ITEMS, DESKTOP_NAV_BREAKPOINT } from './navigation/config';
-import { navigationGlassSurface, bottomNavigationAction } from '@/base/theme/navigation-materials';
+import { bottomNavigationGlass, bottomNavigationAction } from '@/base/theme/navigation-materials';
 import AppCreateTripButton from './AppCreateTripButton';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import AppWorkspaceActionDockSlot from './AppWorkspaceActionDockSlot';
@@ -25,7 +25,7 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
     [theme.breakpoints.up(DESKTOP_NAV_BREAKPOINT)]: { display: 'none' },
   })}>
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, width: '100%', minWidth: 0, maxWidth: 400, pointerEvents: 'auto' }}>
-      <Box sx={(theme) => ({ ...navigationGlassSurface(theme),
+      <Box sx={(theme) => ({ ...bottomNavigationGlass(theme),
         position: 'relative', isolation: 'isolate', display: 'flex', alignItems: 'stretch',
         flex: 1, minWidth: 0, height: 56, boxSizing: 'border-box', p: 0.5 })}>
         <Box aria-hidden="true" data-bottom-navigation-indicator sx={theme => ({
@@ -35,6 +35,10 @@ const AppBottomNavigation = ({ guest = false }: AppBottomNavigationProps) => {
           borderRadius: 'var(--app-radius-pill)',
           backgroundColor: `color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).background.paper} 55%, transparent)`,
           boxShadow: `inset 0 1px 2px color-mix(in srgb, ${(theme.vars?.palette ?? theme.palette).common.white} 60%, transparent)`,
+          ...theme.applyStyles('dark', {
+            backgroundColor: (theme.vars?.palette ?? theme.palette).background.default,
+            boxShadow: 'none',
+          }),
           transition: 'transform 320ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease',
           '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
           '@media (forced-colors: active)': { backgroundColor: 'Highlight', boxShadow: 'none' },

@@ -35,7 +35,7 @@ const PlanMapWorkspace = ({ map, navigation, children, revealKey = '' }: PlanMap
         visibility: { xs: position === 'expanded' ? 'hidden' : 'visible', md: 'visible' },
         flex: { xs: collapsed ? '1 1 0' : '0 0 auto', md: '0.85 1 0' }, minWidth: 0, minHeight: 0,
       }}>{map(MAP_EDGE_INSET)}</Box>
-      <Box ref={sheetRef} data-liquid-card="outlined" sx={theme => ({
+      <Box ref={sheetRef} data-plan-sheet data-liquid-card="outlined" sx={theme => ({
         ...glassSurface(theme, 'overlay'),
         display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0,
         flex: { xs: collapsed ? '0 0 auto' : '1.15 1 0', md: '1.15 1 0' },
@@ -51,7 +51,7 @@ const PlanMapWorkspace = ({ map, navigation, children, revealKey = '' }: PlanMap
             onActivate={() => setPosition(collapsed ? 'normal' : 'collapsed')} />
         </Box>
         <Box sx={{ display: { xs: collapsed ? 'none' : 'flex', md: 'flex' }, flexDirection: 'column', gap: 1, minHeight: 0, flex: '1 1 0' }}>
-        {navigation && <Box sx={{ flexShrink: 0, minWidth: 0, px: { xs: 0, md: 1 } }}>{navigation}</Box>}
+        {navigation && <Box sx={{ flexShrink: 0, minWidth: 0, px: 1 }}>{navigation}</Box>}
         {children}
         </Box>
       </Box>

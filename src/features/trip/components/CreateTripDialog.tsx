@@ -89,6 +89,8 @@ const CreateTripDialog = ({
     }
   };
 
+  const previousStep = step > 0 ? () => setStep(step - 1) : undefined;
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (createMutation.isPending) return;
@@ -185,6 +187,7 @@ const CreateTripDialog = ({
         hasUnsavedChanges={Boolean(coverFile || name || destination || startDate || endDate || description || baseCurrency !== 'VND')}
         open={open}
         onClose={handleClose}
+        onBack={previousStep}
         closeDisabled={createMutation.isPending}
         title={j(step === 0 ? 'destination' : step === 1 ? 'dates' : 'finish')}
         icon={<FlightTakeoffRoundedIcon />}
@@ -195,7 +198,7 @@ const CreateTripDialog = ({
               data-dialog-action={step === 0 ? 'cancel' : undefined}
               intent="text"
               size="medium"
-              onClick={step === 0 ? handleClose : () => setStep(step - 1)}
+              onClick={previousStep ?? handleClose}
               disabled={createMutation.isPending}
             >
               {step === 0 ? t('cancelButton') : j('back')}

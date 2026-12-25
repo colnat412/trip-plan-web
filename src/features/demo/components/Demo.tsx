@@ -10,7 +10,7 @@ const Demo = () => {
   const t = useTranslations("demo");
 
   return (
-    <Box component="section" sx={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", bgcolor: "background.paper", px: 2, py: 4 }}>
+    <Box component="section" sx={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", px: 2, py: 4 }}>
       <Card sx={{ width: "100%", maxWidth: 840 }}>
         <CardContent>
           <Stack spacing={3}>

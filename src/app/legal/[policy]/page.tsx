@@ -21,7 +21,6 @@ const LegalPage = async ({
       component="main"
       sx={{
         minHeight: '100dvh',
-        bgcolor: 'background.paper',
         color: 'text.primary',
         display: 'flex',
         justifyContent: 'center',

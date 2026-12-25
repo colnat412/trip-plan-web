@@ -39,19 +39,9 @@ const PublicPageSurface = ({ children }: PublicPageSurfaceProps) => (
       minHeight: '100dvh',
       display: 'flex',
       flexDirection: 'column',
-      bgcolor: 'background.paper',
     }}
   >
-    <Box
-      sx={{
-        flex: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        bgcolor: 'action.hover',
-      }}
-    >
-      {children}
-    </Box>
+    {children}
   </Box>
 );
 
